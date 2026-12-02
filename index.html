@@ -2827,7 +2827,7 @@ function show(){
     add('div','eyebrow',`Chapter ${WORD[run.fight]} of five · ${f.place}`);add('h2','',f.title);add('p','',f.intro);
     if(f.goal)add('p','goal',`<b>Objective:</b> ${f.goal.text}`);
     if(run.fight===0)card.appendChild(castRow());
-    go(run.fight===0?'Draw swords':'En avant',()=>beginFight(false));
+    go(run.fight===0?'Draw swords':'En avant',()=>run.parleyDone===run.node&&run.retries?enterFight():beginFight(false));
   }else if(screen==='talk'&&TQ){talkCard(add);return
   }else if(screen==='upgrade'){
     add('div','eyebrow','The field is yours');add('h2','','Choose a reward');
@@ -2850,8 +2850,18 @@ function show(){
   }else if(screen==='route'){
     routeScreen(add);
   }else if(screen==='lost'){
+    const rt=loadRetry();
+    add('div','eyebrow',rt?`${E.NODES[run.node].place} · a setback`:advUI().lostEy);add('h2','',S&&S.why?'The mission has failed':'The company has fallen');if(S&&S.why)add('p','',S.why);
+    if(rt){
+      // Keep the retry on disk too, so closing the page here does not lose the campaign.
+      try{localStorage.setItem('afo-save',JSON.stringify({run:Object.assign({},rt,{retries:(run.retries|0)+1,parleyDone:rt.node}),screen:'intro'}))}catch(e){}
+      add('p','',`It need not end here. Fight ${E.NODES[run.node].title} again from the start, with the company exactly as it arrived: the same wounds, the same Panache, the same answer you gave at the door.`);
+      go('Fight this battle again',()=>{const n=(run.retries|0)+1;run=JSON.parse(JSON.stringify(rt));run.retries=n;enterFight()});
+      const gv=add('button','choice small',`<b>Give up the mission</b><span>${advUI().lostP} The campaign ends here and you take your renown.</span>`);gv.type='button';
+      gv.addEventListener('click',()=>{try{localStorage.removeItem('afo-retry')}catch(e){}show()});
+      return;
+    }
     clearSave();const gn=award(false);
-    add('div','eyebrow',advUI().lostEy);add('h2','',S&&S.why?'The mission has failed':'The company has fallen');if(S&&S.why)add('p','',S.why);
     add('p','',`${advUI().lostP} You reached chapter ${WORD[run.fight].toLowerCase()} of five, at ${E.NODES[run.node].place}, with ${run.panache} Panache.`);
     add('p','gain',`+${gn} renown, for ${meta().renown} in all. ${nextUnlock()}`);
     go('Ride again',restart);
@@ -3005,8 +3015,14 @@ function beginFight(skipNarr){
   let lines=(SCRIPTS[run.node]||{}).intro;
   // After a travel passage the scene is already set: skip the narrator's opening line so it is not described twice.
   if(skipNarr&&lines&&lines.length>1&&lines[0][0]==='narr')lines=lines.slice(1);
-  (talk.saveAs='intro',talk)(lines,()=>{S=E.startFight(run);screen='play';act=null;inspect=null;endWarn=false;veil.classList.remove('open');
-    const first=squad().find(v=>v.alive&&v.key!=='C')||squad().find(v=>v.alive);sel=first?first.id:null;G.thetaT=G.theta=E.H>E.W+1?(G.w<G.h?0:.16):.42;G.tiltT=G.tilt=0;if(G.pan)G.pan.set(0,0,0);render()});
+  (talk.saveAs='intro',talk)(lines,()=>enterFight());
+}
+// The company as it stood at the door of this battle, kept so a lost fight can be fought again from the same place.
+function keepRetry(){try{localStorage.setItem('afo-retry',JSON.stringify(run))}catch(e){}}
+function loadRetry(){try{const r=JSON.parse(localStorage.getItem('afo-retry')||'null');return r&&run&&r.node===run.node&&r.adv===run.adv&&r.fight===run.fight?r:null}catch(e){return null}}
+function enterFight(){
+  {keepRetry();S=E.startFight(run);screen='play';act=null;inspect=null;endWarn=false;veil.classList.remove('open');
+    const first=squad().find(v=>v.alive&&v.key!=='C')||squad().find(v=>v.alive);sel=first?first.id:null;G.thetaT=G.theta=E.H>E.W+1?(G.w<G.h?0:.16):.42;G.tiltT=G.tilt=0;if(G.pan)G.pan.set(0,0,0);render()}
 }
 function journeyScreen(add,go){
   const pro=run.fight===0,J=pro?PROLOGUE[run.adv]:JOURNEY[run.node],a=E.ADVENTURES[run.adv],yn=run.heroes.Y?run.heroes.Y.name:'the recruit';
