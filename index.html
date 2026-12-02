@@ -140,6 +140,14 @@ h1{font-family:var(--display);font-weight:400;font-size:27px;letter-spacing:.05e
 .cast img{width:100%;max-width:100px;aspect-ratio:.8;border-radius:6px;background:radial-gradient(circle at 50% 35%,#3a3446,#141218);box-shadow:inset 0 0 0 1px var(--gilt-dk)}
 .cast b{display:block;font-family:var(--display);font-weight:400;font-size:16px;color:var(--gilt);line-height:1.1}
 .cast span{font-size:12.5px;color:var(--dim)}
+.welcome-h{font-size:44px!important;letter-spacing:.02em;margin-bottom:10px!important}
+.card p.lede{font-size:19px;font-style:italic;color:var(--vellum)}
+.welcome-cast{margin:6px 0 14px}.welcome-cast img{display:block;margin:0 auto 4px}.welcome-cast span{display:block;line-height:1.2;margin-top:2px}
+.welcome-cast .you i{display:grid;place-items:center;width:100%;max-width:100px;aspect-ratio:.8;margin:0 auto 4px;border-radius:6px;border:1px dashed var(--gilt-dk);font-style:normal;font-family:var(--display);font-size:38px;color:var(--gilt)}
+.pitch-h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:4px 0 6px}
+.pitch{list-style:none;margin:0 0 10px;padding:0}.pitch li{font-family:var(--prose);font-size:16.5px;line-height:1.35;margin:0 0 9px;padding-left:16px;position:relative}
+.pitch li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;transform:rotate(45deg);background:var(--gilt)}
+.pitch b{color:var(--gilt);font-weight:600}
 .make{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .make canvas{width:120px;height:150px;flex:none;border-radius:4px;background:radial-gradient(ellipse at 50% 30%,#3a3446,#121016);box-shadow:inset 0 0 0 1px var(--gilt-dk)}
 .make div{flex:1;min-width:0}
@@ -2714,6 +2722,24 @@ function preview(){
   const f=buildFigure(lookOf(design));f.position.y=.078;PV.holder.add(f);
   return PV.c;
 }
+function welcomeScreen(add,go){
+  add('div','eyebrow','France, 1625 · a game of musketeers');
+  add('h2','welcome-h','All for One');
+  add('p','lede','The Queen has written a letter she should not have written. The King\u2019s silver is on the road to Spain. And somewhere in France, a man with a black swan on his seal is selling the kingdom one piece at a time.');
+  add('p','','Four musketeers stand in his way. You are the fourth.');
+  const ws=add('div','cast welcome-cast','');ws.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
+  for(const [t,n,r] of [['duelist','Isabeau','Never lost a bout'],['bruiser','Gaspard','Never missed a meal'],['schemer','Lucien','Never told the whole truth']]){const src=figurine(LOOK[t]);ws.appendChild(el('div','',`${src?`<img alt="" src="${src}">`:''}<b>${n}</b><span>${r}</span>`))}
+  ws.appendChild(el('div','you','<i>?</i><b>You</b><span>Nine days a musketeer</span>'));
+  add('div','pitch-h','What you will do');
+  const ul=add('ul','pitch','');
+  for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
+    ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
+    ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
+    ['Follow one story through four missions,','1625 to 1630: the Queen\u2019s letter, the Spanish silver, the siege of La Rochelle, and the Day of the Dupes.']])
+    ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
+  add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
+  go('Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen='create';show()});
+}
 function createScreen(add){
   const left=POINTS-design.vigour-design.agility-design.prowess;
   add('div','eyebrow','Paris · the fourth blade');add('h2','','Design your musketeer');
@@ -2768,6 +2794,7 @@ function show(){
     add('div','renown',`<span>${rankOf(m.renown)} · renown <b>${m.renown}</b></span><span>${m.wins} won of ${m.runs} ridden</span>`);
     return;
   }
+  if(screen==='welcome'){welcomeScreen(add,go);return}
   if(screen==='create'){createScreen(add);return}
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
@@ -3055,7 +3082,7 @@ function start(data){
     if(data&&data.run){run=data.run;screen=data.screen||'intro';offer=data.offer||[];summary=data.summary||null;show();return}
   }catch(err){S=null}
   const sv=loadSave();if(sv&&(sv.run||sv.engine)){TITLE=sv;screen='title';show();return}
-  screen='create';show();
+  screen='welcome';show();
 }
 let TITLE=null;
 const hot=window.claude&&window.claude.hot;
