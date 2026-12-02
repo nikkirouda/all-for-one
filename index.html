@@ -3,9 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src 'none'; media-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; media-src data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#110f14">
+<meta name="description" content="A turn-based musketeer adventure in four missions, France 1625 to 1630. Plays in the browser; saves on your device.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nikkirouda.github.io/all-for-one/">
+<meta property="og:title" content="All for One">
+<meta property="og:description" content="A game of musketeers. Four missions, one conspiracy, and a great deal of furniture to kick.">
+<meta property="og:image" content="https://nikkirouda.github.io/all-for-one/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All for One</title>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica+SC&family=IM+Fell+DW+Pica:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -2196,6 +2211,7 @@ function project(x,y,z){tmp.set(x,y,z).project(G.cam);return [(tmp.x+1)/2*G.w,(1
 let last=0;
 function loop(now){
   requestAnimationFrame(loop);
+  if(document.hidden){last=0;return}
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;const time=now/1000;
   if(screen==='create'&&PV&&PV.c.isConnected){PV.holder.rotation.y=Math.sin(time*.7)*.9-.3;PV.r.render(PV.sc,PV.cam)}
   if(!G.world){G.R.render(G.scene,G.cam);return}
@@ -3066,8 +3082,11 @@ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||screen!=='play'||e.alt
   if(a&&a!==document.body&&a.id!=='gl'&&a.id!=='next'&&a.id!=='zoom'&&a.id!=='spin')return;if(!$('#veil').classList.contains('open')){e.preventDefault();tabHero(e.shiftKey?-1:1)}});
 
 function fail(msg){const n=$('#nogl');n.textContent=msg;n.hidden=false;$('#loading').hidden=true}
-window.addEventListener('error',e=>fail('Something went wrong: '+(e.message||'unknown error')+'. Tell Claude what this says.'));
-window.addEventListener('unhandledrejection',e=>fail('Something went wrong: '+((e.reason&&e.reason.message)||e.reason)+'. Tell Claude what this says.'));
+document.addEventListener('visibilitychange',()=>{const c=SFX.ctx;if(!c)return;try{if(document.hidden)c.suspend();else if(SFX.mode!=='off')c.resume()}catch(e){}});
+// Offline play and "Add to Home Screen": only on the hosted site, which ships a manifest and a service worker.
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&document.querySelector('link[rel="manifest"]'))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+window.addEventListener('error',e=>fail('Something went wrong: '+(e.message||'unknown error')+'. Reload the page to carry on: your game is saved as you go.'));
+window.addEventListener('unhandledrejection',e=>fail('Something went wrong: '+((e.reason&&e.reason.message)||e.reason)+'. Reload the page to carry on: your game is saved as you go.'));
 if(!T)fail('The 3D library did not download. Check the connection and reload the page.');
 G.ok=init3D();
 if(!G.ok){$('#nogl').hidden=false;$('#spin').hidden=true;$('#zoom').hidden=true;$('#next').hidden=true}
