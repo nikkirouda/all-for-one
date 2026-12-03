@@ -1330,25 +1330,30 @@ function buildFigure(o){
     cg.computeVertexNormals();const cl=mesh(cg,pm(o.cape,{side:T.DoubleSide}));cl.position.set(0,.5,-.012);f.add(cl);
     const clasp=ball(.016,brass);clasp.position.set(.1*W,.78,.06);f.add(clasp);
   }
-  const body=o.dress?lathe([[0,.835],[.07,.825],[.112,.785],[.112,.72],[.094,.64],[.084,.585],[.09,.56],[.15,.47],[.2,.3],[.245,.08],[.25,0]],coatD,32):FEM?lathe([[0,.835],[.058,.826],[.102,.792],[.12,.745],[.114,.695],[.094,.63],[.082,.59],[.092,.55],[.138,.47],[.174,.39],[.2,.31],[.222,.23],[.232,.2],[.234,.19]],coatD,32)
+  // A woman's torso: the tabard's profile, and the bust as two soft forms (fuller below than above), used by the cloth and by everything laid on it.
+  const FPR=[[.835,0],[.826,.058],[.792,.1],[.745,.114],[.695,.11],[.63,.094],[.59,.082],[.55,.092],[.47,.138],[.39,.174],[.31,.2],[.23,.222],[.19,.234]];
+  const FR=y=>{if(y>=.835)return 0;if(y<=.19)return .234;let k=0;while(k<FPR.length-2&&y<FPR[k+1][0])k++;
+    // smooth (Catmull-Rom) curve through the profile, so the cloth has no ridges
+    const p0=FPR[Math.max(0,k-1)],p1=FPR[k],p2=FPR[k+1],p3=FPR[Math.min(FPR.length-1,k+2)],t=(p1[0]-y)/(p1[0]-p2[0]),t2=t*t,t3=t2*t;
+    return Math.max(0,.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3))};
+  const FBUST=(xl,y)=>{const dy=y-.7,sy=dy>0?.062:.04,gx=Math.exp(-(((xl-.05)/.043)**2))+Math.exp(-(((xl+.05)/.043)**2));return .1*Math.exp(-((dy/sy)**2))*Math.min(1,gx)};
+  const fsz=(x,y,side)=>{const r=FR(y),xl=x/W,zl=Math.sqrt(Math.max(1e-6,r*r-xl*xl));return side>0?(zl+FBUST(xl,y)*(zl/r))*.78*W+.004:-(zl*.78*W+.004)};
+  const body=o.dress?lathe([[0,.835],[.07,.825],[.112,.785],[.112,.72],[.094,.64],[.084,.585],[.09,.56],[.15,.47],[.2,.3],[.245,.08],[.25,0]],coatD,32):FEM?lathe((()=>{const a=[[0,.835]];for(let y=.83;y>=.19;y-=.01)a.push([FR(y),y]);a.push([FR(.19),.19]);return a})(),coatD,72)
    :lathe([[0,.835],[.07,.825],[.125,.785],[.132,.72],[.118,.64],[.108,.58],[.115,.53],[.14,.45],[.165,.375],[.172,.355]],coatD,28);
   body.scale.set(W,1,.78*W);f.add(body);
   // A woman's figure under the tabard: a front-only fullness at the bust, so the profile reads without a barrel look.
   if(FEM&&!o.dress){const BP=body.geometry.attributes.position;for(let i=0;i<BP.count;i++){const x=BP.getX(i),y=BP.getY(i),z=BP.getZ(i),r=Math.hypot(x,z)||1;
-    if(z>0){const gy=Math.exp(-(((y-.712)/.046)**2)),fz=(z/r)**2;BP.setZ(i,z+.1*gy*fz)}}body.geometry.computeVertexNormals()}
+    if(z>0)BP.setZ(i,z+FBUST(x,y)*(z/r))}body.geometry.computeVertexNormals()}
   const hem=mesh(new T.TorusGeometry(FEM?.233:.17,.008,6,32),trim);hem.rotation.x=Math.PI/2;hem.scale.set(W,.78*W,1);hem.position.y=FEM?.193:.357;if(o.dress){hem.geometry=new T.TorusGeometry(.248,.01,6,40);hem.position.y=.02}f.add(hem);
   const belt=mesh(new T.TorusGeometry(FEM?.085:.114,FEM?.011:.014,6,32),leather);belt.rotation.x=Math.PI/2;belt.scale.set(W,.78*W,1);belt.position.y=FEM?.59:.553;if(o.dress){belt.geometry=new T.TorusGeometry(.088,.01,6,28);belt.position.y=.585}f.add(belt);
   const buckle=box(.042,.034,.012,brass);buckle.position.set(0,o.dress?.585:FEM?.59:.553,o.dress?.07:(FEM?.07:.091)*W);f.add(buckle);
   if(o.dress){for(let i=0;i<5;i++){const lc=box(.03,.006,.006,trim);lc.position.set(0,.6+i*.035,.083+i*.004);f.add(lc)}for(let i=0;i<9;i++){const a=i/9*Math.PI*2;const fl=limb(V3(Math.sin(a)*.1,.55,Math.cos(a)*.1*.78),V3(Math.sin(a)*.24,.03,Math.cos(a)*.24*.78),.006,.009,coat,5);f.add(fl)}}
   if(!o.noCross)for(const s of [1,-1]){
-    if(FEM&&s===1&&!o.dress){// the front cross is laid on the cloth in short strips that follow the body, so it never floats or pokes out
-      const PR=[[.835,0],[.826,.058],[.792,.102],[.745,.12],[.695,.114],[.63,.094],[.59,.082],[.55,.092],[.47,.138],[.39,.174],[.31,.2],[.23,.222],[.19,.234]];
-      const R=y=>{for(let k=0;k<PR.length-1;k++){const [y1,r1]=PR[k],[y2,r2]=PR[k+1];if(y<=y1&&y>=y2)return r1+(r2-r1)*(y1-y)/(y1-y2)}return .1};
-      const sz=(x,y)=>{const r=R(y),xl=x/W,zl=Math.sqrt(Math.max(1e-6,r*r-xl*xl));return (zl+.1*Math.exp(-(((y-.712)/.046)**2))*(zl/r)**2)*.78*W+.004};
-      const vstrip=(ya,yb,w,n)=>{for(let k=0;k<n;k++){const y1=ya+(yb-ya)*k/n,y2=ya+(yb-ya)*(k+1)/n,z1=sz(0,y1),z2=sz(0,y2),b=box(w,Math.hypot(y2-y1,z2-z1)*1.12,.006,trim);b.position.set(0,(y1+y2)/2,(z1+z2)/2);b.rotation.x=Math.atan2(z2-z1,y2-y1);f.add(b)}};
-      vstrip(.775,.6,.026,9);
-      {const y=.705,n=6,x0=-.062,x1=.062;for(let k=0;k<n;k++){const xa=x0+(x1-x0)*k/n,xb=x0+(x1-x0)*(k+1)/n,za=sz(xa,y),zb=sz(xb,y),b=box(Math.hypot(xb-xa,zb-za)*1.12,.026,.006,trim);b.position.set((xa+xb)/2,y,(za+zb)/2);b.rotation.y=Math.atan2(-(zb-za),xb-xa);f.add(b)}
-       for(const [px,py] of [[0,.78],[0,.6],[x0,y],[x1,y]]){const fl=ball(.011,trim,8,6);fl.scale.z=.5;fl.position.set(px,py,sz(px,py));f.add(fl)}}
+    if(FEM&&!o.dress){// both crosses are laid on the cloth in short strips that follow the body, so they never float or poke out
+      const vstrip=(ya,yb,w,n)=>{for(let k=0;k<n;k++){const y1=ya+(yb-ya)*k/n,y2=ya+(yb-ya)*(k+1)/n,z1=fsz(0,y1,s),z2=fsz(0,y2,s),b=box(w,Math.hypot(y2-y1,z2-z1)*1.12,.006,trim);b.position.set(0,(y1+y2)/2,(z1+z2)/2);b.rotation.x=Math.atan2(z2-z1,y2-y1);f.add(b)}};
+      vstrip(.775,.6,.026,12);
+      {const y=.7,n=10,x0=-.066,x1=.066;for(let k=0;k<n;k++){const xa=x0+(x1-x0)*k/n,xb=x0+(x1-x0)*(k+1)/n,za=fsz(xa,y,s),zb=fsz(xb,y,s),b=box(Math.hypot(xb-xa,zb-za)*1.12,.026,.006,trim);b.position.set((xa+xb)/2,y,(za+zb)/2);b.rotation.y=Math.atan2(-(zb-za),xb-xa);f.add(b)}
+       for(const [px,py] of [[0,.78],[0,.6],[x0,y],[x1,y]]){const fl=ball(.011,trim,8,6);fl.scale.z=.5;fl.position.set(px,py,fsz(px,py,s));f.add(fl)}}
       vstrip(.44,.215,.022,7);continue}
     const z=s*(FEM?.112:.101)*W,r=s*(FEM?.24:.1);
     const v=box(.026,.21,.008,trim);v.position.set(0,.665,z);v.rotation.x=r;f.add(v);
@@ -1369,12 +1374,18 @@ function buildFigure(o){
     for(let i=1;i<10;i++){const p=a.clone().lerp(b,i/10);p.z+=.012;const ap=cyl(.012,.012,.045,pm('#6e4524'),8);ap.position.set(p.x,p.y-.02,p.z);f.add(ap);const cp=cyl(.013,.013,.01,brass,8);cp.position.set(p.x,p.y+.005,p.z);f.add(cp)}
     const horn=cone(.03,.15,pm('#d8c8a0'),10);horn.position.set(.15*W,.42,.06);horn.rotation.set(.3,0,2.6);f.add(horn);
   }else if(o.weapon!=='musket'&&!o.dress){
-    const a=V3(.12*W,.79,.075),b=V3(-.135*W,.48,.09);const bd=limb(a,b,.011,.011,leather,6);bd.scale.x=2.2;f.add(bd);
+    const a=V3(.12*W,.79,.075),b=V3(-.135*W,.48,.09);
+    if(FEM){let pv=null;for(let k=0;k<=10;k++){const t=k/10,x=(.1-.19*t)*W,y=.795-.215*t,pt=V3(x,y,fsz(x,y,1)+.006);if(pv){const sg=box(.03,pv.distanceTo(pt)*1.1,.007,leather);sg.position.copy(pv).add(pt).multiplyScalar(.5);sg.quaternion.setFromUnitVectors(V3(0,1,0),pt.clone().sub(pv).normalize());f.add(sg)}pv=pt}}
+    else{const bd=limb(a,b,.011,.011,leather,6);bd.scale.x=2.2;f.add(bd)}
   }
   if(o.weapon!=='musket'&&o.weapon!=='halberd'&&o.weapon!=='dagger'&&!o.dress){
-    f.add(limb(V3(-.13*W,.5,-.03),V3(-.21*W,.16,-.25),.018,.014,leather));
+    if(FEM){const ux=-.9,uz=-.44,pt=(y,ex)=>{const r=FR(y)+ex;return V3(ux*r*W,y,uz*r*.78*W)},t0=pt(.565,.03),t1=pt(.12,.05);
+      f.add(limb(t0,t1,.017,.012,leather));const ch=ball(.015,brass);ch.position.copy(t1);f.add(ch);
+      const lk=mesh(new T.TorusGeometry(.019,.005,5,12),brass);lk.position.copy(t0);lk.rotation.y=.5;f.add(lk);
+      f.add(limb(pt(.592,.004),t0,.006,.006,leather,5))}
+    else{f.add(limb(V3(-.13*W,.5,-.03),V3(-.21*W,.16,-.25),.018,.014,leather));
     const ch=ball(.016,brass);ch.position.set(-.215*W,.15,-.26);f.add(ch);
-    const lk=mesh(new T.TorusGeometry(.02,.005,5,12),brass);lk.position.set(-.135*W,.49,-.035);lk.rotation.y=.5;f.add(lk);
+    const lk=mesh(new T.TorusGeometry(.02,.005,5,12),brass);lk.position.set(-.135*W,.49,-.035);lk.rotation.y=.5;f.add(lk)}
   }
   if(!o.dress){const pouch=box(.055,.065,.035,leather);pouch.position.set(.095*W,.5,.07);pouch.rotation.y=-.6;f.add(pouch);
   const flap=box(.058,.025,.038,pm('#3e2714'));flap.position.set(.095*W,.53,.072);flap.rotation.y=-.6;f.add(flap)}
@@ -1401,7 +1412,7 @@ function buildFigure(o){
   const hd=new T.Group();hd.position.set(0,.905,.008);f.add(hd);
   const sk=new T.Color(o.skin||'#e2b48c'),shade=pm('#'+sk.clone().multiplyScalar(.78).getHexString(),{roughness:.85}),lipM=pm('#'+sk.clone().lerp(new T.Color(o.fem||o.dress?'#b04050':'#9a4a42'),o.fem||o.dress?.6:.45).getHexString());
   const head=lathe([[0,-.092],[.03,-.09],[.05,-.078],[.06,-.055],[.066,-.025],[.071,.008],[.072,.035],[.064,.065],[.046,.088],[.02,.098],[0,.1]],skin,28);head.scale.set(FEM?.77:.83,FEM?1.04:1.08,FEM?.97:1);hd.add(head);
-  const chin=ball(FEM?.015:.022,skin,12,10);chin.scale.set(1,.8,.8);chin.position.set(0,FEM?-.068:-.07,FEM?.045:.05);hd.add(chin);
+  const chin=ball(FEM?.02:.022,skin,12,10);if(FEM){chin.scale.set(1.15,.5,.75);chin.position.set(0,-.074,.036)}else{chin.scale.set(1,.8,.8);chin.position.set(0,-.07,.05)}hd.add(chin);
   const brow=ball((o.fem||o.dress)?.03:.036,skin,14,8);brow.scale.set(1.1,(o.fem||o.dress)?.14:.2,.25);brow.position.set(0,.03,.062);hd.add(brow);
   hd.add(limb(V3(0,.022,.071),V3(0,-.012,.084),FEM?.005:.006,FEM?.008:.0095,skin,10));
   const tip=ball(FEM?.008:.0095,skin,10,8);tip.position.set(0,-.014,.083);hd.add(tip);
@@ -1410,10 +1421,10 @@ function buildFigure(o){
     const ey=ball(FEM?.0118:.0092,pm('#e8e2d6',{roughness:.5}),10,8);ey.scale.set(1.3,FEM?.82:.74,.45);ey.position.set(s*.022,.012,.07);hd.add(ey);
     const ir=ball(FEM?.0076:.0058,pm(o.eyes||'#3a2616',{roughness:.25}),8,6);ir.scale.set(1,1,.5);ir.position.set(s*.022,.0115,.0748);
     const hl=ball(.0018,glow('#ffffff'),4,3);hl.position.set(s*.022+.002,.0135,.0775);hd.add(hl);hd.add(ir);
-    const lid=ball(.0098,shade,10,6);lid.scale.set(1.38,.32,.5);lid.position.set(s*.022,.0185,.0702);hd.add(lid);
-    if(FEM){hd.add(limb(V3(s*.011,.03,.073),V3(s*.024,.036,.071),.0032,.0026,hairM,6));hd.add(limb(V3(s*.024,.036,.071),V3(s*.037,.029,.064),.0026,.0016,hairM,6));
-      const lash=limb(V3(s*.0095,.019,.0765),V3(s*.036,.022,.071),.0022,.0032,pm('#1a120c',{roughness:.6}),6);hd.add(lash);
-      const tail=limb(V3(s*.036,.022,.071),V3(s*.043,.027,.066),.003,.001,pm('#1a120c',{roughness:.6}),5);hd.add(tail);
+    const lid=ball(.0098,shade,10,6);lid.scale.set(1.38,FEM?.2:.32,.5);lid.position.set(s*.022,FEM?.0205:.0185,.0702);hd.add(lid);
+    if(FEM){hd.add(limb(V3(s*.011,.035,.072),V3(s*.024,.039,.07),.0024,.0022,hairM,6));hd.add(limb(V3(s*.024,.039,.07),V3(s*.037,.034,.064),.0022,.0012,hairM,6));
+      const lash=limb(V3(s*.0095,.0185,.0765),V3(s*.036,.021,.071),.0012,.002,pm('#1a120c',{roughness:.6}),6);hd.add(lash);
+      const tail=limb(V3(s*.036,.021,.071),V3(s*.042,.0245,.067),.002,.0008,pm('#1a120c',{roughness:.6}),5);hd.add(tail);
 
       const ring=ball(.0055,metal('#e9c94a'),8,6);ring.position.set(s*.058,-.022,-.002);hd.add(ring);const drop=ball(.0045,pm('#f4f1e8',{roughness:.2}),8,6);drop.position.set(s*.058,-.031,-.002);hd.add(drop)}
     else{const br=limb(V3(s*.01,.031,.072),V3(s*.036,.028,.064),.0048,.003,hairM,6);hd.add(br)}
