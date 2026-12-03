@@ -717,6 +717,7 @@ function hit(t,n,cause,by){
   }
   if(t.hp<=0){
     t.hp=0;t.alive=false;
+    if(t.bomb){(S.loose=S.loose||[]).push({c:t.bomb,dmg:t.dmg,name:t.type==='grenadier'&&t.look==='petardier'?'petard':'grenade'});t.bomb=null}
     if(t.side==='enemy'){
       say(`${t.name} falls.`);bark(t,'fall',.45);bark(by&&by.side==='hero'?by:null,'kill',.6);
       if(t.type==='rival'){S.run.rivalSlain=(S.run.rivalSlain|0)+1;S.run.rivalFled=false;panache(2,'the rival is beaten',t.x,t.y)}
@@ -765,9 +766,9 @@ function laneCells(e){
   return out;
 }
 function blast(c){const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inB(c[0]+dx,c[1]+dy))out.push([c[0]+dx,c[1]+dy]);return out}
-function lanes(){const out=[];for(const e of enemies()){if(e.aim)out.push(...laneCells(e));if(e.bomb)out.push(...blast(e.bomb))}return out}
+function lanes(){const out=[];for(const e of enemies()){if(e.aim)out.push(...laneCells(e));if(e.bomb)out.push(...blast(e.bomb))}for(const b of S.loose||[])out.push(...blast(b.c));return out}
 function aimLanes(){const out=[];for(const e of enemies())if(e.aim)out.push(...laneCells(e));return out}
-function bombs(){return enemies().filter(e=>e.bomb).map(e=>e.bomb)}
+function bombs(){return enemies().filter(e=>e.bomb).map(e=>e.bomb).concat((S.loose||[]).map(b=>b.c))}
 function rngE(seed){let s=(seed*2654435761)>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 const isLow=(x,y)=>!!(S.low&&S.low[x+','+y]);
 /* What a ball or a thrown knife meets on the straight line between two squares, at any angle. Tall things (walls, pillars,
@@ -1098,7 +1099,9 @@ function enemyAct(e){
 function burn(){for(const f of (S.fires||[]).slice()){f.turns--;
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const u=unitAt(f.x+dx,f.y+dy);if(u){fx(u.x,u.y,'Burned','note');hit(u,1,'fire')}}
     if(f.turns<=0){S.fires.splice(S.fires.indexOf(f),1);S.tiles[f.y][f.x]='.';say(`The ${S.fight.prop} burns down to ash.`)}}}
-function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();for(const h of heroes())h.prev=null;return enemies()}
+function looseBombs(){for(const b of (S.loose||[]).splice(0)){if(S.result)break;say(`The ${b.name} left on the floor bursts.`);fx(b.c[0],b.c[1],'Boom','boom');
+    for(const [x,y] of blast(b.c)){const u=unitAt(x,y);if(u)hit(u,b.dmg,'bomb',{side:'enemy'});if(tileAt(x,y)==='K')explode(x,y,{side:'enemy'})}}checkEnd()}
+function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();looseBombs();for(const h of heroes())h.prev=null;return enemies()}
 function beginPlayerPhase(){
   S.phase='player';S.turn++;S.heroic=false;
   const g=S.fight.goal||{};
@@ -1134,7 +1137,7 @@ function wind(u){if(!canWind(u))return false;S.run.panache-=COST.wind;u.winded=t
   say(`${u.name} catches a breath and recovers.`);fx(u.x,u.y,'Recover','gold');bark(u,'wind');return true}
 const SHOP=[
  {id:'surgeon',name:'The Surgeon',cost:3,text:'Stitches and brandy: the whole company mends its wounds.',apply:r=>{for(const h of Object.values(r.heroes))h.hp=Math.min(h.maxhp,h.hp+5)}},
- {id:'master',name:'A Fencing Master',cost:4,text:"An hour's hard lesson: choose one more reward.",apply:r=>{}},
+ {id:'master',name:'A Fencing Master',cost:4,text:'A second reward: choose one more from a fresh list of three.',apply:r=>{}},
  {id:'scouts',name:'Scouts on the Road',cost:3,text:'Local boys watch ahead: the enemy starts the next fight dazed.',apply:r=>{r.ambush=true}},
  {id:'coats',once:true,name:'Buff Coats',cost:6,text:'Thick leather coats for the whole company: everyone is harder to put down.',apply:r=>{for(const h of Object.values(r.heroes)){h.maxhp+=2;h.hp+=2}}},
  {id:'steel',once:true,name:'Toledo Steel',cost:7,text:'Fresh blades and barrels from a Spanish smith: every sword and pistol hits harder.',apply:r=>{for(const h of Object.values(r.heroes))for(const k of ['lunge','strike','pistol','stab'])if(h[k]!=null)h[k]++}},
@@ -3018,7 +3021,7 @@ function show(){
     go(run.fight===0?'Draw swords':'En avant',()=>run.parleyDone===run.node&&run.retries?enterFight():beginFight(false));
   }else if(screen==='talk'&&TQ){talkCard(add);return
   }else if(screen==='upgrade'){
-    add('div','eyebrow','The field is yours');add('h2','','Choose a reward');
+    add('div','eyebrow','Victory · the field is yours');add('h2','','Choose your reward');add('p','','Your prize for this battle: one of these, yours for the rest of the mission.');
     const s=summary,lines=[...s.notes];
     lines.push('A night at an inn eases everyone’s wounds.');lines.push(`You earned ${s.earned} Panache in that fight, and carry ${run.panache} in all.`);
     add('p','note',lines.join(' '));
@@ -3032,7 +3035,7 @@ function show(){
       b.addEventListener('click',()=>{if(!E.buy(run,o.id))return;if(o.id==='master'){offer=E.offers(run);summary.extra=true;screen='upgrade2'}show()})}
     go('Ride on',()=>{E.leaveShop(run);const opts=E.routeOptions(run);if(opts.length>1)screen='route';else{E.chooseRoute(run,opts[0].id);screen='journey'}show()});
   }else if(screen==='upgrade2'){
-    add('div','eyebrow','The fencing master');add('h2','','Choose one more reward');
+    add('div','eyebrow','The fencing master');add('h2','','A second reward');add('p','','On top of your prize for the battle: choose one more.');
     for(const o of offer){const b=add('button','choice',`<b>${o.name}</b><span>${o.text}</span>`);b.type='button';
       b.addEventListener('click',()=>{E.applyUpgrade(run,o.id);screen='shop';show()})}
   }else if(screen==='route'){
