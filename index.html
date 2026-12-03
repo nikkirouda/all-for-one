@@ -1312,14 +1312,14 @@ const POSE={
 const HEADS=new Map();
 function headSurface(FEM){
   const key=FEM?'f':'m';if(HEADS.has(key))return HEADS.get(key);
-  const a=FEM?.057:.061,hy=.104,hb=FEM?.09:.098,zf=.071,zb=.075,SW=76,SH=58;
+  const a=FEM?.058:.061,hy=.104,hb=FEM?.08:.089,zf=.071,zb=.075,SW=76,SH=58;
   const ss=(x,e0,e1)=>{const t=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return t*t*(3-2*t)},G=(X,Y,x0,y0,sx,sy)=>Math.exp(-(((X-x0)/sx)**2)-(((Y-y0)/sy)**2));
   const shape=(dx,dy,dz)=>{
     if(dy<0){const r=Math.hypot(dx,dz);if(r>1e-4){const k=Math.pow(r,-.62*ss(-dy,.2,1));dx*=k;dz*=k}}
     let X=dx*a,Y=dy*(dy>0?hy:hb),Z=dz*(dz>0?zf:zb);
     const u=Y<0?-Y/hb:0;
     // jaw: full width to the cheekbone, then in to the chin (squarer for men, a softer taper for women)
-    X*=1-(FEM?.5:.38)*Math.pow(u,FEM?1.6:2.1);
+    X*=1-(FEM?.52:.38)*Math.pow(u,FEM?1.9:2.1);
     if(dz>0)Z*=1-.22*u*u;else Z*=1-.4*u;
     Z+=(FEM?.013:.02)*ss(u,.45,1);                // the chin sits a little forward of the neck
     if(dy>.2&&dz>0)Z*=1-.05*ss(dy,.2,.8);        // forehead slopes back a little
@@ -1330,10 +1330,10 @@ function headSurface(FEM){
       const nw=FEM?.0056:.0068,nx=Math.exp(-((X/nw)**2));                                                // nose: bridge to tip
       let h=0;if(Y<.034&&Y>-.014)h=.003+((FEM?.0118:.0165)-.003)*Math.pow(ss(.034-Y,0,.048),FEM?1.5:1.2);else if(Y<=-.014)h=(FEM?.0118:.0165)*(1-ss(-.014-Y,0,.012));
       d+=nx*h+G(X,Y,0,-.0125,.0078,.007)*(FEM?.0034:.0036)+G(ax,Y,.0082,-.0165,.0048,.0046)*(FEM?.0036:.0052);
-      d+=(FEM?.0012:.002)*G(ax,Y,.034,-.004,.018,.016);                                                             // cheekbones
-      d+=.003*G(X,Y,0,-.043,.021,.013);                                                                 // mouth mound
-      d-=.0016*G(X,Y,0,-.0575,.012,.0045);                                                               // dip under the lip
-      d+=(FEM?.0012:.0042)*G(X,Y,0,FEM?-.072:-.078,FEM?.014:.0155,.012);                                          // chin
+      d+=(FEM?.002:.002)*G(ax,Y,.036,-.002,.018,.015);                                                             // cheekbones
+      d+=.003*G(X,Y,0,-.04,.022,.012);                                                                 // mouth mound
+      d-=.0016*G(X,Y,0,-.0525,.012,.004);                                                               // dip under the lip
+      d+=(FEM?.0012:.0042)*G(X,Y,0,FEM?-.064:-.071,FEM?.014:.0155,.011);                                          // chin
       d-=(FEM?.0003:.0009)*G(ax,Y,.03,-.03,.012,.016);                                                               // soft hollow of the cheek
       Z+=d*m}
     return [X,Y,Z];
@@ -1376,7 +1376,7 @@ function sculptHead(hd,o,FEM,skin,hairM){
   // eyes: an eyeball set in the socket behind lids of skin with an almond opening; iris, pupil and a catch-light
   const white=pm('#f2ede4',{roughness:.3}),iris=pm(o.eyes||(FEM?'#4d7a5c':'#5a3c22'),{roughness:.15}),irisRim=pm('#'+new T.Color(o.eyes||(FEM?'#4d7a5c':'#5a3c22')).multiplyScalar(.45).getHexString(),{roughness:.3}),lidM=pm('#'+sk.clone().multiplyScalar(.93).getHexString(),{roughness:.8,side:T.DoubleSide});
   const EW=.8,EU=FEM?.46:.34,EL=.2,ETILT=FEM?.09:.03;        // opening: half-width, upper and lower height (as fractions of the eyeball), outer-corner lift
-  for(const s of [-1,1]){const ex=s*.0235,ey=.0155,R=FEM?.0112:.0098,SX=1.22,SZ=.8,ez=fz(ex,ey)-R*SZ*.62;
+  for(const s of [-1,1]){const ex=s*.0235,ey=.0155,R=FEM?.0118:.0098,SX=1.22,SZ=.8,ez=fz(ex,ey)-R*SZ*.62;
     const eb=ball(R,white,18,12);eb.scale.set(SX,1,SZ);eb.position.set(ex,ey,ez);hd.add(eb);
     // the opening, in the eyeball's own unit directions (x across, y up, z forward): an almond, higher above than below, lifted at the outer corner
     const edge=(x,up)=>{const t=Math.max(0,1-(x/EW)**2);return (up?EU:-EL)*Math.pow(t,up?.8:.9)+ETILT*s*x};
@@ -1400,15 +1400,15 @@ function sculptHead(hd,o,FEM,skin,hairM){
   }
   // lips: seated in the mouth mound, a bowed upper and a fuller lower
   const lipC='#'+sk.clone().lerp(new T.Color(FEM?'#b23a4c':'#8e4a40'),FEM?.62:.4).getHexString(),lipM=pm(lipC,{roughness:FEM?.35:.6});
-  {const w=FEM?.0162:.0148,ym=-.0425,z0=fz(0,ym),smile=FEM?.0016:.0006;
+  {const w=FEM?.0195:.0178,ym=-.0395,z0=fz(0,ym),smile=FEM?.0016:.0006;
     // each lip is a lens that thins to nothing at the corner of the mouth, wrapped to the face, corners very slightly lifted
     const lipGeo=(hOut,hIn,dep,bow,upper)=>{const g=new T.SphereGeometry(1,28,16),P=g.attributes.position;
       for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=Math.pow(Math.max(0,1-x*x),.5),X=x*w;
         const out=upper?y>0:y<0,hh=(out?hOut:hIn)*(upper&&out?1-bow*Math.exp(-((x/.16)**2))+bow*.5*Math.exp(-(((Math.abs(x)-.3)/.2)**2)):1);
         P.setXYZ(i,X,ym+y*hh*k+smile*x*x,fz(X,ym)-.0004+z*dep*k)}
       g.computeVertexNormals();return g};
-    hd.add(mesh(lipGeo(FEM?.0052:.0032,.0012,.0034,FEM?.3:.18,true),lipM));
-    hd.add(mesh(lipGeo(FEM?.0064:.004,.0012,.004,0,false),lipM));
+    hd.add(mesh(lipGeo(FEM?.0054:.0032,.0012,.0034,FEM?.3:.18,true),lipM));
+    hd.add(mesh(lipGeo(FEM?.007:.004,.0012,.004,0,false),lipM));
     const seam=mesh(lipGeo(.0006,.0006,.0039,0,true),pm('#'+sk.clone().multiplyScalar(.4).getHexString(),{roughness:.9}));hd.add(seam)}
   // hair: a fitted cap cut from the skull itself (hairline high on the brow, down past the temples, round the back)
   const hairline=(X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X)/HS.a;if(dz<-.12)return Y+.058;const front=FEM?.082-.05*Math.pow(ax,1.2):.07-.022*ax*ax,tb=(FEM?-.004:.012)+(dz-.1)*.09;return Math.max(Y-front,Math.min((.42-dz)*.05,Y-tb))};
@@ -1417,13 +1417,13 @@ function sculptHead(hd,o,FEM,skin,hairM){
   // whiskers, cut from the same surface
   if(o.beard){const bm=pm(o.beard,{roughness:.95,side:T.DoubleSide});
     const geo=headShell(FEM,'beard',H=>H.shell((X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X),edge=-.03+.03*Math.pow(Math.min(1,ax/.05),1.6);
-        return Math.min(edge-Y,.004-Y,(dz+.25)*.05,Math.max(ax-.0155,Y+.0345,-.0535-Y),Math.max(ax-.02,-.036-Y))},(X,Y,Z)=>.0035+.0045*ss01((-.03-Y)/.05),(p,X,Y,Z)=>{const w=ss01((-.05-Y)/.045);p[1]-=.02*w;p[2]+=.004*w;return p}));
+        return Math.min(edge-Y,.004-Y,(dz+.25)*.05,Math.max(ax-.0195,Y+.032,-.049-Y),Math.max(ax-.022,-.034-Y))},(X,Y,Z)=>.0035+.0045*ss01((-.03-Y)/.05),(p,X,Y,Z)=>{const w=ss01((-.05-Y)/.045);p[1]-=.02*w;p[2]+=.004*w;return p}));
     hd.add(mesh(geo,bm))}
   if(o.stache||o.beard){const sm=pm(o.stache||o.beard,{roughness:.85});
-    for(const s of [-1,1]){const q=[[.0015,-.0322,.0048],[.011,-.0352,.0046],[.021,-.0372,.0036],[.03,-.0335,.0022],[.0345,-.0275,.0012]].map(([x,y,r])=>[V3(s*x,y,fz(s*x,y)+.0022),r]);
+    for(const s of [-1,1]){const q=[[.0015,-.0298,.0044],[.011,-.0322,.0042],[.021,-.0345,.0034],[.03,-.0315,.0021],[.0345,-.026,.0012]].map(([x,y,r])=>[V3(s*x,y,fz(s*x,y)+.0022),r]);
       for(let k=0;k<(o.stache?4:2);k++)hd.add(limb(q[k][0],q[k+1][0],q[k][1],q[k+1][1],sm,7))}}
   if(o.goatee){const gm=pm(o.stache||o.beard||'#1b1410',{roughness:.9,side:T.DoubleSide});
-    const geo=headShell(FEM,'goatee',H=>H.shell((X,Y,Z,dx,dy,dz)=>Math.min(dz*.05,.0135+.004*ss01((-.06-Y)/.03)-Math.abs(X),-.052-Y),(X,Y,Z)=>.003,(p,X,Y,Z)=>{const w=ss01((-.068-Y)/.03),c=1-.55*w;p[0]*=c;p[1]-=.03*w;p[2]+=.006*w;return p}));
+    const geo=headShell(FEM,'goatee',H=>H.shell((X,Y,Z,dx,dy,dz)=>Math.min(dz*.05,.0135+.004*ss01((-.055-Y)/.03)-Math.abs(X),-.048-Y),(X,Y,Z)=>.003,(p,X,Y,Z)=>{const w=ss01((-.068-Y)/.03),c=1-.55*w;p[0]*=c;p[1]-=.03*w;p[2]+=.006*w;return p}));
     hd.add(mesh(geo,gm))}
 }
 const ss01=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
