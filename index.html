@@ -2503,8 +2503,8 @@ function sync3D(){
   let wait=0;for(const a of anims){const o=G.units.get(a.from);if(o&&o.t<1)wait=Math.max(wait,(1-o.t)*300+60)}
   const play=()=>{let delay=0;
   for(const a of anims){const o=G.units.get(a.from),dx=a.tx-a.fx,dz=a.ty-a.fy;if(o){o.face=Math.atan2(dx,dz);o.root.rotation.y=o.face}
-    if(a.k==='melee'||a.k==='kick'){const sw=a.k==='kick'?'kick':swingOf(a.from);if(o){o.lunge=0;o.swing=sw}SFX.play(a.k==='kick'?'thud':'clash',.1);delay=Math.max(delay,130);
-      const tg=[...G.units.values()].find(q=>q!==o&&q.cx===a.tx&&q.cy===a.ty);setTimeout(()=>{slashFx(a,sw);if(tg){const L=Math.hypot(dx,dz)||1;tg.knock={x:dx/L,z:dz/L,t:0}}},150)}
+    if(a.k==='melee'||a.k==='kick'){const sw=a.k==='kick'?'kick':swingOf(a.from);if(o){o.lunge=0;o.swing=sw}SFX.play(a.k==='kick'?'thud':'clash',sw==='chop'?.26:.1);delay=Math.max(delay,sw==='chop'?260:130);
+      const tg=[...G.units.values()].find(q=>q!==o&&q.cx===a.tx&&q.cy===a.ty);setTimeout(()=>{slashFx(a,sw);if(tg){const L=Math.hypot(dx,dz)||1;tg.knock={x:dx/L,z:dz/L,t:0}}},sw==='chop'?280:150)}
     else if(a.k==='shot'){shoot(a);if(o)o.recoil=0;SFX.play(isBow(a.from)?'twang':'shot');delay=Math.max(delay,170)}
     else if(a.k==='throw'){if(o){o.lunge=0;o.swing='throw'}fly(a,'knife',.32,.25);SFX.play('whoosh');delay=Math.max(delay,330)}
     else if(a.k==='lob'){if(o){o.lunge=0;o.swing='throw'}fly(a,'bomb',.55,1.6);SFX.play('whoosh');delay=Math.max(delay,560)}}
@@ -2685,13 +2685,15 @@ function showBark(b){
 }
 function swingOf(id){const v=unit(id);if(!v)return 'thrust';if(v.type==='hound')return 'thrust';if(v.type==='dragon')return 'swing';
   const lk=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type]||{},w=v.weapon||lk.weapon;
-  return ['broad','greatsword','halberd','blunder'].includes(w)?'swing':'thrust'}
+  return ['broad','greatsword','halberd'].includes(w)?'chop':w==='blunder'?'swing':'thrust'}
 function slashFx(a,kind){
   if(!G.world||kind==='kick')return;
   const at=V3((a.tx-OX),.66,(a.ty-OZ)),from=V3((a.fx-OX),.66,(a.fy-OZ)),dir=at.clone().sub(from).normalize();
   const mat=new T.MeshBasicMaterial({color:0xf6f0dc,transparent:true,opacity:.9,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});
   let m;
-  if(kind==='swing'){m=new T.Mesh(new T.RingGeometry(.3,.4,24,1,-1.2,2.4),mat);m.position.copy(at).addScaledVector(dir,-.25);m.lookAt(from);m.rotateZ((Math.random()-.5)*1.4)}
+  if(kind==='chop'){m=new T.Mesh(new T.RingGeometry(.42,.56,24,1,.15,1.7),mat);m.position.copy(at).addScaledVector(dir,-.5);m.position.y=.7;
+    const side=V3(-dir.z,0,dir.x);m.lookAt(m.position.clone().add(side))}
+  else if(kind==='swing'){m=new T.Mesh(new T.RingGeometry(.3,.4,24,1,-1.2,2.4),mat);m.position.copy(at).addScaledVector(dir,-.25);m.lookAt(from);m.rotateZ((Math.random()-.5)*1.4)}
   else{m=new T.Mesh(new T.ConeGeometry(.035,.6,6),mat);m.position.copy(at).addScaledVector(dir,-.45);m.quaternion.setFromUnitVectors(V3(0,1,0),dir);m.userData.adv=dir.clone().multiplyScalar(1.6)}
   m.userData.slash={life:.26,max:.26};G.world.add(m);G.parts.push(m);
 }
@@ -2755,7 +2757,13 @@ function loop(now){
     o.fig.position.y=.078+Math.sin(time*2.2+o.seed)*.006;
     // Attack motion: wind up, strike, recover. A swung weapon also twists the body through the blow.
     let fz=0,fx=0,rx=0,ry=0;
-    if(o.lunge!=null){o.lunge+=dt/(o.swing==='throw'?.3:.42);const k=Math.min(1,o.lunge),sw=o.swing==='swing',reach=o.swing==='throw'?.14:o.swing==='kick'?.3:.4;
+    if(o.lunge!=null&&o.swing==='chop'){// an overhead chop: rear back with the weapon high, then bring it down hard
+      o.lunge+=dt/.52;const k=Math.min(1,o.lunge);
+      if(k<.38){const q=k/.38,e=q*q*(3-2*q);fz=-.1*e;rx=-.34*e}
+      else if(k<.56){const q=(k-.38)/.18,e=q*q;fz=-.1+.34*e;rx=-.34+.88*e}
+      else{const q=(k-.56)/.44,e=q*q*(3-2*q);fz=.24*(1-e);rx=.54*(1-e)}
+      if(o.lunge>=1){o.lunge=null;o.swing=null}}
+    else if(o.lunge!=null){o.lunge+=dt/(o.swing==='throw'?.3:.42);const k=Math.min(1,o.lunge),sw=o.swing==='swing',reach=o.swing==='throw'?.14:o.swing==='kick'?.3:.4;
       if(k<.3){const q=k/.3;fz=-.07*q;rx=-.18*q;ry=sw?.75*q:0}
       else if(k<.55){const q=(k-.3)/.25,e=1-(1-q)*(1-q);fz=-.07+(reach+.07)*e;rx=-.18+(o.swing==='kick'?.02:.4)*e;ry=sw?.75-1.6*e:0}
       else{const q=(k-.55)/.45,e=q*q*(3-2*q);fz=reach*(1-e);rx=(o.swing==='kick'?-.16:.22)*(1-e);ry=sw?-.85*(1-e):0}
