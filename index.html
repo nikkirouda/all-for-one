@@ -1230,7 +1230,7 @@ function enemyAct(e){
         e.x=ox;e.y=oy;if(best){e.x=best.x;e.y=best.y;tread(e)}else approach(e,heroes());t=enemyShot(e,5,false)}
       if(t){
         bark(e,'aim',.35);e.face=[t.to.x-e.x,t.to.y-e.y];e.reload=true;
-        const tg=t.first||(t.keg&&{x:t.keg[0],y:t.keg[1]})||t.to;anim('shot',e,tg);fx(e.x,e.y,'Bang!','boom');
+        const tg=t.first||(t.keg&&{x:t.keg[0],y:t.keg[1]})||t.to;anim('shot',e,tg);if(e.look==='crossbow')fx(e.x,e.y,'Twang!','note');else fx(e.x,e.y,'Bang!','boom');
         if(!shotHits(t.n)){say(`${e.name} fires and the ball goes wide.`);fx(tg.x,tg.y,'Miss','note')}
         else if(t.first){say(`${e.name} fires and hits ${t.first.name}.`);hit(t.first,e.dmg,'musket',e)}
         else if(t.keg){say(`${e.name} fires into a powder keg.`);explode(t.keg[0],t.keg[1],e)}
@@ -1355,7 +1355,7 @@ const ENEMY_TAG={arquebusier:'Arquebus',duelista:'Duelist',pikeman:'Pike',hound:
 // ---- Missions V and VI: looks, creatures (2026-12-03) ----
 Object.assign(LOOK,{
  dragonsworn:{helmet:true,armour:true,plate:'#5a6a4a',tabard:'#2f4a32',cross:'#c8402f',noCross:true,sash:'#c8402f',doublet:'#3a4a34',breeches:'#22301f',beard:'#3a2a1c',weapon:'broad'},
- crossbow:{hat:'#2f3a2a',band:'#c8402f',noPlume:true,tabard:'#3a5238',cross:'#c8402f',noCross:true,bandolier:true,doublet:'#5a6a4a',breeches:'#2a2f24',stache:'#3a2a1c',hair:'#3a2a1c',weapon:'musket'},
+ crossbow:{hat:'#2f3a2a',band:'#c8402f',noPlume:true,tabard:'#3a5238',cross:'#c8402f',noCross:true,doublet:'#5a6a4a',breeches:'#2a2f24',stache:'#3a2a1c',hair:'#3a2a1c',weapon:'crossbow'},
  firepriest:{hat:'#7a1a12',band:'#e08a2e',noPlume:true,tabard:'#8a2218',cross:'#e9c94a',noCross:true,cape:'#6a1810',doublet:'#8a2218',breeches:'#4a120c',beard:'#c8c0b0',hair:'#c8c0b0',weapon:'grenade',bandolier:true},
  garin:{helmet:true,armour:true,plate:'#b8983a',tabard:'#2f4a32',cross:'#e9c94a',cape:'#8a2218',doublet:'#3a4a34',breeches:'#22301f',stache:'#2a1c12',goatee:true,hair:'#2a1c12',wide:true,weapon:'rapier',offhand:true},
  watch:{hat:'#2a2620',band:'#8a6a3e',noPlume:true,tabard:'#5a4a3a',cross:'#e0b040',noCross:true,doublet:'#7a6a54',breeches:'#3a3028',beard:'#6a5a48',hair:'#6a5a48',weapon:'broad'},
@@ -1598,6 +1598,17 @@ function weapon(kind){
     const lock=box(.006,.07,.035,metal('#8a8d96'));lock.position.set(.018,-.01,.012);w.add(lock);
     const wheel=cyl(.016,.016,.008,brass,12);wheel.rotation.z=Math.PI/2;wheel.position.set(.022,-.01,.02);w.add(wheel);
     const tg=mesh(new T.TorusGeometry(.018,.003,5,12,Math.PI),brass);tg.position.set(0,-.035,.04);tg.rotation.y=Math.PI/2;w.add(tg);
+  }else if(kind==='crossbow'){
+    const steel=metal('#8a8d96'),cord=pm('#e8e0c8');
+    const st=box(.04,.62,.045,wood);st.position.set(0,.33,.012);w.add(st);
+    const butt=box(.05,.16,.1,wood);butt.position.set(0,.04,.035);butt.rotation.x=.12;w.add(butt);
+    const tips=[];for(const s of [-1,1]){const a=V3(s*.02,.6,0),m=V3(s*.15,.57,0),b=V3(s*.25,.5,0);w.add(limb(a,m,.014,.011,steel,8));w.add(limb(m,b,.011,.007,steel,8));const j=ball(.011,steel,6,5);j.position.copy(m);w.add(j);tips.push(b)}
+    const nut=V3(0,.34,-.016);for(const t of tips)w.add(limb(t,nut,.003,.003,cord,4));
+    const lash=box(.05,.035,.052,pm('#b39b6a'));lash.position.set(0,.6,.008);w.add(lash);
+    const bolt=cyl(.005,.005,.3,pm('#c8a878'),6);bolt.position.set(0,.5,-.018);w.add(bolt);const hd=cone(.011,.04,steel,4);hd.position.set(0,.67,-.018);w.add(hd);
+    for(const r of [0,2.1,4.2]){const fl=box(.002,.05,.018,pm('#b0212e'));fl.position.set(Math.sin(r)*.008,.37,-.018+Math.cos(r)*.008);fl.rotation.y=r;w.add(fl)}
+    const stir=mesh(new T.TorusGeometry(.032,.005,5,12),steel);stir.position.set(0,.675,.008);stir.rotation.y=Math.PI/2;w.add(stir);
+    const tk=box(.008,.12,.01,steel);tk.position.set(0,.22,.045);tk.rotation.x=-.15;w.add(tk);
   }else if(kind==='musket'){
     const bar=cyl(.014,.017,.78,metal('#43444c'),12);bar.position.y=.64;w.add(bar);
     const st=box(.04,.55,.05,wood);st.position.set(0,.3,.018);w.add(st);
@@ -1646,6 +1657,7 @@ const POSE={
  dagger:{R:[V3(.21,.63,.12),V3(.2,.66,.27)],L:[V3(-.22,.64,.1),V3(-.17,.7,.24)],dir:V3(0,.7,1)},
  grenade:{R:[V3(.25,.86,-.06),V3(.21,1.03,-.1)],L:[V3(-.2,.68,.14),V3(-.06,.72,.26)],dir:V3(0,1,0)},
  musket:{R:[V3(.2,.66,0),V3(.07,.72,.1)],L:[V3(-.11,.66,.22),V3(.03,.745,.36)],dir:V3(0,.02,1)},
+ crossbow:{R:[V3(.2,.66,0),V3(.07,.72,.1)],L:[V3(-.11,.66,.22),V3(.03,.745,.36)],dir:V3(0,.02,1)},
  none:{R:[V3(.17,.6,.07),V3(.035,.555,.15)],L:[V3(-.17,.6,.07),V3(-.035,.555,.15)],dir:V3(0,1,0)}
 };
 // ---- Sculpted heads (2026-12-03): one continuous surface per face, with hair and beards cut from the same surface so they fit. ----
@@ -1881,7 +1893,7 @@ function buildFigure(o){
       f.add(hg)}
   }
   const rH=P.R[1].clone();rH.x*=W;const lH=P.L[1].clone();lH.x*=W;
-  if(o.weapon==='musket'||o.weapon==='blunder'){const w=weapon(o.weapon);w.position.set(.07*W,.74,-.08);orient(w,P.dir);f.add(w)}
+  if(o.weapon==='musket'||o.weapon==='blunder'||o.weapon==='crossbow'){const w=weapon(o.weapon);w.position.set(.07*W,.74,-.08);orient(w,P.dir);f.add(w)}
   else if(o.weapon==='halberd'||o.weapon==='pike'){const w=weapon(o.weapon);w.position.copy(rH);orient(w,lH.clone().sub(rH));f.add(w)}
   else if(o.weapon!=='none'){const w=weapon({broad:'broad',pistol:'pistol',dagger:'dagger',grenade:'grenade'}[o.weapon]||'rapier');w.position.copy(rH);orient(w,P.dir);f.add(w)}
   if(o.buckler){const bk=new T.Group();bk.add(cyl(.1,.1,.016,metal('#9aa2ae'),24));bk.add(ball(.03,metal('#cfa24a'),10,8).translateY(.012));const rim=mesh(new T.TorusGeometry(.1,.008,5,24),metal('#cfa24a'));rim.rotation.x=Math.PI/2;bk.add(rim);bk.position.copy(lH);bk.position.z+=.03;orient(bk,V3(.2,.3,1));f.add(bk)}
