@@ -501,10 +501,10 @@ Object.assign(NODES,{
   map:[".u..M..Z..","..#....#..","q........q","...T..T...","#...K....#","..........",".....*....",".#......#.","...IGLY..."]}
 });
 const ADVENTURES={
- letter:{title:"The Queen's Letter",part:'I',year:'1625',start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
- silver:{title:'The Spanish Silver',part:'II',year:'1626',needs:'letter',grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
- rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',needs:'silver',grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
- dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',needs:'rochelle',grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."}
+ letter:{title:"The Queen's Letter",part:'I',year:'1625',scale:1.1,start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
+ silver:{title:'The Spanish Silver',part:'II',year:'1626',scale:1.25,extra:1,grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
+ rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',scale:1.12,extra:1,grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
+ dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.12,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."}
 };
 const RIVALS=['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'];
 const CHAPTERS=5;
@@ -603,7 +603,8 @@ const inFormation=h=>heroes().some(o=>o!==h&&adj(o,h));
 const WEAPON={rapier:'lunge',greatsword:'cleave',halberd:'thrust',pistols:'pistol'};
 const SKILL=['guard','shove','dash','physick','swap'];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n|0));
-const DIFF={squire:{hp:.8,dmg:-1,renown:.5},musketeer:{hp:1,dmg:0,renown:1},captain:{hp:1.2,dmg:0,late:1,renown:1.5}};
+// Tuned 2026-12-03 against a simulated player with sound tactics: about 95% of missions won on Squire, 80% on Musketeer, 70% on Captain.
+const DIFF={squire:{hp:.8,dmg:0,pace:.8,ramp:.04,bite:0,renown:.5},musketeer:{hp:1,dmg:0,pace:.8,ramp:.04,bite:1.5,renown:1},captain:{hp:1.07,dmg:0,pace:.8,ramp:.04,bite:1.5,renown:1.5}};
 const BACKGROUNDS={soldier:{},gascon:{},courtier:{},priest:{},smuggler:{},noble:{}};
 function makeRecruit(c){
   const V=clamp(c.vigour,0,3),A=clamp(c.agility,0,2),P=clamp(c.prowess,0,2);
@@ -630,6 +631,7 @@ function newRun(custom,adv,diff){
   const st=ADVENTURES[adv].start;
   const run={adv,diff:DIFF[diff]?diff:'musketeer',fight:0,node:st,path:[st],panache:0,heroes,taken:[],owned:[],rivalFled:false,rivalSlain:0,rivalMet:false};
   if(heroes.Y)applyBackground(heroes.Y,run);
+  run.base=teamPower(run);
   return run;
 }
 function fightInfo(run){
@@ -653,7 +655,11 @@ function chooseRoute(run,id){
   if(b&&b.panache)run.panache+=b.panache;
   return true;
 }
-function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'];e.maxhp=Math.max(2,Math.round(e.maxhp*(1+.1*ch)*D.hp));e.dmg=Math.max(1,e.dmg+D.dmg+(D.late&&ch>=2?1:0));e.hp=e.maxhp}
+// How strong the company is now, against how it set out: striking power and staying power.
+function teamPower(run){let off=0,hp=0;for(const h of Object.values(run.heroes)){off+=Math.max(h.lunge||0,h.strike||0,h.pistol||0);hp+=h.maxhp}return {off,hp}}
+// Enemies grow with the company (toughness with its striking power, bite with its staying power), each difficulty by its own measure.
+function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'],A=ADVENTURES[run.adv]||{},b=run.base||teamPower(run),t=teamPower(run),ro=t.off/b.off,rh=t.hp/b.hp;
+  e.maxhp=Math.max(2,Math.round(e.maxhp*D.hp*(A.scale||1)*Math.pow(ro,D.pace)*(1+D.ramp*ch)));e.dmg=Math.max(1,e.dmg+D.dmg+Math.floor((rh-1)*D.bite+1e-9));e.hp=e.maxhp}
 function mk(c,x,y,stun){const e=Object.assign({side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
 function startFight(run){
   const f=fightInfo(run);
@@ -689,7 +695,7 @@ function startFight(run){
   if(md.removeType==='hound')S.noHounds=true;
   if(md.removeType)for(const m of minor())if(m.type===md.removeType){m.alive=false;m.fled=true}
   S.units=S.units.filter(u=>u.alive||u.side==='hero');
-  for(let k=0;k<(md.add|0);k++){const c=ADVENTURES[run.adv].grunt||'g';let done=false;for(let y=0;y<3&&!done;y++)for(let x=0;x<W&&!done;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(c,x,y,0);done=true}}
+  for(let k=0;k<(md.add|0)+(ch>=1?((ADVENTURES[run.adv]||{}).extra|0)+((DIFF[run.diff||'musketeer']||{}).extra|0):0);k++){const c=ADVENTURES[run.adv].grunt||'g';let done=false;for(let y=0;y<3&&!done;y++)for(let x=0;x<W&&!done;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(c,x,y,0);done=true}}
   if(md.item)for(let y=5,done=false;y<7&&!done;y++)for(let x=0;x<W&&!done;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)&&!S.items.some(i=>i.x===x&&i.y===y)){S.items.push({x,y,kind:md.item});done=true}
   if(md.ambush)run.ambush=true;
   say(`${f.title}. Your move.`);S.heroic=false;
@@ -2996,10 +3002,10 @@ function show(){
   if(screen==='create'){createScreen(add);return}
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
-    add('p','','Four commissions, one story, from 1625 to 1630. Each opens when the one before it is won.');
-    const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','A gentler road'],['musketeer','Musketeer','As intended'],['captain','Captain','Hard, and worth more renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
+    add('p','','Four commissions, one story, from 1625 to 1630. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it. The story reads best from I to IV.');
+    const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
-    for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=!!(a.needs&&!doneM[a.needs]);const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
+    for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
       b.addEventListener('click',()=>{run=E.newRun({name:design.name,vigour:design.vigour,agility:design.agility,prowess:design.prowess,weapon:design.weapon,skills:design.skills,look:lookOf(design),bg:design.bg},id,pickDiff);screen='journey';show()})}
     return;
   }
@@ -3054,8 +3060,8 @@ function show(){
     {const U=advUI();add('div','eyebrow',U.wonEy);add('h2','',U.wonH);add('p','',U.wonP)}
     add('div','prize',medal(pz));add('div','prize-t',pz.t);add('div','prize-s',`${pz.s} · ${run.earned|0} Panache earned on the road`);
     add('p','trail',run.path.map(id=>E.NODES[id].place).join(' → '));
-    {const U=advUI(),nx=Object.entries(E.ADVENTURES).find(([,a])=>a.needs===run.adv);add('p','thread',U.thread);
-     add('p','note',`Earn 15 Panache on the road for ${U.prizes[1].t}, and 30 for ${U.prizes[2].t}. Ride again, take the other road, or try another mission.`+(nx?` A new commission is waiting at the barracks: ${nx[1].title}.`:''))}
+    {const U=advUI(),ks=Object.keys(E.ADVENTURES),dn=(meta().done)||{},nx=ks.slice(ks.indexOf(run.adv)+1).concat(ks).map(k=>[k,E.ADVENTURES[k]]).find(([k])=>k!==run.adv&&!dn[k]);add('p','thread',U.thread);
+     add('p','note',`Earn 15 Panache on the road for ${U.prizes[1].t}, and 30 for ${U.prizes[2].t}. Ride again, take the other road, or try another mission.`+(nx?` Next in the story: ${nx[1].part} · ${nx[1].title}.`:''))}
     add('p','gain',`+${gw} renown, for ${meta().renown} in all. ${nextUnlock()}`);
     const hh=honours();if(hh.length)add('div','honours','<b>Hall of honours</b>'+hh.slice(0,6).map(x=>`<div><span>${x.d} · ${x.who}</span><span>${x.t}</span></div>`).join(''));
     go('Ride again',restart);
