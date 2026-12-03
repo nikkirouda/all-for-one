@@ -540,7 +540,7 @@ Object.assign(NODES,{
   pitch:"Straight up the cliff by the old stair, a thousand steps cut in the rock with a drop on one side. No castle to pass. Nothing to hide behind either.",boon:{panache:2,text:'Sheer nerve: +2 Panache.'},
   intro:"A thousand steps, a hand's width of ice on each, and the valley very small below. The dragon-sworn hold the landings. Above them, on the peak, something large shifts its weight and the whole stair hums.",
   map:["~~~.x.i~","~~~.K..~","~~k...~~","~..k~~~~","~.T*.~~~","~~...v.~","~~~~..~~","~~~...~~","~~......","~~.IGLY."]},
- lair:{goal:{type:'slay',text:"Slay the dragon. The fight ends when the beast falls. Its breath spreads in a cone, three squares wide and five deep: watch for the red ground and get clear of it."},
+ lair:{goal:{type:'slay',text:"Slay the dragon. The fight ends when the beast falls. Its breath spreads in a cone, three squares wide and five deep: watch for the red ground and get clear of it, and off the burning ground it leaves."},
   title:"The Dragon's Rock",place:'The peak of Valdombre',kind:'road',prop:'cart',edge:'gorge',boss:true,
   pitch:"The peak. The dragon, and its prisoner chained to the rock behind it.",
   parley:[{text:'Isabeau: “Dragon! I challenge you by the laws of chivalry.”',eff:{panache:3},reply:[['dragon','*a long, rattling hiss that might be laughter*'],['narr','+3 Panache. It has eaten people who said that.']]},{text:'Gaspard throws it the ham',eff:{ambush:true},reply:[['G','I was saving that.'],['narr','The dragon looks at the ham. The dragon eats the ham. The enemy starts the fight dazed.']]},{text:'Lucien: “Its wolves answer the horn. Take the horn first.”',eff:{removeType:'hound'},reply:[['narr','One quiet knife-throw, and the horn-bearer will not be calling anything.']]}],
@@ -660,7 +660,7 @@ const ENEMY={
  B:{type:'don',look:'garin',spawn:'k',name:'Sir Garin the Dragon-sworn',role:'The best sword in the Ardennes',maxhp:13,mv:3,dmg:3,
     info:'He turns aside the first sword blow each turn and strikes twice up close. At a distance he shoots. Wounded, he calls his knights.'},
  N:{type:'dragon',look:'dragon',spawn:'v',name:'The Dragon of Valdombre',role:'The mountain itself',maxhp:39,mv:2,dmg:4,
-    info:'Its scales blunt every blow. It draws breath, and the red ground shows where the fire will fall next turn: a cone three squares wide and five deep, burning friend and foe alike. Anyone beside it is raked by claw and tail. Wounded, it roars and the wolves come.'},
+    info:'Its scales blunt every blow. It draws breath, and the red ground shows where the fire will fall next turn: a cone three squares wide and five deep, burning friend and foe alike. The scorched ground then burns until your turn ends: anyone still standing on it is burned again. Anyone beside it is raked by claw and tail. Wounded, it roars and the wolves come.'},
  t:{type:'guard',look:'watch',name:'Watchman',role:'Sword and lantern',maxhp:7,mv:2,dmg:2,
     info:'One of the London Watch. More dangerous when a comrade presses the same musketeer.'},
  s:{type:'cutthroat',look:'cutpurse',name:'Cutpurse',role:'Knife',maxhp:5,mv:4,dmg:2,
@@ -789,7 +789,7 @@ function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'],A=ADVENTURES[run.adv
 function mk(c,x,y,stun){const e=Object.assign({side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
 function startFight(run){
   const f=fightInfo(run);
-  S={run,fight:f,tiles:[],units:[],items:[],exits:[],caltrops:[],fires:[],anims:[],phase:'player',turn:1,fightPanache:0,log:[],fx:[],barks:[],result:null};
+  S={run,fight:f,tiles:[],units:[],items:[],exits:[],caltrops:[],fires:[],embers:[],anims:[],phase:'player',turn:1,fightPanache:0,log:[],fx:[],barks:[],result:null};
   const pool=ITEMPOOL[f.kind]||ITEMPOOL.tavern,ch=run.fight;
   let n=0;H=f.map.length;W=f.map[0].length;
   f.map.forEach((row,y)=>{
@@ -902,7 +902,7 @@ function laneCells(e){
   return out;
 }
 function blast(c){const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inB(c[0]+dx,c[1]+dy))out.push([c[0]+dx,c[1]+dy]);return out}
-function lanes(){const out=[];for(const e of enemies()){if(e.aim)out.push(...laneCells(e));if(e.bomb)out.push(...blast(e.bomb))}for(const b of S.loose||[])out.push(...blast(b.c));return out}
+function lanes(){const out=[];for(const e of enemies()){if(e.aim)out.push(...laneCells(e));if(e.bomb)out.push(...blast(e.bomb))}for(const b of S.loose||[])out.push(...blast(b.c));for(const m of S.embers||[])out.push([m.x,m.y]);return out}
 function aimLanes(){const out=[];for(const e of enemies())if(e.aim)out.push(...laneCells(e));return out}
 function bombs(){return enemies().filter(e=>e.bomb).map(e=>e.bomb).concat((S.loose||[]).map(b=>b.c))}
 function rngE(seed){let s=(seed*2654435761)>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
@@ -1189,6 +1189,7 @@ function enemyAct(e){
     if(e.aim){ // the breath it drew last turn
       const cells=laneCells(e);e.aim=null;say(`${e.name} breathes fire.`);bark(e,'fire',.8);if(cells.length)anim('shot',e,{x:cells[cells.length-1][0],y:cells[cells.length-1][1]});
       for(const [x,y] of cells){fx(x,y,'Fire','boom');const u=unitAt(x,y);if(u&&u!==e)hit(u,e.dmg+1,'fire',e);if(tileAt(x,y)==='K')explode(x,y,e);if(S.result)break}
+      if(!S.result){S.embers=cells.filter(([x,y])=>tileAt(x,y)==='.').map(([x,y])=>({x,y}));if(S.embers.length)say('The scorched ground burns on. Be off it before your turn ends.')}
     }else{
       const ts0=heroes().filter(h=>adj(h,e));if(!ts0.length)approach(e,heroes());
       const ts=heroes().filter(h=>adj(h,e));
@@ -1244,7 +1245,9 @@ function enemyAct(e){
   }
   checkEnd();
 }
-function burn(){for(const f of (S.fires||[]).slice()){f.turns--;
+function burn(){
+  for(const m of S.embers||[]){const u=unitAt(m.x,m.y);if(u&&u.alive&&u.type!=='dragon'){fx(u.x,u.y,'Burned','note');say(`${u.name} is burned by the smouldering ground.`);hit(u,2,'fire');if(S.result)break}}S.embers=[];
+  for(const f of (S.fires||[]).slice()){f.turns--;
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const u=unitAt(f.x+dx,f.y+dy);if(u){fx(u.x,u.y,'Burned','note');hit(u,1,'fire')}}
     if(f.turns<=0){S.fires.splice(S.fires.indexOf(f),1);S.tiles[f.y][f.x]='.';say(`The ${S.fight.prop} burns down to ash.`)}}}
 function looseBombs(){for(const b of (S.loose||[]).splice(0)){if(S.result)break;say(`The ${b.name} left on the floor bursts.`);fx(b.c[0],b.c[1],'Boom','boom');
@@ -2581,7 +2584,7 @@ function buildScene(kind){
   if(G.kind===kind&&G.world)return;
   G.kind=kind;G.wait=2;$('#loading').hidden=false;HX=E.W/2;HZ=E.H/2;OX=HX-.5;OZ=HZ-.5;
   if(G.world)G.scene.remove(G.world);
-  for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
+  for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.emberFx=null;G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
   for(const b of G.bubbles||[])b.el.remove();G.bubbles=[];G.items=new Map();
   const ST=stageOf(),K=Object.assign({},KIND[kind==='road'&&FOREST.has(G.node)?'forest':kind==='road'&&SNOW.has(G.node)?'pass':kind],SKY[ST.sky]||{},ST.k||{}),w=G.world=new T.Group();G.scene.add(w);
   G.scene.background=new T.Color(K.bg);G.scene.fog=new T.Fog(K.bg,K.fog[0],K.fog[1]);
@@ -2653,6 +2656,11 @@ function sync3D(){
       for(let i=0;i<9;i++){const c=new T.Group();c.position.set((r()-.5)*.7,.05,(r()-.5)*.7);c.rotation.set(r()*.5,r()*6,r()*.5);for(const d of [[0,1,0],[1,-.4,0],[-.5,-.4,.8],[-.5,-.4,-.8]])c.add(limb(V3(0,0,0),V3(d[0]*.085,d[1]*.085,d[2]*.085),.012,.003,ir,5));g.add(c)}
       g.position.set(x-OX,0,y-OZ);G.world.add(g);G.calt.set(k,g)}}
     for(const [k,g] of [...G.calt])if(!cw.has(k)){G.world.remove(g);G.calt.delete(k)}}
+  {G.emberFx=G.emberFx||new Map();const ew=new Set();for(const m of S.embers||[]){const k=m.x+','+m.y;ew.add(k);if(!G.emberFx.has(k)){const g=new T.Group();
+      const sc=new T.Mesh(new T.CircleGeometry(.46,14),new T.MeshBasicMaterial({color:0x1a0c06,transparent:true,opacity:.55,depthWrite:false}));sc.rotation.x=-Math.PI/2;sc.position.y=.012;g.add(sc);
+      for(let i=0;i<6;i++){const a=i*1.9+m.x,rr=.08+.11*(i%3),h=.18+.16*((i*5)%4)/3,t=keep(cone(.05+.02*(i%2),h,glow(['#ff5a1a','#ff8a2a','#ffc04a'][i%3]),5));t.position.set(Math.cos(a)*rr,h/2+.02,Math.sin(a)*rr);t.castShadow=false;g.add(t);G.flames.push(t)}
+      g.position.set(m.x-OX,0,m.y-OZ);G.world.add(g);G.emberFx.set(k,g)}}
+    for(const [k,g] of [...G.emberFx])if(!ew.has(k)){G.world.remove(g);for(const c of g.children){const i=G.flames.indexOf(c);if(i>=0)G.flames.splice(i,1)}G.emberFx.delete(k)}}
   {G.fireFx=G.fireFx||new Map();const fw=new Set();for(const f of S.fires||[]){const k=f.x+','+f.y;fw.add(k);if(!G.fireFx.has(k)){const g=new T.Group();
       for(let i=0;i<11;i++){const a=i*2.4,rr=i<3?0:.12+.12*(i%3),h=.32+.3*((i*7)%5)/4,c=['#ff5a1a','#ff8a2a','#ffc04a'][i%3];
         const t=keep(cone(.07+.03*(i%2),h,glow(c),6));t.position.set(Math.cos(a)*rr,.55+h/2,Math.sin(a)*rr);t.id2=i;g.add(t);G.flames.push(t)}
