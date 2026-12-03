@@ -1319,7 +1319,7 @@ function headSurface(FEM){
     let X=dx*a,Y=dy*(dy>0?hy:hb),Z=dz*(dz>0?zf:zb);
     const u=Y<0?-Y/hb:0;
     // jaw: full width to the cheekbone, then in to the chin (squarer for men, a softer taper for women)
-    X*=1-(FEM?.52:.38)*Math.pow(u,FEM?1.9:2.1);
+    X*=1-(FEM?.47:.38)*Math.pow(u,FEM?2.1:2.1);
     if(dz>0)Z*=1-.22*u*u;else Z*=1-.4*u;
     Z+=(FEM?.013:.02)*ss(u,.45,1);                // the chin sits a little forward of the neck
     if(dy>.2&&dz>0)Z*=1-.05*ss(dy,.2,.8);        // forehead slopes back a little
@@ -1328,9 +1328,9 @@ function headSurface(FEM){
       d+=(FEM?.0008:.0036)*Math.exp(-(((Y-.033)/.0085)**2))*Math.exp(-((X/.042)**4));                     // brow ridge
       d-=.0066*G(ax,Y,.0235,.0155,.0135,.0095);                                                          // eye sockets
       const nw=FEM?.0056:.0068,nx=Math.exp(-((X/nw)**2));                                                // nose: bridge to tip
-      let h=0;if(Y<.034&&Y>-.014)h=.003+((FEM?.0118:.0165)-.003)*Math.pow(ss(.034-Y,0,.048),FEM?1.5:1.2);else if(Y<=-.014)h=(FEM?.0118:.0165)*(1-ss(-.014-Y,0,.012));
-      d+=nx*h+G(X,Y,0,-.0125,.0078,.007)*(FEM?.0034:.0036)+G(ax,Y,.0082,-.0165,.0048,.0046)*(FEM?.0036:.0052);
-      d+=(FEM?.002:.002)*G(ax,Y,.036,-.002,.018,.015);                                                             // cheekbones
+      let h=0;if(Y<.034&&Y>-.014)h=.003+((FEM?.0135:.0165)-.003)*Math.pow(ss(.034-Y,0,.048),FEM?1.15:1.2);else if(Y<=-.014)h=(FEM?.0135:.0165)*(1-ss(-.014-Y,0,.012));
+      d+=nx*h+G(X,Y,0,-.0125,.0082,.0072)*(FEM?.0042:.0036)+G(ax,Y,.0082,-.0165,.0048,.0046)*(FEM?.0036:.0052);
+      d+=(FEM?.002:.002)*G(ax,Y,.036,-.002,.018,.015);if(FEM)d+=.0022*G(ax,Y,.027,-.02,.016,.014);                                                             // cheekbones
       d+=.003*G(X,Y,0,-.04,.022,.012);                                                                 // mouth mound
       d-=.0016*G(X,Y,0,-.0525,.012,.004);                                                               // dip under the lip
       d+=(FEM?.0012:.0042)*G(X,Y,0,FEM?-.064:-.071,FEM?.014:.0155,.011);                                          // chin
@@ -1375,7 +1375,7 @@ function sculptHead(hd,o,FEM,skin,hairM){
     const lobe=ball(.006,skin,8,6);lobe.position.set(s*(HS.a-.005),-.008,.0);hd.add(lobe)}
   // eyes: an eyeball set in the socket behind lids of skin with an almond opening; iris, pupil and a catch-light
   const white=pm('#f2ede4',{roughness:.3}),iris=pm(o.eyes||(FEM?'#4d7a5c':'#5a3c22'),{roughness:.15}),irisRim=pm('#'+new T.Color(o.eyes||(FEM?'#4d7a5c':'#5a3c22')).multiplyScalar(.45).getHexString(),{roughness:.3}),lidM=pm('#'+sk.clone().multiplyScalar(.93).getHexString(),{roughness:.8,side:T.DoubleSide});
-  const EW=.8,EU=FEM?.46:.34,EL=.2,ETILT=FEM?.09:.03;        // opening: half-width, upper and lower height (as fractions of the eyeball), outer-corner lift
+  const EW=.8,EU=FEM?.4:.34,EL=FEM?.23:.2,ETILT=FEM?.11:.03;        // opening: half-width, upper and lower height (as fractions of the eyeball), outer-corner lift
   for(const s of [-1,1]){const ex=s*.0235,ey=.0155,R=FEM?.0118:.0098,SX=1.22,SZ=.8,ez=fz(ex,ey)-R*SZ*.62;
     const eb=ball(R,white,18,12);eb.scale.set(SX,1,SZ);eb.position.set(ex,ey,ez);hd.add(eb);
     // the opening, in the eyeball's own unit directions (x across, y up, z forward): an almond, higher above than below, lifted at the outer corner
@@ -1393,7 +1393,7 @@ function sculptHead(hd,o,FEM,skin,hairM){
       for(let k=0;k<10;k++)hd.add(limb(pts[k],pts[k+1],FEM?.00075:.0005,FEM?.00075:.0005,dark,4));
       if(FEM){const xo=s*EW;hd.add(limb(onEye(xo,edge(xo,true)+.02,1.085),onEye(xo*1.18,edge(xo,true)+.16,1.02),.0007,.0002,dark,4))}}
     // brows
-    const bw=FEM?[.0012,.0016,.0008]:[.0022,.0028,.0015],by=FEM?.0362:.0318,arch=FEM?.0026:.0014,bp=[];
+    const bw=FEM?[.0015,.002,.0009]:[.0022,.0028,.0015],by=FEM?.0345:.0318,arch=FEM?.003:.0014,bp=[];
     for(let k=0;k<=5;k++){const t=k/5,x=s*(.0095+t*.029),y=by+arch*Math.sin(Math.PI*Math.min(1,t*1.05))+(FEM?.0012*t:-.0006*t);bp.push(V3(x,y,fz(x,y)+.001))}
     for(let k=0;k<5;k++){const t=k/5,r0=k<2?bw[1]:bw[1]+(bw[2]-bw[1])*(t-.4)/.6,r1=k<1?bw[1]:bw[1]+(bw[2]-bw[1])*((k+1)/5-.4)/.6;hd.add(limb(bp[k],bp[k+1],Math.max(bw[2],k===0?bw[0]:r0),Math.max(bw[2],r1),hairM,5))}
     if(FEM){const ring=ball(.0045,metal('#e9c94a'),8,6);ring.position.set(s*(HS.a-.003),-.016,.0);hd.add(ring);const drop=ball(.004,pm('#f4f1e8',{roughness:.2}),8,6);drop.position.set(s*(HS.a-.003),-.0245,.0);hd.add(drop)}
@@ -1407,8 +1407,8 @@ function sculptHead(hd,o,FEM,skin,hairM){
         const out=upper?y>0:y<0,hh=(out?hOut:hIn)*(upper&&out?1-bow*Math.exp(-((x/.16)**2))+bow*.5*Math.exp(-(((Math.abs(x)-.3)/.2)**2)):1);
         P.setXYZ(i,X,ym+y*hh*k+smile*x*x,fz(X,ym)-.0004+z*dep*k)}
       g.computeVertexNormals();return g};
-    hd.add(mesh(lipGeo(FEM?.0054:.0032,.0012,.0034,FEM?.3:.18,true),lipM));
-    hd.add(mesh(lipGeo(FEM?.007:.004,.0012,.004,0,false),lipM));
+    hd.add(mesh(lipGeo(FEM?.0064:.0032,.0012,.0038,FEM?.4:.18,true),lipM));
+    hd.add(mesh(lipGeo(FEM?.0072:.004,.0012,.0044,0,false),lipM));
     const seam=mesh(lipGeo(.0006,.0006,.0039,0,true),pm('#'+sk.clone().multiplyScalar(.4).getHexString(),{roughness:.9}));hd.add(seam)}
   // hair: a fitted cap cut from the skull itself (hairline high on the brow, down past the temples, round the back)
   const hairline=(X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X)/HS.a;if(dz<-.12)return Y+.058;const front=FEM?.082-.05*Math.pow(ax,1.2):.07-.022*ax*ax,tb=(FEM?-.004:.012)+(dz-.1)*.09;return Math.max(Y-front,Math.min((.42-dz)*.05,Y-tb))};
