@@ -1370,22 +1370,78 @@ Object.assign(LOOK,{
 });
 Object.assign(ENEMY_TAG,{dragonsworn:'Knight',crossbow:'Crossbow',firepriest:'Fire-priest',ashwolf:'Wolf',garin:'Sir Garin',dragon:'Dragon',watch:'Watch',cutpurse:'Cutpurse',warder:'Warder',lion:'Lion',bess:'Black Bess',blackwood:'Blackwood'});
 const beastOf=v=>{const lk=typeof v.look==='string'?LOOK[v.look]:null;return lk&&lk.beast?lk.beast:v.type==='hound'?'hound':v.type==='dragon'?'dragon':null};
-function buildBeast(kind){
-  if(kind==='dragon')return buildDragon();
-  const f=buildHound();
-  if(kind==='wolf'||kind==='lion'){const fur=pm(kind==='lion'?'#c89a4a':'#6a6660',{roughness:.9}),dk=pm(kind==='lion'?'#8a5a22':'#34302c',{roughness:.9});
-    f.traverse(m=>{if(!m.isMesh)return;const c=m.material.color.getHexString();if(c==='6b4a2a')m.material=fur;else if(c==='3a2616')m.material=dk;else if(c==='2a1a12'||c==='b8c0cb')m.visible=false});
-    if(kind==='lion'){f.scale.setScalar(1.35);for(let i=0;i<14;i++){const a=i/14*Math.PI*2,mn=ball(.05,dk,8,6);mn.position.set(Math.cos(a)*.07,.43+Math.sin(a)*.06,.2+Math.abs(Math.sin(a))*.02);f.add(mn)}
-      const tuft=ball(.02,dk,6,5);tuft.position.set(0,.47,-.37);f.add(tuft)}}
+function buildBeast(kind){return kind==='dragon'?buildDragon():kind==='lion'?buildLion():kind==='wolf'?buildWolf():buildHound()}
+// A four-legged frame shared by wolf and lion: deep chest, tucked waist, jointed legs. k scales the limbs.
+function quadLegs(f,fur,dk,k,fx,rx,fz,rz,top){
+  for(const s of [-1,1]){
+    f.add(limb(V3(s*fx,top-.02,fz),V3(s*fx,top-.17*1,fz-.02),.034*k,.024*k,fur,8));const el=ball(.024*k,fur,8,6);el.position.set(s*fx,top-.17,fz-.02);f.add(el);
+    f.add(limb(V3(s*fx,top-.17,fz-.02),V3(s*fx,.035,fz+.01),.022*k,.017*k,fur,8));
+    const pw=ball(.027*k,dk,8,6);pw.scale.set(1,.6,1.45);pw.position.set(s*fx,.02,fz+.03);f.add(pw);
+    const th=ball(.062*k,fur,10,8);th.scale.set(.75,1.15,1.1);th.position.set(s*rx,top-.04,rz+.01);f.add(th);
+    f.add(limb(V3(s*rx,top-.06,rz),V3(s*rx,top-.2,rz+.05),.04*k,.025*k,fur,8));const hk=ball(.022*k,fur,8,6);hk.position.set(s*rx,top-.2,rz+.05);f.add(hk);
+    f.add(limb(V3(s*rx,top-.2,rz+.05),V3(s*rx,.13,rz-.05),.023*k,.017*k,fur,8));const hl=ball(.018*k,fur,8,6);hl.position.set(s*rx,.13,rz-.05);f.add(hl);
+    f.add(limb(V3(s*rx,.13,rz-.05),V3(s*rx,.035,rz-.02),.017*k,.015*k,fur,8));
+    const pr=ball(.026*k,dk,8,6);pr.scale.set(1,.6,1.5);pr.position.set(s*rx,.02,rz+.005);f.add(pr)}
+}
+function buildWolf(){
+  const f=new T.Group(),fur=pm('#7c786f',{roughness:.9}),dk=pm('#3b3936',{roughness:.9}),lt=pm('#c2bcae',{roughness:.9}),nose=pm('#141110'),eye=glow('#ffc832');
+  const chest=ball(.1,fur,16,12);chest.scale.set(.92,1.08,1.35);chest.position.set(0,.37,.1);f.add(chest);
+  const waist=ball(.082,fur,14,10);waist.scale.set(.85,.88,1.7);waist.position.set(0,.385,-.1);f.add(waist);
+  const hip=ball(.088,fur,14,10);hip.scale.set(.9,.98,1.15);hip.position.set(0,.375,-.21);f.add(hip);
+  const under=ball(.07,lt,12,8);under.scale.set(.8,.6,2.6);under.position.set(0,.31,-.02);f.add(under);
+  const saddle=ball(.075,dk,14,8);saddle.scale.set(.75,.45,3);saddle.position.set(0,.445,-.06);f.add(saddle);
+  quadLegs(f,fur,dk,1,.062,.066,.15,-.24,.36);
+  // neck with a ruff, head carried low and forward
+  f.add(limb(V3(0,.41,.17),V3(0,.475,.3),.082,.06,fur,12));
+  for(const [x,y,z,r] of [[-.05,.4,.21,.05],[.05,.4,.21,.05],[0,.36,.23,.05],[0,.47,.2,.05]]){const b=ball(r*.8,y<.38?lt:fur,10,8);b.position.set(x*.8,y,z);f.add(b)}
+  const hd=new T.Group();hd.position.set(0,.485,.33);hd.rotation.x=.22;f.add(hd);
+  const sk=ball(.062,fur,14,10);sk.scale.set(1.02,.88,1.08);hd.add(sk);
+  hd.add(limb(V3(0,-.008,.03),V3(0,-.02,.155),.038,.022,fur,10));const mz=ball(.022,lt,8,6);mz.scale.set(1.05,.7,1.2);mz.position.set(0,-.03,.14);hd.add(mz);
+  hd.add(limb(V3(0,-.04,.02),V3(0,-.045,.13),.022,.014,lt,8));
+  const ns=ball(.014,nose,8,6);ns.position.set(0,-.012,.162);hd.add(ns);
+  for(const s of [-1,1]){const ear=cone(.024,.075,dk,6);ear.position.set(s*.038,.066,-.02);ear.rotation.set(-.15,0,-s*.25);hd.add(ear);const ei=cone(.013,.05,lt,5);ei.position.set(s*.037,.06,-.012);ei.rotation.set(-.15,0,-s*.25);hd.add(ei);
+    const ey=ball(.009,eye,6,4);ey.position.set(s*.03,.014,.05);hd.add(ey);const br=ball(.016,dk,6,5);br.scale.set(1.3,.45,1);br.position.set(s*.03,.027,.047);hd.add(br);
+    const ck=ball(.034,lt,8,6);ck.scale.set(.8,1,1);ck.position.set(s*.05,-.025,-.005);hd.add(ck);
+    const fg=cone(.005,.018,pm('#f0ead8'),4);fg.rotation.x=Math.PI;fg.position.set(s*.016,-.04,.13);hd.add(fg)}
+  // brush tail, carried low
+  const tp=[V3(0,.4,-.29),V3(0,.32,-.4),V3(0,.2,-.46),V3(0,.11,-.45)],tr=[.028,.045,.04,.012];
+  for(let i=0;i<3;i++){f.add(limb(tp[i],tp[i+1],tr[i],tr[i+1],i===2?dk:fur,10));const j=ball(tr[i+1],i===2?dk:fur,8,6);j.position.copy(tp[i+1]);f.add(j)}
+  return f;
+}
+function buildLion(){
+  const f=new T.Group(),fur=pm('#c9984c',{roughness:.85}),dk=pm('#a87a36',{roughness:.85}),lt=pm('#e6cf9c',{roughness:.85}),mane=pm('#6e431b',{roughness:.95}),mane2=pm('#8a5a26',{roughness:.95}),nose=pm('#2a1a14'),eye=glow('#ffb428');
+  const chest=ball(.125,fur,16,12);chest.scale.set(.98,1.05,1.25);chest.position.set(0,.43,.1);f.add(chest);
+  const waist=ball(.1,fur,14,10);waist.scale.set(.9,.9,1.7);waist.position.set(0,.44,-.1);f.add(waist);
+  const hip=ball(.11,fur,14,10);hip.scale.set(.95,1,1.15);hip.position.set(0,.43,-.23);f.add(hip);
+  const under=ball(.085,lt,12,8);under.scale.set(.8,.6,2.5);under.position.set(0,.355,-.04);f.add(under);
+  quadLegs(f,fur,dk,1.45,.08,.085,.16,-.26,.42);
+  // mane: a dark mass round neck and shoulders, lighter lobes framing the face, a bib down the chest
+  const m0=ball(.15,mane,16,12);m0.scale.set(1.05,1.12,.95);m0.position.set(0,.56,.2);f.add(m0);
+  const bib=ball(.1,mane,12,10);bib.scale.set(.9,1.25,.8);bib.position.set(0,.4,.23);f.add(bib);
+  const wth=ball(.1,mane,12,10);wth.scale.set(.9,.7,1.5);wth.position.set(0,.56,.04);f.add(wth);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2,r=.115,l=ball(.052,i%2?mane2:mane,8,6);l.scale.set(1,1,.8);l.position.set(Math.cos(a)*r,.6+Math.sin(a)*r*1.05,.29);f.add(l)}
+  const hd=new T.Group();hd.position.set(0,.6,.345);hd.rotation.x=.08;f.add(hd);
+  const sk=ball(.082,fur,14,10);sk.scale.set(1.05,.95,.9);hd.add(sk);
+  const mz=ball(.05,lt,12,8);mz.scale.set(1.15,.8,1.1);mz.position.set(0,-.03,.065);hd.add(mz);
+  const br=ball(.03,fur,8,6);br.scale.set(.9,.8,1.9);br.position.set(0,.005,.06);hd.add(br);
+  const ns=ball(.02,nose,8,6);ns.scale.set(1.3,.8,.8);ns.position.set(0,-.012,.118);hd.add(ns);
+  const ch=ball(.03,lt,8,6);ch.scale.set(1,.7,1);ch.position.set(0,-.066,.06);hd.add(ch);
+  for(const s of [-1,1]){const ear=ball(.026,fur,8,6);ear.scale.set(1,1,.5);ear.position.set(s*.062,.066,-.005);hd.add(ear);const ei=ball(.015,nose,6,5);ei.scale.set(1,1,.4);ei.position.set(s*.062,.066,.006);hd.add(ei);
+    const ey=ball(.011,eye,6,4);ey.position.set(s*.036,.02,.064);hd.add(ey);const bw=ball(.016,dk,6,5);bw.scale.set(1.4,.35,.8);bw.position.set(s*.036,.042,.056);hd.add(bw);const pu=ball(.005,nose,5,4);pu.position.set(s*.036,.02,.074);hd.add(pu);
+    for(let w=0;w<3;w++){const d=ball(.004,nose,4,3);d.position.set(s*(.022+w*.012),-.03-(w%2)*.008,.115-w*.008);hd.add(d)}}
+  // tail with a tuft
+  const tp=[V3(0,.45,-.33),V3(.03,.34,-.44),V3(.08,.2,-.48),V3(.14,.14,-.42),V3(.17,.2,-.36)];
+  for(let i=0;i<4;i++){f.add(limb(tp[i],tp[i+1],.02-i*.002,.018-i*.002,fur,8));const j=ball(.018-i*.002,fur,6,5);j.position.copy(tp[i+1]);f.add(j)}
+  const tuft=ball(.032,mane,8,6);tuft.scale.set(.8,1.3,.8);tuft.position.set(.175,.225,-.35);f.add(tuft);
   return f;
 }
 function buildDragon(){
   const f=new T.Group(),sc=pm('#2f5a3a',{roughness:.6}),dk=pm('#1f3d28',{roughness:.7}),bl=pm('#c8b06a',{roughness:.7}),wg=pm('#7a2a22',{roughness:.8,side:T.DoubleSide}),horn=pm('#e8dcc0',{roughness:.4}),eye=glow('#ffd23a');
-  const body=ball(.2,sc,20,14);body.scale.set(.95,.8,1.7);body.position.set(0,.36,-.05);f.add(body);
-  const belly=ball(.17,bl,16,10);belly.scale.set(.85,.6,1.6);belly.position.set(0,.3,-.04);f.add(belly);
+  const body=ball(.2,sc,20,14);body.scale.set(1.15,.95,1.75);body.position.set(0,.37,-.05);f.add(body);const cst=ball(.17,sc,16,12);cst.scale.set(1.1,1.05,1);cst.position.set(0,.42,.16);f.add(cst);
+  const belly=ball(.17,bl,16,10);belly.scale.set(1,.7,1.75);belly.position.set(0,.28,-.02);f.add(belly);
   // neck and head
   const np=[V3(0,.42,.22),V3(0,.6,.38),V3(0,.78,.46),V3(0,.9,.56)];for(let i=0;i<3;i++){f.add(limb(np[i],np[i+1],.105-i*.018,.09-i*.018,sc,12));const j=ball(.09-i*.018,sc,10,8);j.position.copy(np[i+1]);f.add(j)}
-  const hd=new T.Group();hd.position.set(0,.92,.6);hd.rotation.x=.25;f.add(hd);
+  const hd=new T.Group();hd.position.set(0,.93,.6);hd.rotation.x=.25;hd.scale.setScalar(1.4);f.add(hd);
   const sk=ball(.085,sc,14,10);sk.scale.set(1,.85,1.25);hd.add(sk);
   hd.add(limb(V3(0,-.005,.06),V3(0,-.02,.22),.062,.04,sc,10));const sn=ball(.04,sc,10,8);sn.scale.set(1.1,.8,1);sn.position.set(0,-.02,.22);hd.add(sn);
   const jaw=limb(V3(0,-.045,.04),V3(0,-.075,.2),.04,.026,bl,8);hd.add(jaw);
@@ -1399,10 +1455,14 @@ function buildDragon(){
   // legs
   for(const [x,z,k] of [[-.15,.16,1],[.15,.16,1],[-.16,-.24,1.15],[.16,-.24,1.15]]){f.add(limb(V3(x,.34,z),V3(x*1.3,.18,z+.04),.06*k,.045*k,sc,8));f.add(limb(V3(x*1.3,.18,z+.04),V3(x*1.25,.03,z+.02),.045*k,.035*k,sc,8));
     const ft=ball(.045*k,dk,8,6);ft.scale.set(1,.5,1.4);ft.position.set(x*1.25,.025,z+.05);f.add(ft);for(let c=-1;c<=1;c++){const cl=cone(.01,.04,horn,4);cl.rotation.x=Math.PI/2;cl.position.set(x*1.25+c*.022,.02,z+.12);f.add(cl)}}
-  // wings: three fingers and a membrane each
-  for(const s of [-1,1]){const sh=V3(s*.14,.5,.04),tips=[V3(s*.62,.95,.1),V3(s*.78,.72,-.2),V3(s*.66,.5,-.46)];
-    for(const t of tips)f.add(limb(sh,t,.02,.008,dk,6));
-    const g=new T.BufferGeometry(),P=[sh,tips[0],tips[1],sh,tips[1],tips[2],sh,tips[2],V3(s*.16,.4,-.3)].flatMap(v=>[v.x,v.y,v.z]);g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();f.add(mesh(g,wg))}
+  // wings: an arm, four fingers, and a scalloped membrane between them
+  for(const s of [-1,1]){const sh=V3(s*.15,.56,.06),wr=V3(s*.5,1.02,.02),tips=[V3(s*.98,1.3,.2),V3(s*1.2,.98,-.12),V3(s*1.08,.66,-.44),V3(s*.7,.46,-.6)],root=V3(s*.14,.44,-.34);
+    f.add(limb(sh,wr,.034,.022,sc,8));const j=ball(.026,sc,8,6);j.position.copy(wr);f.add(j);const cl=cone(.014,.07,horn,5);cl.position.set(wr.x,wr.y+.05,wr.z);f.add(cl);
+    for(const t of tips)f.add(limb(wr,t,.018,.006,dk,6));
+    const pts=[wr,...tips,root],P=[];const mid=(a,b)=>V3((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);
+    for(let i=1;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],m=mid(a,b).lerp(i===pts.length-2?sh:wr,.2);for(const v of [wr,a,m,wr,m,b])P.push(v.x,v.y,v.z)}
+    for(const v of [sh,wr,root])P.push(v.x,v.y,v.z);
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();f.add(mesh(g,wg))}
   return f;
 }
 
@@ -1549,7 +1609,8 @@ const POSE={
  halberd:{R:[V3(.23,.59,.07),V3(.16,.55,.2)],L:[V3(-.04,.7,.19),V3(.1,.8,.23)],dir:V3(-.06,.25,.03)},
  dagger:{R:[V3(.21,.63,.12),V3(.2,.66,.27)],L:[V3(-.22,.64,.1),V3(-.17,.7,.24)],dir:V3(0,.7,1)},
  grenade:{R:[V3(.25,.86,-.06),V3(.21,1.03,-.1)],L:[V3(-.2,.68,.14),V3(-.06,.72,.26)],dir:V3(0,1,0)},
- musket:{R:[V3(.2,.66,0),V3(.07,.72,.1)],L:[V3(-.11,.66,.22),V3(.03,.745,.36)],dir:V3(0,.02,1)}
+ musket:{R:[V3(.2,.66,0),V3(.07,.72,.1)],L:[V3(-.11,.66,.22),V3(.03,.745,.36)],dir:V3(0,.02,1)},
+ none:{R:[V3(.17,.6,.07),V3(.035,.555,.15)],L:[V3(-.17,.6,.07),V3(-.035,.555,.15)],dir:V3(0,1,0)}
 };
 // ---- Sculpted heads (2026-12-03): one continuous surface per face, with hair and beards cut from the same surface so they fit. ----
 const HEADS=new Map();
@@ -2448,7 +2509,7 @@ function buildUnit(v){
   const ring=new T.Mesh(new T.RingGeometry(.4,.47,40),new T.MeshBasicMaterial({color:0xe7bf68,transparent:true,opacity:.95,depthWrite:false}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.014;ring.visible=false;root.add(ring);
   let look=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type];if(v.vet)look=Object.assign({},look,{sash:'#cfa24a',band:'#cfa24a'});
-  const bk=beastOf(v),fig=bk?(bk==='hound'?buildHound():buildBeast(bk)):buildFigure(look);fig.position.y=.078;fig.scale.setScalar(bk==='dragon'?1.75:bk==='lion'?1.15:bk==='wolf'?1.3:v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
+  const bk=beastOf(v),fig=bk?(bk==='hound'?buildHound():buildBeast(bk)):buildFigure(look);fig.position.y=.078;fig.scale.setScalar(bk==='dragon'?1.75:bk==='lion'?1.2:bk==='wolf'?1.2:v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
   if(v.type==='boss'){root.children[0].scale.set(1.18,1,1.18);rim.scale.set(1.18,1.18,1)}
   if(bk==='dragon'){root.children[0].scale.set(1.7,1,1.7);rim.scale.set(1.7,1.7,1)}
   const stars=new T.Group();for(let i=0;i<3;i++){const s=new T.Mesh(new T.OctahedronGeometry(.04),glow('#ffd36a'));s.position.set(Math.cos(i*2.1)*.15,0,Math.sin(i*2.1)*.15);stars.add(s)}
