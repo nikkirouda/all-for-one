@@ -1411,7 +1411,7 @@ function sculptHead(hd,o,FEM,skin,hairM){
     hd.add(mesh(lipGeo(FEM?.0072:.004,.0012,.0044,0,false),lipM));
     const seam=mesh(lipGeo(.0006,.0006,.0039,0,true),pm('#'+sk.clone().multiplyScalar(.4).getHexString(),{roughness:.9}));hd.add(seam)}
   // hair: a fitted cap cut from the skull itself (hairline high on the brow, down past the temples, round the back)
-  const hairline=(X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X)/HS.a;if(dz<-.12)return Y+.058;const front=FEM?.082-.05*Math.pow(ax,1.2):.07-.022*ax*ax,tb=(FEM?-.004:.012)+(dz-.1)*.09;return Math.max(Y-front,Math.min((.42-dz)*.05,Y-tb))};
+  const hairline=(X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X)/HS.a;if(dz<-.12)return Y+.058;const front=FEM?.066-.04*Math.pow(ax,1.2):.07-.022*ax*ax,tb=(FEM?-.004:.012)+(dz-.1)*.09;return Math.max(Y-front,Math.min((.42-dz)*.05,Y-tb))};
   const hairGeo=headShell(FEM,'hair',H=>H.shell(hairline,(X,Y,Z)=>(.0045+.004*Math.max(0,Y/H.hy))*(FEM&&Z>-.03?1-.75*Math.exp(-((X/.0035)**2)):1)));
   hd.add(mesh(hairGeo,o.hair?pm(o.hair,{roughness:.85,side:T.DoubleSide}):pm('#3a2a1c',{roughness:.9,side:T.DoubleSide})));
   // whiskers, cut from the same surface
@@ -1539,7 +1539,7 @@ function buildFigure(o){
     if(FEM){
       lock([[0,.0,-.066],[0,-.055,-.086],[0,-.12,-.09],[0,-.19,-.078],[0,-.25,-.064]],.034,.014,.85);   // one tail down the back
       {const tie=mesh(new T.TorusGeometry(.03,.006,6,18),trim);tie.rotation.x=Math.PI/2-.35;tie.position.set(0,-.03,-.078);hd.add(tie)}
-      for(const s of [-1,1])lock([[s*.006,.101,.022],[s*.03,.088,.045],[s*.05,.058,.04],[s*.06,.02,.014],[s*.058,-.01,-.012]],.011,.017);   // swept from a centre part down past each temple
+      for(const s of [-1,1])lock([[s*.006,.098,.03],[s*.027,.08,.053],[s*.048,.05,.044],[s*.06,.016,.014],[s*.058,-.012,-.012]],.011,.017);   // swept from a centre part down past each temple
     }else{
       lock([[0,-.02,-.064],[0,-.045,-.074],[0,-.07,-.078],[0,-.092,-.074]],.028,.016,.85);   // tied back in a short queue at the collar
       {const tie=mesh(new T.TorusGeometry(.028,.005,6,18),pm('#1a1a20'));tie.rotation.x=Math.PI/2-.3;tie.position.set(0,-.04,-.07);hd.add(tie)}
