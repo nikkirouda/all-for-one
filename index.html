@@ -509,11 +509,87 @@ Object.assign(NODES,{
   intro:"Dusk at Versailles. In the forecourt of the King's lodge stands the Duc de Morlaix, cousin to the King, with the swan on his breast and his sword already drawn. \"The Cardinal is finished,\" he says. \"So is his master. Stand aside, and you may serve the next one.\"",
   map:[".u..M..Z..","..#....#..","q........q","...T..T...","#...K....#","..........",".....*....",".#......#.","...IGLY..."]}
 });
+Object.assign(NODES,{
+ hamlet:{title:'The Burned Inn',place:'Valdombre, in the Ardennes',kind:'tavern',prop:'table',next:['charwood','ashford'],
+  intro:"Half the village of Valdombre is ash, and the half that is not has taken to wearing dragon badges and praying to the mountain. The inn still stands. The men drinking in it wear scale-pattern mail, and they have just been told who you have come for.",
+  map:["k..x..k.",".T....T.","...#....","..T..K.v","v...T...","#.*....#","........",".I.GYL.."]},
+ charwood:{title:'The Charwood',place:'The burned forest',kind:'road',prop:'cart',next:['mine','shrine'],
+  pitch:'Through the burned forest, the straight way to the mountain. The wolves there have gone grey with ash and lost their fear of men.',boon:{heal:3,text:'A charcoal-burner shares her stew: everyone mends a little.'},
+  intro:"Black trunks, grey ground, no birds. Something has been pacing you for a mile, low and quiet on both sides of the track, and now it has stopped pretending.",
+  map:["v..#..x.",".#...#..","v..T...#","..#..v..","#.*.K..#",".k...T..","........",".IG.YL.."]},
+ ashford:{title:'The Ford of Ashes',place:'The river below the mountain',kind:'docks',prop:'crate',edge:'river',next:['mine','shrine'],
+  pitch:"Round by the river ford. Longer, but the dragon-sworn have a toll there and a toll means a strongbox. And a guard on it.",boon:{panache:2,text:'The ferryman tells the whole valley you are coming: +2 Panache.'},
+  intro:"The river runs grey with ash. The dragon-sworn hold the ford with crossbows and a chain across the water, and they collect a toll for the mountain: one sheep in ten, one coin in five, and lately, one daughter or son.",
+  map:["x..k..x","..K....","~.....~","~..T..~","~k....~","~..*..~","~.T...~",".......","..IGLY."]},
+ mine:{title:'The Old Silver Mine',place:'Under the mountain',kind:'tavern',prop:'table',next:['keep','stair'],
+  pitch:"The old silver mine runs under the mountain and comes up inside the castle. The fire-priests store their pitch and powder in it.",boon:{panache:1,text:'A miner draws you a map on a slate: +1 Panache.'},
+  parley:[{text:'Lucien: “Brothers! The dragon demands an inventory.”',eff:{ambush:true},reply:[['firepriest','An inventory? Of the sacred pitch? ...How many barrels did we have?'],['narr','While they count, you walk in. The enemy starts the fight dazed.']]},{text:'Gaspard blows out their lantern',eff:{panache:2},reply:[['firepriest','WHO DID THAT? Nobody strike a light! NOBODY STRIKE A—'],['narr','+2 Panache. It is very dark, and everyone can smell the pitch.']]},{text:'Pay the miners to down tools',cost:3,eff:{remove:2},reply:[['dragonsworn','You two! Where are you going?'],['narr','Two of the dragon-sworn find they were miners first.']]}],
+  intro:"Timber props, dripping rock, and barrel after barrel of pitch and powder stacked along the gallery. The fire-priests work by open flame. They have clearly been very lucky for a very long time.",
+  map:["i..K..k.",".K..#..K","k..T..Kv",".#..K...","..K..T.k",".*....K.","#......#","..IGLY.."]},
+ shrine:{title:'The Dragon Shrine',place:'The mountain road',kind:'court',prop:'barrow',next:['keep','stair'],
+  pitch:"The pilgrim road, past the shrine where Sir Garin the Dragon-sworn receives the mountain's tribute. He is said to be the best sword in the Ardennes. He says so himself.",boon:{heal:2,text:'Pilgrims share their bread: everyone mends a little.'},
+  parley:[{text:'Isabeau: “Sir Garin. A knight, serving a lizard?”',eff:{panache:2},reply:[['garin','A knight serves the strongest lord he can find, madame. Mine has wings.'],['narr','+2 Panache.']]},{text:'Offer tribute, and count his men while he counts it',cost:3,eff:{ambush:true},reply:[['garin','Gold. From Paris. How... unexpectedly civil.'],['narr','He is still counting when you draw. The enemy starts the fight dazed.']]},{text:'Gaspard: “Does the dragon know you keep half the tribute?”',eff:{remove:1,panache:1},reply:[['garin','That is a LIE. Who told you? Brother Anselm, was it you?'],['narr','Brother Anselm leaves hurriedly. +1 Panache.']]}],
+  intro:"A ring of standing stones daubed red, a heap of tribute, and a knight in old gilt armour sitting on the heap as if it were a throne. \"Musketeers,\" says Sir Garin. \"The mountain said you would come. It did not say you would be so few.\"",
+  map:["..B.....",".T.k..T.","i..#..i.","..T..K..","k...T..#","#....*..","........","..IGLY.."]},
+ keep:{goal:{type:'escort',who:'The Royal Page',look:'page',text:"Free the page from the castle cells and bring them to a green square at the far end: only the page knows the secret way up to the dragon's rock. The fight ends the moment they get there."},
+  title:'The Castle Cells',place:'The castle of Valdombre',kind:'court',prop:'barrow',next:['lair'],
+  pitch:"The castle under the peak, where the dragon-sworn keep their prisoners. The royal page is in the cells, and knows the hidden stair to the dragon's rock.",boon:{heal:3,text:'The castle kitchen is unguarded: everyone mends a little.'},
+  intro:"The castle yard, by torchlight. The page is twelve years old, has not been fed since Tuesday, and has been keeping count of the guards on the wall by scratching the stone. \"There are nine,\" the page says, through the bars. \"I think. I ran out of wall.\"",
+  map:["kEE.xEEk",".#....#.","..k.....","T..K...T","...#..*.",".v......","...C....","..IGLY.."]},
+ stair:{title:'The Mountain Stair',place:'The cliff path',kind:'road',prop:'cart',edge:'gorge',next:['lair'],
+  pitch:"Straight up the cliff by the old stair, a thousand steps cut in the rock with a drop on one side. No castle to pass. Nothing to hide behind either.",boon:{panache:2,text:'Sheer nerve: +2 Panache.'},
+  intro:"A thousand steps, a hand's width of ice on each, and the valley very small below. The dragon-sworn hold the landings. Above them, on the peak, something large shifts its weight and the whole stair hums.",
+  map:["~~~.x.i~","~~~.K..~","~~k...~~","~..k~~~~","~.T*.~~~","~~...v.~","~~~~..~~","~~~...~~","~~......","~~.IGLY."]},
+ lair:{goal:{type:'slay',text:"Slay the dragon. The fight ends when the beast falls. Its breath scorches a whole line: watch for the red ground and step out of it."},
+  title:"The Dragon's Rock",place:'The peak of Valdombre',kind:'road',prop:'cart',edge:'gorge',boss:true,
+  pitch:"The peak. The dragon, and its prisoner chained to the rock behind it.",
+  parley:[{text:'Isabeau: “Dragon! I challenge you by the laws of chivalry.”',eff:{panache:3},reply:[['dragon','*a long, rattling hiss that might be laughter*'],['narr','+3 Panache. It has eaten people who said that.']]},{text:'Gaspard throws it the ham',eff:{ambush:true},reply:[['G','I was saving that.'],['narr','The dragon looks at the ham. The dragon eats the ham. The enemy starts the fight dazed.']]},{text:'Lucien: “Its wolves answer the horn. Take the horn first.”',eff:{removeType:'hound'},reply:[['narr','One quiet knife-throw, and the horn-bearer will not be calling anything.']]}],
+  intro:"The peak is one great slab of scorched rock with a drop on three sides. The dragon lies across the far end of it like a wall that breathes. Behind it, chained to the stone and looking thoroughly out of patience, is {R}.",
+  map:["~~..N...~~","~v......v~","~.#.i..#.~","~..K..K..~","~k......k~","~~..T...~~","~~......~~","~~~.*..~~~","~~~IGLY~~~"]},
+ dover:{title:'The Mermaid at Dover',place:'Dover',kind:'tavern',prop:'table',next:['bridge','southwark'],
+  intro:"Spring, 1631. A letter has come from the Queen of England, who was born a princess of France: her husband's ministers have pawned her dowry jewel, the Mirror of France, and it lies in the Tower of London waiting for a Spanish buyer. She cannot ask her husband. She can ask her brother's musketeers. You have been in England for the length of one bad dinner, and the customs men already have questions.",
+  map:["t..s..t.",".T....T.","...#....","..T..K.s","s...T...","#.*....#","........",".I.GYL.."]},
+ bridge:{title:'London Bridge',place:'London Bridge',kind:'docks',prop:'crate',edge:'Thames',next:['playhouse','whitehall'],
+  pitch:"Into the City by London Bridge: shops and houses three storeys high on both sides, and the Watch at every arch.",boon:{panache:1,text:'A fair crossing and a fast road: +1 Panache.'},
+  intro:"London Bridge is a street that happens to be over a river: houses, shops, a chapel, and the heads of traitors on spikes at the southern gate. The Watch are stopping every foreigner. Gaspard has been told not to speak, and is finding it difficult.",
+  map:["t..e..t","..K..#.","~.....~","~..T..~","~s....~","~..*..~","~.T..s~",".......","..IGLY."]},
+ southwark:{title:'The Bear Garden',place:'Southwark',kind:'court',prop:'barrow',next:['playhouse','whitehall'],
+  pitch:"Round by Southwark, outside the City's law: playhouses, bear pits, and every thief in England. Thieves know who is selling what in the Tower.",boon:{heal:2,text:'A pie-woman takes a liking to Gaspard: everyone mends a little.'},
+  parley:[{text:'Lucien: “We are buying information. Who has the keeping of the Jewel House?”',cost:3,eff:{remove:2,panache:1},reply:[['cutpurse','For three? Sir Hugh Blackwood, Lieutenant of the Tower, and he never sleeps. And we was never here.'],['narr','Two of them melt away. +1 Panache.']]},{text:'Gaspard: “I will wrestle the bear.”',eff:{panache:3,add:1},reply:[['cutpurse','He what? Oi! Everyone! The Frenchman says he will wrestle Old Sackerson!'],['narr','+3 Panache. Quite a crowd gathers, not all of it friendly.']]},{text:'Isabeau: “Stand aside. We are on the Queen\'s business.”',eff:{ambush:true},reply:[['cutpurse','Which queen?'],['narr','While he works it out, you are through. The enemy starts the fight dazed.']]}],
+  intro:"The Bear Garden smells of dogs, beer and the bear. Half the crowd turns to look at four French swords walking in, and the other half is already feeling for your purses.",
+  map:["s..T..s.",".#....#.","..w..t..","T..K..T.",".s....*.","#......#","........","..IGLY.."]},
+ playhouse:{title:'The Fortune Playhouse',place:'Golden Lane, London',kind:'tavern',prop:'table',next:['traitors','menagerie'],
+  pitch:"Black Bess of Southwark runs the river thieves from a box at the Fortune playhouse. She has the tide tables, the Warders' rota, and a blunderbuss.",boon:{panache:2,text:'You arrive during the fifth act and are mistaken for part of it: +2 Panache.'},
+  parley:[{text:'Lucien: “Madame. A partnership. You want the Warders gone as much as we do.”',cost:4,eff:{remove:2},reply:[['bess','For four, my lads stay in their seats. I still have to shoot at you, mind. I have a name to keep.']]},{text:'Isabeau walks onto the stage and takes the hero\'s sword',eff:{panache:3},reply:[['bess','Now THAT is an entrance.'],['narr','+3 Panache. The groundlings cheer. The hero complains to the management.']]},{text:'Gaspard sits on the trapdoor',eff:{ambush:true},reply:[['narr','Six of her men were waiting under the stage. They are still under the stage. The enemy starts the fight dazed.']]}],
+  intro:"The play is a tragedy with a great many stabbings in it, and nobody notices at first that some of the stabbing has moved into the galleries. Black Bess leans on the rail of her box and cocks the blunderbuss. \"French,\" she says. \"I do love the theatre.\"",
+  map:["..Q.....","..K..#..","s..T..s.",".#...#..","t...T..K",".*......","#......#","..IGLY.."]},
+ whitehall:{goal:{type:'grab',text:"Seize the Lieutenant's strongbox, with the Tower keys and tonight's password in it, and carry it to a green square behind you. The fight ends the moment it gets there. It is marked by a gold beam of light."},
+  title:'The Masque at Whitehall',place:'Whitehall Palace',kind:'court',prop:'barrow',next:['traitors','menagerie'],
+  pitch:"The Lieutenant of the Tower is at court tonight for the Queen's masque, and his strongbox with the Tower keys is in the anteroom. Everyone will be in costume. So will you.",boon:{heal:3,text:'The Queen sends a supper to her brother\'s musketeers: everyone mends a little.'},
+  intro:"Whitehall, by candlelight: the court is dancing in the costumes of gods and shepherds, and the trained band on the door is dressed as itself. Across the anteroom sits an iron box with the Tower's arms on the lid.",
+  map:["n..T..e.",".#....#.","..t$.t..","T..K..T.",".e....*.","#......#","........","E.IGLY.E"]},
+ traitors:{title:"Traitors' Gate",place:'The Tower of London, by water',kind:'docks',prop:'crate',edge:'Thames',next:['jewelhouse'],
+  pitch:"In by the river, under the arch they bring the condemned through. Nobody watches a gate that people only enter in chains.",boon:{panache:2,text:'A wherryman rows you for the story alone: +2 Panache.'},
+  intro:"Black water, a low arch, and green steps going up into the Tower. Almost nobody watches Traitors' Gate. Tonight, almost nobody is four Yeoman Warders and a file of the trained band, and they have heard oars.",
+  map:["~~.y.e.~","~~K...~~","y..##..y","~.T*.T.~","~......~","~.K....~","#......#","..IGLY.."]},
+ menagerie:{title:'The Royal Menagerie',place:'The Tower of London, the Lion Tower',kind:'court',prop:'barrow',next:['jewelhouse'],
+  pitch:"In by the Lion Tower, past the King's menagerie. The keeper is fond of a drink and careless with a latch.",boon:{heal:2,text:'The keeper shares his supper before he remembers himself: everyone mends a little.'},
+  intro:"The King of England keeps lions at the gate of his fortress, because he can. The keeper, running, has left three cages open behind him. The lions have not eaten since morning and regard the Warders and the musketeers with the same honest interest.",
+  map:["l..#..l.",".#....#.","y..T..y.","..l.....","#.*.K..#",".....T..","........","..IGLY.."]},
+ jewelhouse:{goal:{type:'grab',text:"Take the Mirror of France from its case and carry it to a green square behind you. The fight ends the moment it gets there. It is marked by a gold beam of light."},
+  title:'The Jewel House',place:'The Tower of London',kind:'court',prop:'barrow',boss:true,
+  pitch:"The Jewel House, the Mirror of France, and Sir Hugh Blackwood, who has never lost a prisoner or a penny.",
+  parley:[{text:'Isabeau: “Sir Hugh. Your Queen asks for what is hers.”',eff:{panache:2},reply:[['blackwood','Her Majesty may ask the King. You, madam, may ask the headsman.'],['narr','+2 Panache.']]},{text:'Lucien gives tonight\'s password',eff:{ambush:true},reply:[['warder','Pass, friend. ...Hold. Friends do not come in by the window.'],['narr','The enemy starts the fight dazed.']]},{text:'Gaspard: “Is that the crown? May I try it on?”',eff:{remove:1,panache:1},reply:[['blackwood','Warder Pym! Stand between that man and the regalia and do not move.'],['narr','Warder Pym is now guarding a hat. +1 Panache.']]}],
+  intro:"The Jewel House: crowns, sceptres, a gold salt-cellar the size of a child, and in a glass case at the far end, one flat diamond the size of a walnut. Between you and it stands Sir Hugh Blackwood, Lieutenant of the Tower, in half-armour, entirely awake.",
+  map:["y...F...y.","..#....#..","e...$....e","...T..T...","#...K....#","..........",".....*....",".#......#.","E..IGLY..E"]}
+});
 const ADVENTURES={
  letter:{title:"The Queen's Letter",part:'I',year:'1625',scale:1.1,start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
  silver:{title:'The Spanish Silver',part:'II',year:'1626',scale:1.25,extra:1,grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
  rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',scale:1.12,extra:1,grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
- dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.12,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."}
+ dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.12,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."},
+ dragon:{title:'The Dragon of Valdombre',part:'V',year:'A tale',scale:1.15,extra:0,grunt:'k',start:'hamlet',pitch:'Gaspard swears every word of this is true. A dragon has taken the mountain above Valdombre, and a royal hostage with it. Climb the mountain, slay the beast, and bring the prisoner home.',foes:'Dragon-sworn knights, crossbowmen, fire-priests, ash wolves, Sir Garin the Dragon-sworn, and the dragon.'},
+ tower:{title:'The Tower of London',part:'VI',year:'1631',scale:1.07,extra:0,grunt:'t',start:'dover',pitch:'The Queen of England, born a princess of France, wants her dowry jewel back before it is sold to Spain. It is in the Jewel House of the Tower of London. Go and get it.',foes:'The Watch, cutpurses, the trained bands, Yeoman Warders, the Tower lions, Black Bess of Southwark and Sir Hugh Blackwood.'}
 };
 const RIVALS=['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'];
 const CHAPTERS=5;
@@ -573,6 +649,30 @@ const ENEMY={
     info:'An English sea-captain in a dented breastplate. Every blow against him is blunted by his armour, and his boarding axe strikes every musketeer beside him at once. Wounded, he calls for help.'},
  M:{type:'don',look:'morlaix',spawn:'q',name:'The Duc de Morlaix',role:'The Black Swan',maxhp:13,mv:3,dmg:3,
     info:'A prince of the blood and a master fencer: he turns aside the first sword blow each turn and strikes twice up close. At a distance he shoots. Wounded, he calls his guards.'},
+ k:{type:'guard',look:'dragonsworn',name:'Dragon-sworn Knight',role:'Sword and scale mail',maxhp:7,mv:2,dmg:2,
+    info:'A knight who has sworn himself to the dragon. More dangerous when a comrade presses the same musketeer.'},
+ x:{type:'marksman',look:'crossbow',name:'Crossbowman',role:'Crossbow',maxhp:6,mv:2,dmg:3,
+    info:'Shoots at once down a straight line. The bolt strikes the first body in its path, friend or foe, and long shots may miss. He must spend the next turn winding the bow.'},
+ i:{type:'grenadier',look:'firepriest',name:'Fire-priest',role:'Firepots',maxhp:6,mv:2,dmg:3,
+    info:'Hurls a pot of burning pitch at a square; it bursts there on his next turn, scorching everyone on and around it. Step out of the red ground.'},
+ v:{type:'hound',look:'ashwolf',name:'Ash Wolf',role:'Wolf',maxhp:4,mv:4,dmg:2,
+    info:'Grey with ash and afraid of nothing. Hunts the most wounded musketeer.'},
+ B:{type:'don',look:'garin',spawn:'k',name:'Sir Garin the Dragon-sworn',role:'The best sword in the Ardennes',maxhp:13,mv:3,dmg:3,
+    info:'He turns aside the first sword blow each turn and strikes twice up close. At a distance he shoots. Wounded, he calls his knights.'},
+ N:{type:'dragon',look:'dragon',spawn:'v',name:'The Dragon of Valdombre',role:'The mountain itself',maxhp:39,mv:2,dmg:4,
+    info:'Its scales blunt every blow. It draws breath along a line, shown in red, and next turn sets that whole line ablaze, friend or foe. Anyone beside it is raked by claw and tail. Wounded, it roars and the wolves come.'},
+ t:{type:'guard',look:'watch',name:'Watchman',role:'Sword and lantern',maxhp:7,mv:2,dmg:2,
+    info:'One of the London Watch. More dangerous when a comrade presses the same musketeer.'},
+ s:{type:'cutthroat',look:'cutpurse',name:'Cutpurse',role:'Knife',maxhp:5,mv:4,dmg:2,
+    info:'Quick and vicious; deadliest against a musketeer who stands alone. Easily put down.'},
+ y:{type:'halberdier',look:'warder',name:'Yeoman Warder',role:'Partisan',maxhp:8,mv:2,dmg:3,
+    info:'A Tower guard in scarlet. Strikes from two squares away down a straight line. Slow, and clumsy when you get inside his reach.'},
+ l:{type:'hound',look:'lion',name:'Tower Lion',role:'Lion',maxhp:6,mv:3,dmg:3,
+    info:'One of the King\'s lions, loose and hungry. It goes for the most wounded.'},
+ Q:{type:'widow',look:'bess',name:'Black Bess of Southwark',role:'Queen of the river thieves',maxhp:16,mv:2,dmg:3,
+    info:'Her blunderbuss sprays shot over a musketeer and everyone beside him, then she must reload. She keeps her distance.'},
+ F:{type:'boss',look:'blackwood',spawn:'y',name:'Sir Hugh Blackwood',role:'Lieutenant of the Tower',maxhp:15,mv:2,dmg:3,
+    info:'In half-armour that blunts every blow, with a great partisan that strikes every musketeer beside him at once. Wounded, he calls the Warders.'},
  X:{type:'boss',name:'Captain Rochemont',role:'Captain of the Guard',maxhp:15,mv:2,dmg:3,
     info:"The Cardinal's captain, in black plate. Every blow against him is blunted by his armour, and his great sword strikes every musketeer beside him at once. Wounded, he calls for help."},
  R:{type:'rival',name:'Comte de Valcour',role:'The Rival',maxhp:15,mv:3,dmg:3,
@@ -637,9 +737,12 @@ const KEEPSAKES={
  letter:{id:'ribbon',name:"The Queen's Ribbon",text:'Begin every mission with 1 Panache.'},
  silver:{id:'purse',name:'A Treasury Purse',text:'Your first purchase at each road house costs 1 Panache less.'},
  rochelle:{id:'napkin',name:'The Napkin of Saint-Gervais',text:'After every battle the company mends 1 more health.'},
- dupes:{id:'ring',name:"The Cardinal's Ring",text:'Once a mission, send the road house away for fresh stock.'}
+ dupes:{id:'ring',name:"The Cardinal's Ring",text:'Once a mission, send the road house away for fresh stock.'},
+ dragon:{id:'scale',name:"A Dragon's Scale",text:'Your own musketeer has 2 more health.'},
+ tower:{id:'key',name:"A Warder's Key",text:'Your own musketeer begins every mission with a coil of rope.'}
 };
 const keeps=(run,id)=>(run.keeps||[]).includes(id);
+let KEEPTAX=.02; // each keepsake held makes the enemy this much tougher, so the odds stay where they were
 function newRun(custom,adv,diff,kept){
   adv=ADVENTURES[adv]?adv:'letter';
   const heroes={};
@@ -648,12 +751,17 @@ function newRun(custom,adv,diff,kept){
   const st=ADVENTURES[adv].start;
   const run={adv,diff:DIFF[diff]?diff:'musketeer',fight:0,node:st,path:[st],panache:0,heroes,taken:[],owned:[],rivalFled:false,rivalSlain:0,rivalMet:false,keeps:(kept||[]).filter(k=>Object.values(KEEPSAKES).some(q=>q.id===k))};
   if(keeps(run,'ribbon'))run.panache=1;
+  if(heroes.Y&&keeps(run,'scale')){heroes.Y.maxhp+=2;heroes.Y.hp+=2}
+  if(heroes.Y&&keeps(run,'key'))heroes.Y.items=['rope'];
+  run.royal=custom&&custom.look&&custom.look.fem?'prince':'princess';
   if(heroes.Y)applyBackground(heroes.Y,run);
   run.base=teamPower(run);
   return run;
 }
+const royalName=run=>run.royal==='prince'?'Prince Aurélien':'Princess Aurélie';
+const fillR=(t,run)=>String(t).replace(/\{R\}/g,royalName(run)).replace(/\{r\}/g,run.royal||'princess');
 function fightInfo(run){
-  const f=Object.assign({},NODES[run.node]);f.rivalFlees=f.rival==='flee';
+  const f=Object.assign({},NODES[run.node]);f.rivalFlees=f.rival==='flee';f.intro=fillR(f.intro,run);
   if(f.absent&&f.absentIntro&&!Object.values(f.absent).some(id=>run.path.includes(id)))f.intro+=f.absentIntro;
   if(f.rival==='optional'){
     f.intro+=run.rivalFled?" Beside him, sword drawn and smiling, stands the Comte de Valcour.":"";
@@ -677,7 +785,7 @@ function chooseRoute(run,id){
 function teamPower(run){let off=0,hp=0;for(const h of Object.values(run.heroes)){off+=Math.max(h.lunge||0,h.strike||0,h.pistol||0);hp+=h.maxhp}return {off,hp}}
 // Enemies grow with the company (toughness with its striking power, bite with its staying power), each difficulty by its own measure.
 function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'],A=ADVENTURES[run.adv]||{},b=run.base||teamPower(run),t=teamPower(run),ro=t.off/b.off,rh=t.hp/b.hp;
-  e.maxhp=Math.max(2,Math.round(e.maxhp*D.hp*(A.scale||1)*Math.pow(ro,D.pace)*(1+D.ramp*ch)));e.dmg=Math.max(1,e.dmg+D.dmg+Math.floor((rh-1)*D.bite+1e-9));e.hp=e.maxhp}
+  e.maxhp=Math.max(2,Math.round(e.maxhp*D.hp*(A.scale||1)*(1+KEEPTAX*(run.keeps||[]).length)*Math.pow(ro,D.pace)*(1+D.ramp*ch)));e.dmg=Math.max(1,e.dmg+D.dmg+Math.floor((rh-1)*D.bite+1e-9));e.hp=e.maxhp}
 function mk(c,x,y,stun){const e=Object.assign({side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
 function startFight(run){
   const f=fightInfo(run);
@@ -690,7 +798,7 @@ function startFight(run){
       if(c==='Y'&&!run.heroes.Y)line.push('.');
       else if(c==='E'){S.exits.push([x,y]);line.push('.')}
       else if(c==='$'){S.items.push({x,y,kind:'chest'});line.push('.')}
-      else if(c==='C'){const g=f.goal||{};S.units.push({side:'hero',id:'hC',key:'C',type:'courier',name:g.who||'The Courier',role:'Under your protection',look:g.look||null,maxhp:14,hp:14,mv:2,x,y,alive:true,kit:[],items:[],acted:true,moved:false});line.push('.')}
+      else if(c==='C'){const g=f.goal||{};S.units.push({side:'hero',id:'hC',key:'C',type:'courier',name:fillR(g.who||'The Courier',run),role:'Under your protection',look:g.look||null,maxhp:14,hp:14,mv:2,x,y,alive:true,kit:[],items:[],acted:true,moved:false});line.push('.')}
       else if(c==='*'){const k=rollItem(pool,run.lastItem);run.lastItem=k;S.items.push({x,y,kind:k});line.push('.')}
       else if(c==='R'&&f.rival==='optional'&&!run.rivalFled)line.push('.');
       else if(f.absent&&f.absent[c]&&run.path.includes(f.absent[c]))line.push('.');
@@ -705,7 +813,7 @@ function startFight(run){
   });
   S.seed=1+Math.floor(Math.random()*1e6);S.low={};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(S.tiles[y][x]==='#'){const v=rngE(S.seed+x*131+y*17+13)();if((f.kind==='docks'&&v>=.3&&v<.55)||(f.kind==='road'&&v>=.55&&v<.75))S.low[x+','+y]=1}
-  const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound'].includes(u.type));
+  const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound','dragon'].includes(u.type));
   if(ch>=2&&grunts.length){const v=grunts.reduce((a,b)=>b.maxhp>a.maxhp?b:a);v.vet=true;v.name='Veteran '+v.name;v.maxhp+=3;v.hp=v.maxhp}
   const md=run.mods||{};run.mods=null;
   const minor=()=>S.units.filter(u=>u.side==='enemy'&&u.alive&&!['rival','spy','boss','widow','don'].includes(u.type));
@@ -725,7 +833,7 @@ function startFight(run){
 
 function hit(t,n,cause,by){
   if(!t.alive||n<=0)return false;
-  if(t.type==='boss')n=Math.max(1,n-1);
+  if(t.type==='boss'||t.type==='dragon')n=Math.max(1,n-1);
   if(t.type==='duelista'&&t.buckler&&['pistol','musket','knife'].includes(cause)){t.buckler=false;say(`${t.name} turns the shot on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
   t.hp-=n;fx(t.x,t.y,'-'+n,'dmg');
   if(t.type==='rival'&&S.fight.rivalFlees&&t.hp>0&&t.hp<=6){
@@ -743,6 +851,7 @@ function hit(t,n,cause,by){
       if(t.type==='rival'){S.run.rivalSlain=(S.run.rivalSlain|0)+1;S.run.rivalFled=false;panache(2,'the rival is beaten',t.x,t.y)}
       if(t.type==='spy')panache(2,t.fled?'the spymistress is routed':'the spymistress is taken',t.x,t.y);
       if(t.type==='boss')panache(4,'the Captain falls',t.x,t.y);
+      if(t.type==='dragon')panache(6,'the dragon is slain',t.x,t.y);
       if(t.type==='don')panache(4,t.look==='morlaix'?'the Duke is beaten':'Don Rodrigo is beaten',t.x,t.y);
       if(t.type==='widow')panache(3,'the Widow is taken',t.x,t.y);
       if(t.vet)panache(1,'a veteran beaten',t.x,t.y);
@@ -754,6 +863,8 @@ function hit(t,n,cause,by){
   }
   if(t.type==='don'&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;bark(t,'phase');say(t.spawn?`${t.name} shouts for his guards.`:`${t.name} whistles for his hounds.`);
     if(t.spawn||!S.noHounds){let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'w',x,y,1);fx(x,y,t.spawn?'Reinforcements':'Hounds!','note');n2++}}}}
+  if(t.type==='dragon'&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;t.mv=3;bark(t,'phase');say(`${t.name} roars, and the mountain answers.`);
+    if(!S.noHounds){let n2=0;for(let y=0;y<3&&n2<2;y++)for(let x=0;x<W&&n2<2;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk('v',x,y,1);fx(x,y,'Wolves!','note');n2++}}}}
   if(t.type==='boss'&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;t.mv=3;bark(t,'phase');say(`${t.name} roars for his men.`);
     let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'g',x,y,1);fx(x,y,'Reinforcements','note');n2++}}}
   bark(t,'hurt',t.side==='hero'?.22:t.type==='boss'?.35:.12);if(by&&by!==t)bark(by,'hit',.14);
@@ -782,7 +893,7 @@ function trace(x,y,dx,dy){
 }
 function laneCells(e){
   const out=[];let cx=e.x+e.aim[0],cy=e.y+e.aim[1];
-  while(inB(cx,cy)){const t=S.tiles[cy][cx];if(t==='#'||t==='T')break;out.push([cx,cy]);if(t==='K')break;cx+=e.aim[0];cy+=e.aim[1]}
+  while(inB(cx,cy)){const t=S.tiles[cy][cx];if(t==='#'||t==='T')break;out.push([cx,cy]);if(t==='K')break;if(e.type==='dragon'&&out.length>=5)break;cx+=e.aim[0];cy+=e.aim[1]}
   return out;
 }
 function blast(c){const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inB(c[0]+dx,c[1]+dy))out.push([c[0]+dx,c[1]+dy]);return out}
@@ -1025,7 +1136,7 @@ function enemySword(e,h,base){
   if(S.blindHit===e.id&&Math.random()<.5){say(`${e.name} swings blind and misses ${h.name}.`);fx(h.x,h.y,'Miss','note');return}
   if(h.guard){h.guard=false;
     // A halberd or pike can be turned aside, but its wielder is out of reach of an answering blade.
-    if(e.type==='halberdier'||e.type==='pikeman'){say(`${h.name} turns aside ${e.name}'s ${e.type==='pikeman'?'pike':'halberd'}.`);fx(h.x,h.y,'Parried','note');return}
+    if(e.type==='halberdier'||e.type==='pikeman'||e.type==='dragon'||e.type==='hound'){say(`${h.name} turns aside ${e.name}'s ${e.type==='pikeman'?'pike':e.type==='dragon'?'claws':e.type==='hound'?'jaws':'halberd'}.`);fx(h.x,h.y,'Parried','note');return}
     say(`${h.name} turns ${e.name}'s blade and ripostes.`);fx(h.x,h.y,'Riposte','gold');panache(1,'riposte',h.x,h.y);hit(e,h.riposte,'riposte',h);return}
   const r=swordRoll(base);if(r.tag)fx(h.x,h.y,r.tag,'note');
   const d=inFormation(h)?Math.max(1,r.d-1):r.d;
@@ -1069,6 +1180,18 @@ function enemyAct(e){
     if(e.phase2)e.mv=4;approach(e,heroes());const ts=heroes().filter(h=>adj(h,e)).sort((a,b)=>a.hp-b.hp);
     if(ts.length){for(let k=0;k<2&&ts.length;k++){const t=ts.find(h=>h.alive);if(!t||S.result||!e.alive)break;enemySword(e,t,e.dmg-k)}}
     else{const sh=enemyShot(e,6,false),t=sh&&{h:sh.to,n:sh.n};if(t){anim('shot',e,t.h);if(!shotHits(t.n)){say(`${e.name} fires and misses.`);fx(t.h.x,t.h.y,'Miss','note')}else{say(`${e.name} shoots ${t.h.name}.`);hit(t.h,e.dmg,'pistol',e)}}}
+  }else if(e.type==='dragon'){
+    if(e.aim){ // the breath it drew last turn
+      const cells=laneCells(e);e.aim=null;say(`${e.name} breathes fire.`);bark(e,'fire',.8);if(cells.length)anim('shot',e,{x:cells[cells.length-1][0],y:cells[cells.length-1][1]});
+      for(const [x,y] of cells){fx(x,y,'Fire','boom');const u=unitAt(x,y);if(u&&u!==e)hit(u,e.dmg+1,'fire',e);if(tileAt(x,y)==='K')explode(x,y,e);if(S.result)break}
+    }else{
+      const ts0=heroes().filter(h=>adj(h,e));if(!ts0.length)approach(e,heroes());
+      const ts=heroes().filter(h=>adj(h,e));
+      if(ts.length){say(ts.length>1?`${e.name} rakes about it with claw and tail.`:`${e.name} strikes with its claws.`);for(const t of ts){if(!e.alive||S.result)break;enemySword(e,t,e.dmg)}}
+      if(e.alive&&!S.result){ // draw breath along the line that catches the most musketeers
+        let best=null;for(const d of DIRS){e.aim=d;const n=laneCells(e).filter(([x,y])=>{const u=unitAt(x,y);return u&&u.side==='hero'}).length;if(n&&(!best||n>best.n))best={d,n}}
+        e.aim=best?best.d:null;if(best){say(`${e.name} draws a long breath.`);fx(e.x,e.y,'Breath!','note')}}
+    }
   }else if(e.type==='boss'){
     approach(e,heroes());
     const ts=heroes().filter(h=>adj(h,e));
@@ -1192,7 +1315,7 @@ function importState(d){
   S.units=S.units.map(u=>u.heroKey?run.heroes[u.heroKey]:u);
   return S;
 }
-return {KEEPSAKES,restock,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
+return {KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
   endPlayerTurn,enemyAct,beginPlayerPhase,lanes,inFormation,finishFight,offers,applyUpgrade,exportState,importState,unitAt,tileAt};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
@@ -1207,7 +1330,7 @@ const WALLNAME={tavern:'pillar or barrels',road:'tree or rocks',docks:'cargo or 
 const kindOf=f=>f.kind||SCENE[f.prop]||'tavern';
 const ROMAN=['I','II','III','IV','V','VI','VII'];
 const WORD=['One','Two','Three','Four','Five','Six','Seven'];
-const FOREST=new Set(['forest','sologne','meudon']);
+const FOREST=new Set(['forest','sologne','meudon','charwood']),SNOW=new Set(['pass','stair','lair']);
 const LOOK={
  duelist:{fem:true,hat:'#1f2a52',band:'#d6ab4e',plume:'#f4f1e8',plume2:'#9fc0ff',hair:'#8a3b1e',tabard:'#2c50bd',cross:'#e9edf7',doublet:'#ece4d0',breeches:'#2a2f45',boot:'#3a2616',weapon:'rapier'},
  bruiser:{hat:'#3a2a1c',band:'#8a6a3e',plume:'#c8402f',plume2:'#e8d8b0',beard:'#4a2c14',hair:'#4a2c14',tabard:'#27479f',cross:'#e9edf7',doublet:'#8a6a44',breeches:'#4a3a2a',wide:true,weapon:'broad'},
@@ -1229,6 +1352,60 @@ const LOOK={
 };
 const WHO={I:'#4f8cff',G:'#e08a2e',L:'#a070e8',Y:'#3fb87a',C:'#d8c8a0'};
 const ENEMY_TAG={arquebusier:'Arquebus',duelista:'Duelist',pikeman:'Pike',hound:'Hound',widow:'Widow',don:'Don Rodrigo',boss:'Captain',guard:'Guard',marksman:'Musket',rival:'Valcour',halberdier:'Halberd',cutthroat:'Cutthroat',grenadier:'Grenadier',spy:'Sorel'};
+// ---- Missions V and VI: looks, creatures (2026-12-03) ----
+Object.assign(LOOK,{
+ dragonsworn:{helmet:true,armour:true,plate:'#5a6a4a',tabard:'#2f4a32',cross:'#c8402f',noCross:true,sash:'#c8402f',doublet:'#3a4a34',breeches:'#22301f',beard:'#3a2a1c',weapon:'broad'},
+ crossbow:{hat:'#2f3a2a',band:'#c8402f',noPlume:true,tabard:'#3a5238',cross:'#c8402f',noCross:true,bandolier:true,doublet:'#5a6a4a',breeches:'#2a2f24',stache:'#3a2a1c',hair:'#3a2a1c',weapon:'musket'},
+ firepriest:{hat:'#7a1a12',band:'#e08a2e',noPlume:true,tabard:'#8a2218',cross:'#e9c94a',noCross:true,cape:'#6a1810',doublet:'#8a2218',breeches:'#4a120c',beard:'#c8c0b0',hair:'#c8c0b0',weapon:'grenade',bandolier:true},
+ garin:{helmet:true,armour:true,plate:'#b8983a',tabard:'#2f4a32',cross:'#e9c94a',cape:'#8a2218',doublet:'#3a4a34',breeches:'#22301f',stache:'#2a1c12',goatee:true,hair:'#2a1c12',wide:true,weapon:'rapier',offhand:true},
+ watch:{hat:'#2a2620',band:'#8a6a3e',noPlume:true,tabard:'#5a4a3a',cross:'#e0b040',noCross:true,doublet:'#7a6a54',breeches:'#3a3028',beard:'#6a5a48',hair:'#6a5a48',weapon:'broad'},
+ cutpurse:{hat:'#3a3430',band:'#1a1a1a',noPlume:true,hair:'#4a3424',stache:'#4a3424',tabard:'#5a5046',cross:'#3a3430',noCross:true,sash:'#3a5a7a',doublet:'#6a6258',breeches:'#34302c',weapon:'dagger',offhand:true},
+ warder:{hat:'#16161a',band:'#e9c94a',noPlume:true,tabard:'#b0212e',cross:'#e9c94a',sash:'#16161a',doublet:'#b0212e',breeches:'#8a1622',beard:'#8a8478',hair:'#8a8478',weapon:'halberd'},
+ bess:{dress:true,hat:'#16161a',band:'#b0212e',plume:'#b0212e',plume2:'#16161a',hair:'#1a1410',tabard:'#3a1a2a',cross:'#b0212e',noCross:true,doublet:'#3a1a2a',glove:'#16161a',skin:'#e2c0a0',weapon:'blunder'},
+ blackwood:{helmet:true,armour:true,plate:'#4a4e58',tabard:'#16161a',cross:'#e9c94a',cape:'#b0212e',doublet:'#22222a',breeches:'#16161a',boot:'#16161a',beard:'#b8b0a0',wide:true,weapon:'halberd'},
+ page:{bare:true,hair:'#c9a35a',tabard:'#6a2a7a',cross:'#e9c94a',noCross:true,doublet:'#e7dfcc',breeches:'#3a1a4a',weapon:'none'},
+ princess:{dress:true,bare:true,hair:'#c9a35a',tabard:'#e8e0f0',cross:'#e9c94a',noCross:true,doublet:'#e8e0f0',glove:'#f4f1e8',skin:'#f0d2b8',weapon:'none'},
+ prince:{bare:true,hair:'#2a1c12',tabard:'#6a2a7a',cross:'#e9c94a',noCross:true,sash:'#e9c94a',cape:'#3a1a4a',doublet:'#e7dfcc',breeches:'#3a1a4a',weapon:'none'},
+ ashwolf:{beast:'wolf'},lion:{beast:'lion'},dragon:{beast:'dragon'}
+});
+Object.assign(ENEMY_TAG,{dragonsworn:'Knight',crossbow:'Crossbow',firepriest:'Fire-priest',ashwolf:'Wolf',garin:'Sir Garin',dragon:'Dragon',watch:'Watch',cutpurse:'Cutpurse',warder:'Warder',lion:'Lion',bess:'Black Bess',blackwood:'Blackwood'});
+const beastOf=v=>{const lk=typeof v.look==='string'?LOOK[v.look]:null;return lk&&lk.beast?lk.beast:v.type==='hound'?'hound':v.type==='dragon'?'dragon':null};
+function buildBeast(kind){
+  if(kind==='dragon')return buildDragon();
+  const f=buildHound();
+  if(kind==='wolf'||kind==='lion'){const fur=pm(kind==='lion'?'#c89a4a':'#6a6660',{roughness:.9}),dk=pm(kind==='lion'?'#8a5a22':'#34302c',{roughness:.9});
+    f.traverse(m=>{if(!m.isMesh)return;const c=m.material.color.getHexString();if(c==='6b4a2a')m.material=fur;else if(c==='3a2616')m.material=dk;else if(c==='2a1a12'||c==='b8c0cb')m.visible=false});
+    if(kind==='lion'){f.scale.setScalar(1.35);for(let i=0;i<14;i++){const a=i/14*Math.PI*2,mn=ball(.05,dk,8,6);mn.position.set(Math.cos(a)*.07,.43+Math.sin(a)*.06,.2+Math.abs(Math.sin(a))*.02);f.add(mn)}
+      const tuft=ball(.02,dk,6,5);tuft.position.set(0,.47,-.37);f.add(tuft)}}
+  return f;
+}
+function buildDragon(){
+  const f=new T.Group(),sc=pm('#2f5a3a',{roughness:.6}),dk=pm('#1f3d28',{roughness:.7}),bl=pm('#c8b06a',{roughness:.7}),wg=pm('#7a2a22',{roughness:.8,side:T.DoubleSide}),horn=pm('#e8dcc0',{roughness:.4}),eye=glow('#ffd23a');
+  const body=ball(.2,sc,20,14);body.scale.set(.95,.8,1.7);body.position.set(0,.36,-.05);f.add(body);
+  const belly=ball(.17,bl,16,10);belly.scale.set(.85,.6,1.6);belly.position.set(0,.3,-.04);f.add(belly);
+  // neck and head
+  const np=[V3(0,.42,.22),V3(0,.6,.38),V3(0,.78,.46),V3(0,.9,.56)];for(let i=0;i<3;i++){f.add(limb(np[i],np[i+1],.105-i*.018,.09-i*.018,sc,12));const j=ball(.09-i*.018,sc,10,8);j.position.copy(np[i+1]);f.add(j)}
+  const hd=new T.Group();hd.position.set(0,.92,.6);hd.rotation.x=.25;f.add(hd);
+  const sk=ball(.085,sc,14,10);sk.scale.set(1,.85,1.25);hd.add(sk);
+  hd.add(limb(V3(0,-.005,.06),V3(0,-.02,.22),.062,.04,sc,10));const sn=ball(.04,sc,10,8);sn.scale.set(1.1,.8,1);sn.position.set(0,-.02,.22);hd.add(sn);
+  const jaw=limb(V3(0,-.045,.04),V3(0,-.075,.2),.04,.026,bl,8);hd.add(jaw);
+  for(const s of [-1,1]){const e=ball(.016,eye,8,6);e.position.set(s*.05,.03,.07);hd.add(e);const br=ball(.024,dk,8,6);br.scale.set(1.2,.5,1.4);br.position.set(s*.05,.05,.065);hd.add(br);
+    const h=cone(.022,.17,horn,6);h.position.set(s*.045,.09,-.07);h.rotation.set(-1.1,0,-s*.3);hd.add(h);const n=ball(.008,pm('#140d08'),5,4);n.position.set(s*.018,-.005,.255);hd.add(n);
+    for(let i=0;i<3;i++){const t=cone(.007,.03,horn,4);t.rotation.x=Math.PI;t.position.set(s*.028,-.05,.1+i*.04);hd.add(t)}}
+  // spines, tail
+  for(let i=0;i<7;i++){const sp=cone(.02,.07,dk,4);sp.position.set(0,.53-Math.abs(i-2)*.012,.14-i*.07);f.add(sp)}
+  const tp=[V3(0,.36,-.36),V3(.06,.3,-.6),V3(.18,.2,-.8),V3(.34,.12,-.92),V3(.5,.1,-.96)];for(let i=0;i<4;i++){f.add(limb(tp[i],tp[i+1],.1-i*.022,.078-i*.022,sc,10));const j=ball(.078-i*.022,sc,8,6);j.position.copy(tp[i+1]);f.add(j)}
+  const barb=cone(.04,.1,dk,4);barb.position.set(.57,.1,-.97);barb.rotation.z=-Math.PI/2;f.add(barb);
+  // legs
+  for(const [x,z,k] of [[-.15,.16,1],[.15,.16,1],[-.16,-.24,1.15],[.16,-.24,1.15]]){f.add(limb(V3(x,.34,z),V3(x*1.3,.18,z+.04),.06*k,.045*k,sc,8));f.add(limb(V3(x*1.3,.18,z+.04),V3(x*1.25,.03,z+.02),.045*k,.035*k,sc,8));
+    const ft=ball(.045*k,dk,8,6);ft.scale.set(1,.5,1.4);ft.position.set(x*1.25,.025,z+.05);f.add(ft);for(let c=-1;c<=1;c++){const cl=cone(.01,.04,horn,4);cl.rotation.x=Math.PI/2;cl.position.set(x*1.25+c*.022,.02,z+.12);f.add(cl)}}
+  // wings: three fingers and a membrane each
+  for(const s of [-1,1]){const sh=V3(s*.14,.5,.04),tips=[V3(s*.62,.95,.1),V3(s*.78,.72,-.2),V3(s*.66,.5,-.46)];
+    for(const t of tips)f.add(limb(sh,t,.02,.008,dk,6));
+    const g=new T.BufferGeometry(),P=[sh,tips[0],tips[1],sh,tips[1],tips[2],sh,tips[2],V3(s*.16,.4,-.3)].flatMap(v=>[v.x,v.y,v.z]);g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.computeVertexNormals();f.add(mesh(g,wg))}
+  return f;
+}
+
 // ---- Missions III and IV: looks, names, voices, scenes (2026-12-02) ----
 Object.assign(LOOK,{
  bravo:{hat:'#2a2230',band:'#c8402f',plume:'#e08a2e',plume2:'#7a2a6a',tabard:'#6a2a5a',cross:'#e0b040',noCross:true,sash:'#e0b040',doublet:'#8a3a6a',breeches:'#3a2a3a',stache:'#2a1c12',hair:'#2a1c12',weapon:'rapier',offhand:true},
@@ -1556,8 +1733,8 @@ function buildFigure(o){
     for(const [px,py] of [[0,.775],[0,.555],[-.068,.695],[.068,.695]]){const fl=ball(.013,trim,8,6);fl.position.set(px,py,z+s*.004);f.add(fl)}
     const sk=box(.022,FEM?.22:.12,.008,trim);sk.position.set(0,FEM?.33:.42,s*(FEM?.17:.138)*W);sk.rotation.x=-s*(FEM?.34:.3);f.add(sk);
   }
-  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c'};
-    o.honours.slice(0,4).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
+  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8'};
+    o.honours.slice(0,6).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
       const rs=ball(.0115,pm(HC[id]||'#e9c94a',{roughness:.3}),10,8);rs.scale.z=.45;rs.position.set(x,y,z);f.add(rs);const ct=ball(.0045,brass,6,5);ct.position.set(x,y,z+.005);f.add(ct);
       f.add(box(.008,.02,.003,pm(HC[id]||'#e9c94a')).translateX(x).translateY(y-.016).translateZ(z-.001))})}
   if(o.armour){
@@ -1705,7 +1882,7 @@ function floorTex(kind,seed,holes){
       for(let i=0;i<6;i++){g.fillStyle=`rgba(${60+r()*40},20,20,.28)`;g.beginPath();g.ellipse(r()*N,r()*N,10+r()*28,6+r()*16,r()*3,0,7);g.fill()}
       g.strokeStyle='rgba(214,190,120,.55)';g.lineWidth=1.5;for(let i=0;i<260;i++){const x=r()*N,y=r()*N,a=r()*3;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*12,y+Math.sin(a)*12);g.stroke()}
     }else if(kind==='road'){
-      if(G.node==='pass'){
+      if(SNOW.has(G.node)){
         g.fillStyle='#7e7c76';g.fillRect(0,0,N,N);for(let i=0;i<2600;i++){g.fillStyle=`hsla(${30+r()*20},${4+r()*6}%,${38+r()*22}%,.7)`;g.beginPath();g.arc(r()*N,r()*N,1+r()*5,0,7);g.fill()}
         for(let i=0;i<40;i++){g.fillStyle=`rgba(242,245,250,${.55+r()*.35})`;g.beginPath();g.ellipse(r()*N,r()*N,20+r()*60,10+r()*28,r()*3,0,7);g.fill()}
         g.save();g.translate(C*(E.W/2-4),0);g.fillStyle='rgba(225,230,238,.85)';g.fillRect(C*2.4,0,C*3.2,N);for(let i=0;i<600;i++){g.fillStyle=`rgba(170,175,185,${r()*.5})`;g.fillRect(C*2.4+r()*C*3.2,r()*N,2+r()*3,2+r()*3)}
@@ -2032,10 +2209,10 @@ function scenery(kind,world){
   }else if(kind==='road'){
     const ground=world.getObjectByName('ground');
     if(ground){const P=ground.geometry.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),d=Math.max(Math.abs(x)-HX+4,Math.abs(y)-HZ+4);if(d>5.2&&!(Math.abs(x)<2.2&&Math.abs(y)>HZ+1))P.setZ(i,Math.min(2.5,(d-5.2)*.25)*(1+Math.sin(x*.6)*Math.cos(y*.5))*.8)}ground.geometry.computeVertexNormals()}
-    for(let i=0;i<(FOREST.has(G.node)?80:34);i++){const [x,z]=ring();if(Math.abs(x)<2.4&&Math.abs(z)>HZ+.3)continue;const t=new T.Group();(G.node==='pass'?(r()<.6?pine:rocks):r()<.6?oak:pine)(t,r);t.position.set(x,-.4,z);t.scale.setScalar(1.1+r()*.9);out.add(t)}
+    for(let i=0;i<(FOREST.has(G.node)?80:34);i++){const [x,z]=ring();if(Math.abs(x)<2.4&&Math.abs(z)>HZ+.3)continue;const t=new T.Group();(SNOW.has(G.node)?(r()<.6?pine:rocks):r()<.6?oak:pine)(t,r);t.position.set(x,-.4,z);t.scale.setScalar(1.1+r()*.9);out.add(t)}
     for(let i=0;i<8;i++){const [x,z]=ring();if(Math.abs(x)<2.4)continue;const k=new T.Group();rocks(k,r,2);k.position.set(x,-.4,z);out.add(k)}
     const lane=new T.Mesh(new T.PlaneGeometry(3.6,40),mat('#6e5a3c'));lane.rotation.x=-Math.PI/2;lane.position.y=-.395;lane.receiveShadow=true;world.add(lane);
-    if(G.node!=='pass'){const water=new T.Mesh(new T.PlaneGeometry(40,1.6),mat('#2f5f78',{roughness:.1,metalness:.4}));water.rotation.x=-Math.PI/2;water.position.set(0,-.36,-HZ-3);world.add(water);G.water=water;
+    if(!SNOW.has(G.node)){const water=new T.Mesh(new T.PlaneGeometry(40,1.6),mat('#2f5f78',{roughness:.1,metalness:.4}));water.rotation.x=-Math.PI/2;water.position.set(0,-.36,-HZ-3);world.add(water);G.water=water;
     const br=new T.Group();br.position.set(0,-.4,-HZ-3);for(let i=0;i<9;i++)br.add(box(.3,.06,2.6,mat('#6b4a2a')).translateX(-1.2+i*.3).translateY(.18));
     for(const s of [-1,1]){br.add(box(.06,.06,2.6,mat('#4a3420')).translateX(s*1.35).translateY(.55));for(let i=-1;i<=1;i++)br.add(box(.08,.4,.08,mat('#4a3420')).translateX(s*1.35).translateY(.37).translateZ(i*1.1))}
     out.add(br)}
@@ -2118,7 +2295,7 @@ function buildScene(kind){
   if(G.world)G.scene.remove(G.world);
   for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
   for(const b of G.bubbles||[])b.el.remove();G.bubbles=[];G.items=new Map();
-  const K=KIND[kind==='road'&&FOREST.has(G.node)?'forest':kind==='road'&&G.node==='pass'?'pass':kind],w=G.world=new T.Group();G.scene.add(w);
+  const K=KIND[kind==='road'&&FOREST.has(G.node)?'forest':kind==='road'&&SNOW.has(G.node)?'pass':kind],w=G.world=new T.Group();G.scene.add(w);
   G.scene.background=new T.Color(K.bg);G.scene.fog=new T.Fog(K.bg,K.fog[0],K.fog[1]);
   if(G.scene.environment)G.scene.environment.dispose();G.scene.environment=makeEnv(K.env[0],K.env[1]);
   w.add(new T.HemisphereLight(K.hemi[0],K.hemi[1],K.hemi[2]));
@@ -2271,8 +2448,9 @@ function buildUnit(v){
   const ring=new T.Mesh(new T.RingGeometry(.4,.47,40),new T.MeshBasicMaterial({color:0xe7bf68,transparent:true,opacity:.95,depthWrite:false}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.014;ring.visible=false;root.add(ring);
   let look=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type];if(v.vet)look=Object.assign({},look,{sash:'#cfa24a',band:'#cfa24a'});
-  const fig=v.type==='hound'?buildHound():buildFigure(look);fig.position.y=.078;fig.scale.setScalar(v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
+  const bk=beastOf(v),fig=bk?(bk==='hound'?buildHound():buildBeast(bk)):buildFigure(look);fig.position.y=.078;fig.scale.setScalar(bk==='dragon'?1.75:bk==='lion'?1.15:bk==='wolf'?1.3:v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
   if(v.type==='boss'){root.children[0].scale.set(1.18,1,1.18);rim.scale.set(1.18,1.18,1)}
+  if(bk==='dragon'){root.children[0].scale.set(1.7,1,1.7);rim.scale.set(1.7,1.7,1)}
   const stars=new T.Group();for(let i=0;i<3;i++){const s=new T.Mesh(new T.OctahedronGeometry(.04),glow('#ffd36a'));s.position.set(Math.cos(i*2.1)*.15,0,Math.sin(i*2.1)*.15);stars.add(s)}
   stars.position.y=1.38;stars.visible=false;root.add(stars);
   root.traverse(o=>{o.userData.uid=v.id});
@@ -2359,6 +2537,22 @@ const NEWLINES={
  sorel:{flee:["Another night, darlings.","You have not seen the last of me.","Keep the room. I never liked it."],taunt:["Darling, we really must stop meeting.","I have sold better men than you. Twice.","Do come closer. I have missed you.","Whose side am I on tonight? Let me think."],hit:["Did that sting, darling?","A keepsake.","I never miss old friends."],hurt:["That was unkind.","My last good gown!","You will be sorry. I always see to it."],fall:["Out of... buyers..."]}
 };
 for(const k in NEWLINES)LINES[k]=NEWLINES[k];
+Object.assign(LINES,{
+ dragonsworn:{taunt:["For the Rock!","The mountain takes its tenth!","Kneel to the wyrm!","You climb to your own pyre.","Scale and flame!","No one passes to the peak."],hit:["The mountain is fed!","Ash to ash!","One for the wyrm!"],hurt:["It will avenge me!","Gah! My scales!","Hold the stair!"],fall:["It... was only... ever a job...","The fire... take me...","Tell it... I held..."]},
+ crossbow:{taunt:["Stand still. Bolts are dear.","I have shot eagles off this mountain.","One in ten. You're the one."],aim:["Winding...","Steady on the stirrup...","Loose!","Marked."],hit:["Pinned!","Feathered him!"],hurt:["My string!","Not the bow!"],fall:["Should have... kept winding...","Out of bolts..."]},
+ firepriest:{taunt:["The flame sees you!","Be cleansed!","I carry its breath in a jar.","Burn, and be grateful."],throw:["Its breath upon you!","Receive the fire!","A gift from the Rock!","Burn!"],hit:["Purified!"],hurt:["Sacrilege!","Careful, fool, it's lit!"],fall:["I go... to the flame...","Warm... at last..."]},
+ ashwolf:{taunt:["*low growl*","*yellow eyes in the ash*","Rrrrrr..."],hit:["*snap*","*tearing*"],hurt:["*yelp*","*snarl*"],fall:["*whine*"]},
+ garin:{taunt:["Sir Garin of the Rock. Mind the baskets.","I serve the one lord in France who cannot be bought.","Pilgrims to the left, heretics on my sword.","I was a good knight once. It paid worse."],hit:["The mountain collects.","A tenth of you, to begin.","Lorraine steel."],hurt:["Well struck. It will not help you up there.","My gilt!","A fair hit."],phase:["Dragon-sworn! To the stones!","To me, knights of the Rock!"],fall:["Go on, then... climb..."]},
+ dragon:{taunt:["*a hiss like a forge quenched*","*the ground shakes*","*one yellow eye finds you*","*smoke curls from its jaws*"],fire:["*ROAR*","*a river of fire*","*the air itself burns*"],hit:["*claws like scythes*","*a snap of teeth*"],hurt:["*a shriek that loosens stones*","*it rears, bleeding*","*a furious bellow*"],phase:["*it screams, and the wolves answer*","*the mountain howls back*"],fall:["*a long breath, and no fire in it*"]},
+ watch:{taunt:["In the King's name! The other King!","Halt, you French rogues!","It's the Clink for you lot.","Constable! Constable!","Papers, I said!","Oi! Mounseer!"],hit:["Have that!","Welcome to England!","That's for Calais!"],hurt:["Murder! Murder!","My head!","Call the band!"],fall:["I'm not paid for this...","Tell the wife...","Bloody French..."]},
+ cutpurse:{taunt:["Nice boots. I'll have 'em.","French silver spends same as any.","Mind your backs, gents.","Nothing personal, mounseer."],hit:["Stuck him!","Quick as a wink!","There's my rent."],hurt:["Oi! Play fair!","I'm cut! I'm cut!"],fall:["Should've stuck... to purses...","Tell Bess..."]},
+ warder:{taunt:["Stand, in the name of the Tower!","Nobody leaves this place. It's rather the point.","Yeomen! To me!","You'll have a fine view from the Bloody Tower.","Nineteen years' service. Not one escape."],hit:["Partisan says no.","Back in your box!","For King Charles!"],hurt:["Mind the ruff!","Ring the bell!","Dented my dignity."],fall:["The Lieutenant... will be vexed...","Ravens... take you..."]},
+ lion:{taunt:["*a cough like a saw in oak*","*tail lashing*","*a rumble you feel in your boots*"],hit:["*a paw like a mallet*","*jaws*"],hurt:["*a furious roar*","*snarl*"],fall:["*a great sigh*"]},
+ bess:{taunt:["Black Bess, dears. Mind the gown.","I own the river. You're trespassing.","Four Frenchmen and the Mirror. I've seen worse plots at the Globe.","Do bleed quietly, there's a play on."],hit:["That's for interrupting the third act.","A little London welcome.","Mind the powder burns."],hurt:["That gown was Italian!","Oh, you'll pay for that.","Not bad, for a foreigner."],phase:["Lads! Earn your shillings!","Up, you idle rogues!"],fall:["Well played... take your bow..."]},
+ blackwood:{taunt:["Nothing leaves this Tower unsigned.","Nineteen years, sir. Nineteen.","You will find the lodgings damp but secure.","I have held better men than you. They are still here."],hit:["Signed for.","Entered in the book.","That is how we keep the keys."],hurt:["Well struck. It changes nothing.","My ledger will show this.","Hm. Irregular."],phase:["Warders! To the Jewel House!","Yeomen! Stand to!"],fall:["Then sign... for it... yourselves..."]},
+ english2:{}
+});delete LINES.english2;
+
 const HEARD=(()=>{try{return JSON.parse(localStorage.getItem('afo-heard')||'{}')||{}}catch(e){return {}}})();
 function freshLine(key,kind,lines){
   const k=key+':'+kind;let used=(HEARD[k]||[]).filter(t=>lines.includes(t));
@@ -2380,7 +2574,7 @@ function showBark(b){
   e.innerHTML=`<b>${u.name}</b>${text}`;e.style.visibility='hidden';$('#over').appendChild(e);
   G.bubbles.push({id:b.id,el:e,born:performance.now(),dur:2800+text.length*50,last:null});
 }
-function swingOf(id){const v=unit(id);if(!v)return 'thrust';if(v.type==='hound')return 'thrust';
+function swingOf(id){const v=unit(id);if(!v)return 'thrust';if(v.type==='hound')return 'thrust';if(v.type==='dragon')return 'swing';
   const lk=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type]||{},w=v.weapon||lk.weapon;
   return ['broad','greatsword','halberd','blunder'].includes(w)?'swing':'thrust'}
 function slashFx(a,kind){
@@ -2554,11 +2748,11 @@ function miniRenderer(w,h){const c=document.createElement('canvas');const r=new 
 function sharedMini(){if(!MR)MR=miniRenderer(300,375);return MR}
 const FCACHE=new Map();let FPcam=null;
 function figurine(look,hound){
-  const k=(hound?'H':'')+JSON.stringify(look||{});if(FCACHE.has(k))return FCACHE.get(k);
+  const k=(hound?'H'+hound:'')+JSON.stringify(look||{});if(FCACHE.has(k))return FCACHE.get(k);
   if(!G.ok)return '';try{sharedMini()}catch(e){return ''}
   if(!FPcam){FPcam=new T.PerspectiveCamera(30,.8,.1,50);FPcam.position.set(0,.72,2.45);FPcam.lookAt(0,.62,0)}
   MR.holder.clear();MR.holder.rotation.y=-.45;MR.holder.add(miniBase(null,null));
-  const f=hound?buildHound():buildFigure(look);f.position.y=.078;MR.holder.add(f);
+  const f=hound?(hound===true||hound==='hound'?buildHound():buildBeast(hound)):buildFigure(look);f.position.y=.078;if(hound==='dragon'){f.scale.setScalar(.62);f.position.y=.2}MR.holder.add(f);
   MR.r.render(MR.sc,FPcam);const u=MR.c.toDataURL();FCACHE.set(k,u);if(PV&&screen==='create')preview();return u;
 }
 function portrait(look){
@@ -2868,8 +3062,9 @@ Object.assign(SCRIPTS,{
 SCRIPTS.calais.outro.splice(1,0,['L','One thing. Rochemont\'s orders were in his glove, and the seal on them is not the Cardinal\'s. A black swan.'],['I','Keep it. Someone besides the Cardinal wanted this letter.']);
 SCRIPTS.pass.outro.splice(1,0,['L','Don Rodrigo\'s strongbox. A receipt for forty chests, paid in advance by a Frenchman.'],['I','Signed?'],['L','Sealed. A black swan. Again.']);
 let TQ=null,pickDiff='musketeer';try{const v=localStorage.getItem('afo-diff');if(['squire','musketeer','captain'].includes(v))pickDiff=v}catch(e){}
+const fillR=t=>String(t).replace(/\{R\}/g,E.royalName(run)).replace(/\{r\}/g,run.royal||'princess');
 function talk(lines,next){
-  const L=(lines||[]).filter(([k])=>k!=='Y'||run.heroes.Y).filter(([k])=>k!=='rival?'||run.rivalFled).filter(([k])=>k!=='choice'||E.parleyOptions(run).length).map(([k,t])=>[k==='rival?'?'rival':k,(t||'').replace('{Y}',run.heroes.Y?run.heroes.Y.name:'')]);
+  const L=(lines||[]).filter(([k])=>k!=='Y'||run.heroes.Y).filter(([k])=>k!=='rival?'||run.rivalFled).filter(([k])=>k!=='choice'||E.parleyOptions(run).length).map(([k,t])=>[k==='rival?'?'rival':k,fillR((t||'').replace(/\{Y\}/g,run.heroes.Y?run.heroes.Y.name:'the recruit'))]);
   if(!L.length){next();return}
   TQ={lines:L,i:0,next,saveAs:talk.saveAs||null};talk.saveAs=null;screen='talk';show();
 }
@@ -2883,8 +3078,8 @@ function talkCard(add){
   }
   let [k,t]=TQ.lines[TQ.i],alias=null;if(k.includes(':'))[k,alias]=k.split(':');
   const hero=run.heroes[k],foe=!hero&&k!=='narr';
-  const name=alias?alias:hero?hero.name:k==='rival'?['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'][Math.min(2,run.rivalSlain|0)]:FOES[k]||'';
-  const src=k==='narr'?'':figurine(hero?(hero.look||LOOK[hero.type]):LOOK[k==='rival'?'rival':k]||LOOK.guard,k==='hound');
+  const name=alias?alias:hero?hero.name:k==='rival'?['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'][Math.min(2,run.rivalSlain|0)]:k==='royal'?E.royalName(run):FOES[k]||'';
+  const src=k==='narr'?'':figurine(hero?(hero.look||LOOK[hero.type]):LOOK[k==='rival'?'rival':k==='royal'?(run.royal||'princess'):k]||LOOK.guard,k==='hound'?'hound':(LOOK[k]||{}).beast);
   add('div','eyebrow',`${E.NODES[run.node].place}`);
   add('div','talk'+(k==='narr'?' narr':'')+(foe?' foe':''),k==='narr'?`<p>${t}</p>`:`${src?`<img alt="" src="${src}">`:'<i class="ph"></i>'}<div><div class="who-n">${name}</div><p>“${t}”</p></div>`);
   add('div','dots',TQ.lines.map((_,i)=>`<i class="${i<=TQ.i?'on':''}"></i>`).join(''));
@@ -2972,7 +3167,7 @@ function welcomeScreen(add,go){
   for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
     ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
     ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
-    ['Follow one story through four missions,','1625 to 1630: the Queen\u2019s letter, the Spanish silver, the siege of La Rochelle, and the Day of the Dupes.']])
+    ['Six missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes, and then a dragon in the Ardennes and a diamond in the Tower of London.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
   {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
@@ -3036,7 +3231,7 @@ function show(){
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
     recruitCard(add);
-    add('p','','Four commissions, one story, from 1625 to 1630. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it. The story reads best from I to IV.');
+    add('p','','Six commissions. The first four tell one story, from 1625 to 1630, and read best from I to IV; then a tall tale of Gaspard’s, and a night’s work in London. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
     const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
@@ -3255,7 +3450,7 @@ function journeyScreen(add,go){
   const d=add('div','journey','');let paras=J[1];
   if(pro&&run.heroes.Y){const deeds=doneList().filter(k=>k!==run.adv).map(k=>DEEDS[k]);if(deeds.length){const list=deeds.length>1?deeds.slice(0,-1).join(', ')+' and '+deeds[deeds.length-1]:deeds[0],line=`And {Y} rides with them, no longer the new recruit: the musketeer who ${list}.`;
     paras=run.adv==='letter'?paras.slice(0,-1).concat(line):paras.concat(line)}}
-  for(const t of paras)d.appendChild(el('p','',t.replace(/\{Y\}/g,yn)));
+  for(const t of paras)d.appendChild(el('p','',fillR(t.replace(/\{Y\}/g,yn))));
   const f=E.fightInfo(run),extra=f.intro.slice((E.NODES[run.node].intro||'').length).trim();
   const ah=add('div','ahead',`<div class="eyebrow">${pro?'Chapter one of five · ':''}${f.place}</div><b>${f.title}</b>${extra?`<p>${extra}</p>`:''}`);
   if(f.goal)add('p','goal',`<b>Objective:</b> ${f.goal.text}`);
@@ -3298,9 +3493,92 @@ function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow',
   if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
 // The recruit's service: what they have done, what they are called for it, and what they carry.
 const DEEDS={letter:"carried the Queen's letter to Calais",silver:"brought the King's silver back from Roncevaux",rochelle:'saved the sea wall at La Rochelle',dupes:"stood at the King's door at Versailles"};
-const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade'];
+const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','The Legend of the Company'];
+// ---- Missions V and VI: scenes, travel, maps (2026-12-03) ----
+Object.assign(FOES,{dragonsworn:'Dragon-sworn Knight',crossbow:'Crossbowman',firepriest:'Fire-priest',ashwolf:'Ash Wolf',garin:'Sir Garin the Dragon-sworn',dragon:'The Dragon',watch:'Watchman',cutpurse:'Cutpurse',warder:'Yeoman Warder',lion:'Tower Lion',bess:'Black Bess',blackwood:'Sir Hugh Blackwood',page:'The Royal Page',english:'Trained Band',queen:'The Queen of England'});
+LOOK.queen={dress:true,bare:true,hair:'#2a1c12',tabard:'#2c50bd',cross:'#e9c94a',noCross:true,doublet:'#2c50bd',glove:'#f4f1e8',skin:'#f0d2b8',weapon:'none'};
+Object.assign(SCRIPTS,{
+ hamlet:{intro:[['narr','The Golden Pheasant, late. Gaspard has the floor, a full jug, and a story.'],['G','I swear on my mother\'s soup it is true. A dragon. In the Ardennes. And a {r} in chains, and us sent to fetch the pair of them.'],['L','You were not sent to fetch the dragon, Gaspard.'],['G','I am telling this. So. Valdombre. An inn, half burned. And knights in it, with scales on their coats.'],['dragonsworn','Strangers. The mountain takes one in ten of everything that enters this valley. Starting with you.']],
+  outro:[['I','Scale mail, and a badge with wings on it. They worship the thing.'],['L','They tax for the thing. It is not the same, and it pays better.'],['Y','Where is {R}?'],['G','Up the mountain. It is always up the mountain.']]},
+ charwood:{intro:[['narr','The Charwood. Nothing has grown here for three summers.'],['Y','Something is following us.'],['L','Several somethings. They have been very patient.'],['ashwolf','*a low growl, from four directions*']],
+  outro:[['G','Grey wolves. In my story they were bigger.'],['L','In your story everything is bigger.'],['I','The mountain is close. Two ways up from here.']]},
+ ashford:{intro:[['narr','The Ford of Ashes. A chain across the water, and a toll-table.'],['crossbow','Toll for the mountain. One in ten. I count four of you, so I make that... one arm.'],['G','I will pay in full.'],['I','Gaspard.'],['G','In full, I said.']],
+  outro:[['L','The strongbox. Tribute rolls, and a list: “Hostages for the Rock.” One name, underlined twice.'],['Y','{R}.'],['I','Then we are on the right road.']]},
+ mine:{intro:[['narr','The old silver mine. It smells of pitch.'],['L','They are storing firepots by open flame. I should like it noted that I object.'],['choice']],
+  outro:[['G','We did not explode.'],['L','I am as surprised as you are.'],['I','The gallery climbs. Either it comes out at the castle, or at the stair.']]},
+ shrine:{intro:[['narr','The Dragon Shrine, where the valley leaves its tribute.'],['garin','Sir Garin of the Rock. I was a knight of Lorraine once. Now I serve something that cannot be bribed, bored or outvoted.'],['choice']],
+  outro:[['garin','Go on, then. Climb. It has eaten better swords than yours.'],['I','It has not met mine.'],['L','He kept half the tribute. I counted.'],['G','Good. I was starting to respect him.']]},
+ keep:{intro:[['narr','The castle cells. A small voice from behind a grating.'],['page','Are you the rescue? You took your time. There are nine guards. I think. I ran out of wall.'],['I','We are the rescue. Can you run?'],['page','I have been practising in a very small circle.']],
+  outro:[['page','There is a stair behind the chapel that the dragon-sworn do not know. It comes out above the Rock.'],['Y','And {R}?'],['page','Chained to it. Furious. You will hear the shouting before you see the dragon.']]},
+ stair:{intro:[['narr','The Mountain Stair. A thousand steps, and ice on every one.'],['G','Nobody look down.'],['L','I looked down.'],['dragonsworn','Hold the landing! Nobody reaches the Rock!']],
+  outro:[['Y','Listen.'],['narr','From the peak, very clearly, a human voice: “And ANOTHER thing, you overgrown newt—”'],['I','That will be {R}.'],['G','I like them already.']]},
+ lair:{intro:[['narr','The Dragon\'s Rock. The air shimmers.'],['royal','You are late, you are few, and one of you has brought a ham. Are you the rescue?'],['Y','{Y}, of the King\'s Musketeers. At your service.'],['royal','Then serve quickly. It has stopped being amused by me.'],['dragon','*the Dragon of Valdombre opens one eye, the size of a shield*'],['choice']],
+  outro:[['narr','The mountain is quiet. Somewhere below, the dragon-sworn are discovering that they were always just brigands.'],['royal','You came up a mountain and killed a dragon. For someone you had never met.'],['Y','It seemed the thing to do.'],['royal','It was. I shall want to hear the rest of it. All the way down, and for some time after.'],['narr','Back at the Golden Pheasant, the jug is empty.'],['L','There was no dragon, Gaspard.'],['G','Then explain {Y}\'s face whenever the post comes from Valdombre.'],['I','All for one.'],['Y','And one for all.']]},
+ dover:{intro:[['narr','Dover. The Mermaid tavern. It is raining, naturally.'],['L','Wine merchants, travelling for our health. Nobody mention the Tower.'],['G','What tower?'],['watch','You four. French, by the boots. The Customs would like a word about your business in England.'],['I','Our business is with a lady.'],['watch','That is what they all say.']],
+  outro:[['L','They will send word ahead to London. We have a day, perhaps.'],['Y','How does one rob a king?'],['L','One does not rob a king. One recovers a queen\'s property. The difference is the hanging.'],['G','There is still a hanging?'],['L','Only if we are caught.']]},
+ bridge:{intro:[['narr','London Bridge. More shops than Paris and more heads than strictly necessary.'],['watch','Papers. And the big one may stop staring at the pie stall.'],['G','I was not staring. I was mourning.'],['watch','French! Call the band!']],
+  outro:[['I','Over the bridge and into the City.'],['L','The Lieutenant of the Tower holds the keys. He is at Whitehall tonight; or his rota is in a playhouse, with a woman who sells such things.'],['G','Does either of them serve supper?']]},
+ southwark:{intro:[['narr','The Bear Garden, Southwark. The bear is the calmest creature in it.'],['cutpurse','Evening, gents. Mind your purses. Oh. Too late.'],['choice']],
+  outro:[['L','The thieves say the jewel is sold already: a Spanish factor collects it at week\'s end.'],['I','Then we collect it first.'],['G','The bear looked at me with respect.'],['L','The bear looked at you as one looks at a rival.']]},
+ playhouse:{intro:[['narr','The Fortune playhouse. On stage, a duke is being stabbed.'],['bess','Black Bess. I own the river from the Bridge to the Tower stairs, and I had thought nobody in London could surprise me. Four French musketeers after the Mirror. Well.'],['choice']],
+  outro:[['bess','Enough. I know when a house is against me. The Warders change at midnight. The river gate is watched by four; the Lion Tower by a drunkard.'],['L','And your price, madame?'],['bess','Tell me how it ends. I do love the theatre.']]},
+ whitehall:{intro:[['narr','Whitehall. The Queen\'s masque: gods, shepherds, and a great many candles.'],['queen','You are my brother\'s musketeers. Do not bow, we are being watched. The iron box, by the far door. I was never here.'],['english','You there! The masquers\' door is the other side!'],['G','We are shepherds.'],['english','With rapiers?'],['G','French shepherds.']],
+  outro:[['L','Keys. And tonight\'s password: “Agincourt.”'],['I','Of course it is.'],['Y','Do we say it?'],['L','Through our teeth, and with dignity.']]},
+ traitors:{intro:[['narr','Traitors\' Gate, at slack water.'],['warder','Who comes by the water gate?'],['L','Agincourt.'],['warder','...That is tonight\'s word. But nobody comes in by this gate of their own will. Stand to!']],
+  outro:[['G','In. I did not enjoy the boat.'],['I','The Jewel House is across the green.'],['L','And between us and it, a man who has never lost a prisoner.'],['Y','We are not prisoners.'],['L','Not yet. Keep it so.']]},
+ menagerie:{intro:[['narr','The Lion Tower. Straw, bones, and three open cages.'],['warder','Keeper! KEEPER! Your beasts are—'],['lion','*a cough like a saw going through an oak*'],['G','Nobody run. They like it when you run.'],['Y','How do you know?'],['G','I would.']],
+  outro:[['G','The big one let me pass.'],['L','The big one was eating a Warder\'s hat.'],['I','The Jewel House is across the green. Quietly, now.']]},
+ jewelhouse:{intro:[['narr','The Jewel House. Candlelight on a great deal of gold.'],['blackwood','Blackwood. Lieutenant of this Tower for nineteen years. In that time nothing has left it that I did not sign for.'],['I','Then tonight will be a novelty, Sir Hugh.'],['choice']],
+  outro:[['narr','By dawn the wherry is below Greenwich, and the Tower\'s bells are only just beginning.'],['L','One flat diamond, the size of a walnut. It does not look like much.'],['I','It looks like a sister\'s dowry. That is enough.'],['narr','A week later, at a window in Whitehall, a queen holds something up to the light, and laughs.'],['queen','Tell my brother his musketeers are thieves. And that I should like to borrow them again.'],['G','England was not so bad. I had a pie.'],['I','All for one.'],['Y','And one for all.']]}
+});
+Object.assign(PROLOGUE,{
+ dragon:["Gaspard's tale",["It is a slow night at the Golden Pheasant, and Gaspard has reached the point in the jug where he tells the one about the dragon.","Nobody believes it. The Ardennes are six days' ride from Paris and contain, as far as the King's maps know, trees. But Gaspard tells it the same way every time, down to the smell, and Isabeau has never once contradicted him, and Lucien only ever says: there was no dragon, Gaspard. Which is not the same as saying there was nothing.","So. A mountain called Valdombre. A royal house too small to have an army. A {r} carried off, a valley paying tribute to the sky, and four musketeers sent quietly, because who would believe the report?"]],
+ tower:['London, 1631',["Henriette-Marie of France is Queen of England, and has been since she was fifteen. She brought to her wedding a diamond called the Mirror of France: flat, flawless, and the size of a walnut. It was hers, and then it was her husband's, and then, since kings are always short of money, it was security for a loan.","The loan has come due. The jewel lies in the Tower of London, and a Spanish factor arrives at the week's end with the purchase price. The Queen cannot stop the sale. She cannot even be seen to mind.","She can write to her brother, who is King of France, in a hand he knows. And her brother can send four people who are not officially anywhere."]]
+});
+Object.assign(JOURNEY,{
+ charwood:['Into the burned wood',["The charcoal-burners say the forest burned in one night, three summers back, from the top of the mountain down. They say it as people speak of weather.","Nothing has come back but fireweed. The trunks stand black and close, and the ash is deep enough to take a footprint. Lucien finds several. “Wolf,” he says. “Wolf. Wolf. A wolf with a limp.” He straightens. “A great many wolves.”","{Y} asks whether wolves attack armed men. “Hungry ones do,” says Isabeau, loosening her sword. “And nothing here has eaten since the deer left.”"]],
+ ashford:['The toll at the ford',["The river comes down off the mountain the colour of slate. At the ford there is a chain, a table, and a ledger, and a line of valley people waiting with sheep and sacks and, in one case, a very small pig.","“One in ten for the mountain,” the toll-keeper is saying. “The mountain remembers who pays.” Gaspard watches a woman hand over a cheese the size of a wheel and makes a noise in his chest.","“We could go round,” says Lucien. “We could,” says Isabeau, who is already walking toward the table."]],
+ mine:['Under the mountain',["The miner who shows you the adit will not go in himself. He says the dragon-sworn took the mine two winters ago, for the pitch seams, and that the fire-priests brew something down there that burns on water.","Inside it is black, and warm, and it drips. {Y} carries the lantern very carefully and at arm's length.","“If I say run,” says Lucien, “do not ask which way.”"]],
+ shrine:['The pilgrim road',["There are pilgrims on the mountain road, which Lucien finds the most disturbing thing so far. They carry baskets. They are going to leave them at a ring of old stones for a creature that burned their forest.","“People will worship anything that can hurt them and has not yet,” he says. “It is the principle of government.”","At the stones a knight in gilt armour is receiving the baskets, graciously, like a bishop. He sees four blue tabards among the brown cloaks, and smiles, and stands up."]],
+ keep:['The castle under the peak',["The castle of Valdombre was built to keep people out of the pass, and was never much good at it. The dragon-sworn have had it for three years and have repaired nothing but the cells.","You go in through the mine's upper gallery and a storeroom full of confiscated cheese. Gaspard has to be led past it by the sleeve.","In the yard there is torchlight, a wall-walk with crossbows on it, and from a grating at ground level, a small clear voice counting guards."]],
+ stair:['A thousand steps',["The stair is older than the castle. Somebody cut it into the cliff a step at a time, a thousand years ago, for reasons nobody wrote down, and nobody has mended it since.","There is ice on it, and a wind, and no rail. Gaspard goes up it with his face to the rock and his eyes shut, feeling for each step with his boot. “Tell me when we are there,” he says. “You will know,” says Lucien. “There will be a dragon.”","At the third landing the dragon-sworn are waiting, and they have the higher ground."]],
+ lair:['The Rock',["The last of the climb is over bare stone, warm underfoot. There are bones up here, mostly sheep, and a helmet with a hole burned in it.","Nobody speaks. Isabeau checks her point. Lucien primes both pistols and then, after a look at what is lying across the summit, primes them again. Gaspard takes the ham out of his pack and looks at it for a long moment.","From the far end of the Rock, a clear and thoroughly annoyed voice is telling something enormous exactly what it thinks of it."]],
+ bridge:['The Dover road',["The Dover road, in the rain, on hired horses with English opinions. Kent is very green and very wet, and every inn sells the same brown beer, which Gaspard drinks with the expression of a man doing his duty.","By evening you can see London: a smear of smoke, a hundred steeples, and one square white keep at the river's edge. “The Tower,” says Lucien. Nobody says anything else for some time.","The Bridge is the only way over the river on foot. It has a gate at each end, and the Watch at each gate."]],
+ southwark:['The south bank',["You leave the road before the Bridge and go down into Southwark, where the City's writ does not run and every second house is a tavern, a playhouse or worse.","Lucien is in his element. Within an hour he has bought a round, lost at dice on purpose, and learned the name of the man who fences stolen plate for half the court. “London is Paris with the lid off,” he says, delighted.","The man who fences plate does his business at the Bear Garden. So, tonight, do the men he pays to discourage questions."]],
+ playhouse:['An afternoon at the theatre',["The Fortune is the square playhouse north of the wall, and this afternoon it is giving a tragedy. You pay your pennies and stand in the pit with the apprentices.","{Y} is enthralled. Isabeau watches the stage fighting with her lips pressed thin and at one point says, quite audibly, “Parry in quarte, you fool.” Gaspard has found a woman selling hot chestnuts.","In the best box, a woman in black is not watching the play at all. She is watching the four of you, and she has been since you came in."]],
+ whitehall:['The masque',["Getting into a palace is easy if there is a party. You go in by the kitchen yard with a delivery of French wine, which is genuine, and four shepherds' smocks, which Lucien has hired from a playhouse and which do not fit Gaspard anywhere.","Whitehall is a town of courtyards. In the great one they have built a mountain out of canvas, and the court of England is dancing round it dressed as the virtues.","One of the virtues, masked and in blue, passes close to Isabeau and says, in French, without moving her lips: “The anteroom. The iron box. Hurry.”"]],
+ traitors:['By the river',["A wherry, at midnight, on the ebb. The waterman rows with muffled oars and does not ask why four foreigners want the Tower stairs at this hour, because he has been paid not to and because he would dearly like to tell it afterwards.","The Tower from the river is a black wall with one low arch in it. The water under the arch does not move. Gaspard looks at the arch and then at the boat and then, bleakly, at his own hands.","“They bring traitors in this way,” whispers {Y}. “Then nobody will be surprised to see us,” says Lucien."]],
+ menagerie:['The Lion Tower',["The landward gate of the Tower goes through a half-moon of old stone where the King keeps his beasts: lions, a leopard, and by repute a white bear that fishes in the Thames on a chain.","The keeper is where Black Bess said he would be, which is under a table. Lucien takes his keys with great gentleness. The man smiles in his sleep.","It is then that {Y} notices three of the cage doors are already standing open, and that the straw in them is still warm."]],
+ jewelhouse:['Across the green',["Inside the walls the Tower is almost a village: a chapel, a green, a row of houses with washing out. A raven watches you cross the grass and says nothing, which Lucien takes as a professional courtesy.","The Jewel House is a squat tower by the chapel. The door is iron. The key from Whitehall turns in it as if it had been waiting.","Inside, someone has lit every candle. A tall old man in half-armour is standing among the crowns of England with his hands folded on the head of a partisan, like a man expecting guests."]]
+});
+Object.assign(ADVUI,{
+ dragon:{move:'The mountain’s creatures move',reply:'The mountain replies',routeEy:'the road up the mountain',routeP:'Two ways on up the mountain. Gaspard says he remembers both, which cannot be true.',
+  lostEy:'The tale ends badly',lostP:'In this telling the dragon keeps its mountain, and Gaspard has to start again from the beginning.',
+  wonEy:'The Golden Pheasant · closing time',wonH:'So ends the tale',wonP:'The dragon is slain, the valley pays tribute to nobody, and a certain royal house in the Ardennes has taken to writing letters to a certain musketeer. Gaspard swears to every word.',
+  thread:'There was no dragon, says Lucien. But he keeps a green scale the size of a saucer in his writing-box, and has never explained it.',
+  prizes:[{t:'A Singed Hat',s:'Survivor of Valdombre',c1:'#c8b06a',c2:'#2f5a3a'},{t:'The Order of the Mountain',s:'Knight of Valdombre',c1:'#e9c94a',c2:'#2f5a3a'},{t:'The Dragon’s Tooth',s:'Dragonslayer',c1:'#f4ecd8',c2:'#8a2218'}]},
+ tower:{move:'The English move',reply:'The English reply',routeEy:'the road to the Tower',routeP:'Two ways on toward the Tower, and London is watching neither as closely as it thinks.',
+  lostEy:'Taken in the Tower',lostP:'The Mirror of France goes to Spain, and four French shepherds become guests of the Lieutenant.',
+  wonEy:'Whitehall · a week later',wonH:'The Queen’s thanks',wonP:'The Mirror of France is back with the Queen who brought it to England. The Spanish factor has gone home with his money. Sir Hugh Blackwood has signed for nothing, and is said to be taking it badly.',
+  thread:'Six commissions now. A letter, a treasury, a siege, a king, a dragon and a diamond. The company is running out of things nobody else would attempt.',
+  prizes:[{t:'A Pie from London Bridge',s:'Tourist, with Distinction',c1:'#c8a060',c2:'#5a4a3a'},{t:'The Queen’s Glove',s:'Friend of Two Crowns',c1:'#f4ecd8',c2:'#2c50bd'},{t:'A Chip of the Mirror',s:'Thief Royal',c1:'#bfe6ff',c2:'#16161a'}]}
+});
+Object.assign(DEEDS,{dragon:'slew the Dragon of Valdombre, or so Gaspard says',tower:'took the Mirror of France out of the Tower of London'});
+Object.assign(MAPS,{
+ dragon:{pos:{hamlet:[150,202,'Valdombre','r'],charwood:[92,168,'The Charwood','l'],ashford:[212,162,'Ford of Ashes'],mine:[88,116,'The old mine','l'],shrine:[206,110,'Dragon shrine'],keep:[104,64,'The castle','l'],stair:[204,60,'The stair'],lair:[152,24,'Dragon’s Rock','r']},
+  deco:()=>mPeaks(20,52,6,5)+mPeaks(214,40,6,11)+mPeaks(118,14,4,3)+mRiver('M176 30C190 60 240 90 232 130S220 170 250 190S280 214 300 220','Rivière des Cendres',246,128,70)+
+   mTrees(40,180,10,4,40)+mTrees(120,140,6,13,26)+mTrees(262,90,6,23,26)+mHills(40,104,3,6)+mHills(256,196,2,17)+mHills(150,84,2,29)+
+   `<g transform="translate(262 22)" fill="none" stroke="${REDINK}" stroke-width="1" stroke-linecap="round"><path d="M-12 4q6 -10 12 -2q6 -8 12 2M0 2q2 6 -2 10q6 -2 8 4"/></g><text x="262" y="44" text-anchor="middle" font-size="6.5" font-style="italic" fill="${REDINK}" font-family="IM Fell DW Pica, Georgia, serif">hic sunt dracones</text>`+
+   mCompass(274,198)+mCartouche(6,196,112,'The Mountain of Valdombre','as Gaspard tells it')},
+ tower:{pos:{dover:[224,196,'Dover','l'],bridge:[206,152,'London Bridge','r'],southwark:[118,170,'Southwark','l'],playhouse:[204,102,'The Fortune'],whitehall:[92,112,'Whitehall','l'],traitors:[214,58,'Traitors’ Gate'],menagerie:[108,60,'The Lion Tower','l'],jewelhouse:[160,24,'The Jewel House','r']},
+  deco:()=>mSea('M300 225H240C252 206 276 204 300 172Z','',0,0,0,8)+
+   mRiver('M0 150C40 128 80 146 124 138S190 120 236 130S280 120 300 124','Thames',30,128,-10)+
+   mTown(258,84,'London','r')+mTrees(40,196,8,6,34)+mTrees(160,196,5,18,24)+mTrees(262,40,5,27,22)+mHills(150,180,2,8)+mHills(40,30,3,14)+mMarsh(270,150,4,9)+
+   mCompass(26,24)+mCartouche(6,196,104,'The Road to the Tower','Anno 1631')}
+});
+
 const doneList=()=>Object.keys(E.ADVENTURES).filter(k=>((meta().done)||{})[k]);
-const recruitTitle=()=>TITLES[Math.min(4,doneList().length)];
+const recruitTitle=()=>TITLES[Math.min(TITLES.length-1,doneList().length)];
 const keptIds=()=>doneList().map(k=>E.KEEPSAKES[k].id);
 const hasRecruit=()=>{try{return !!localStorage.getItem('afo-recruit')}catch(e){return false}};
 function recruitCard(add){const dn=doneList(),src=figurine(Object.assign({},lookOf(design),{honours:dn}));
