@@ -1537,12 +1537,12 @@ function buildFigure(o){
         const sg=limb(pv,q,ra,rb,hairM,12);if(flat)sg.scale.z*=flat;hd.add(sg);const jt=ball(rb,hairM,12,8);jt.position.copy(q);if(flat)jt.scale.z=flat;hd.add(jt);pv=q}
       const cap=ball(r0,hairM,12,8);cap.position.copy(cv.getPoint(0));hd.add(cap)};
     if(FEM){
-      for(const s of [-1,1])lock([[s*.05,.0,-.03],[s*.062,-.05,-.036],[s*.07,-.11,-.034],[s*.066,-.17,-.026],[s*.058,-.215,-.02]],.026,.011);   // falls over each shoulder
-      lock([[0,-.01,-.062],[0,-.07,-.078],[0,-.14,-.08],[0,-.21,-.07],[0,-.255,-.06]],.044,.016,.8);                                   // down the back
+      lock([[0,.0,-.066],[0,-.055,-.086],[0,-.12,-.09],[0,-.19,-.078],[0,-.25,-.064]],.034,.014,.85);   // one tail down the back
+      {const tie=mesh(new T.TorusGeometry(.03,.006,6,18),trim);tie.rotation.x=Math.PI/2-.35;tie.position.set(0,-.03,-.078);hd.add(tie)}
       for(const s of [-1,1])lock([[s*.006,.101,.022],[s*.03,.088,.045],[s*.05,.058,.04],[s*.06,.02,.014],[s*.058,-.01,-.012]],.011,.017);   // swept from a centre part down past each temple
     }else{
-      for(const s of [-1,1])lock([[s*.05,-.01,-.036],[s*.058,-.05,-.046],[s*.06,-.1,-.052],[s*.054,-.14,-.05]],.024,.012);
-      lock([[0,-.02,-.062],[0,-.07,-.072],[0,-.125,-.068],[0,-.16,-.06]],.038,.016,.8);
+      lock([[0,-.015,-.064],[0,-.06,-.076],[0,-.115,-.074],[0,-.16,-.064]],.03,.014,.85);   // tied back in a queue
+      {const tie=mesh(new T.TorusGeometry(.028,.005,6,18),pm('#1a1a20'));tie.rotation.x=Math.PI/2-.3;tie.position.set(0,-.04,-.07);hd.add(tie)}
     }
   }
   if(o.bare){}
