@@ -1358,6 +1358,13 @@ function headSurface(FEM){
     const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(pos,3));sg.setAttribute('normal',new T.Float32BufferAttribute(nor,3));return sg};
   const out={g,fz,shell,a,hy,hb};HEADS.set(key,out);return out;
 }
+function trimGeo(g,f){const P=g.attributes.position,N=g.attributes.normal,idx=g.index.array,pos=[],nor=[],fv=new Float32Array(P.count);
+  for(let i=0;i<P.count;i++)fv[i]=f(P.getX(i),P.getY(i),P.getZ(i));
+  const raw=i=>[P.getX(i),P.getY(i),P.getZ(i),N.getX(i),N.getY(i),N.getZ(i)],mix=(i,j)=>{const t=fv[j]/(fv[j]-fv[i]),A=raw(i),B=raw(j);return A.map((v,k)=>B[k]+(v-B[k])*t)},put=v=>{pos.push(v[0],v[1],v[2]);nor.push(v[3],v[4],v[5])};
+  for(let t=0;t<idx.length;t+=3){const tri=[idx[t],idx[t+1],idx[t+2]],ins=tri.filter(i=>fv[i]>0);if(!ins.length)continue;
+    if(ins.length===2){const o=tri.find(i=>!(fv[i]>0)),k=tri.indexOf(o),i1=tri[(k+1)%3],i2=tri[(k+2)%3],p1=mix(o,i1),p2=mix(o,i2);put(p1);put(raw(i1));put(raw(i2));put(p1);put(raw(i2));put(p2)}
+    else tri.map(i=>fv[i]>0?raw(i):mix(i,ins[0])).forEach(put)}
+  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(pos,3));sg.setAttribute('normal',new T.Float32BufferAttribute(nor,3));return sg}
 const SHELLS=new Map();
 function headShell(FEM,name,build){const k=(FEM?'f':'m')+name;if(!SHELLS.has(k))SHELLS.set(k,build(headSurface(FEM)));return SHELLS.get(k)}
 function sculptHead(hd,o,FEM,skin,hairM){
@@ -1366,17 +1373,25 @@ function sculptHead(hd,o,FEM,skin,hairM){
   // ears
   for(const s of [-1,1]){const ear=ball(.016,skin,10,8);ear.scale.set(.38,1,.62);ear.position.set(s*(HS.a-.004),.006,-.004);ear.rotation.y=s*.35;hd.add(ear);
     const lobe=ball(.006,skin,8,6);lobe.position.set(s*(HS.a-.005),-.008,.0);hd.add(lobe)}
-  // eyes: a white set into the socket, iris, pupil, a catch-light, and lids of skin
-  const white=pm('#f0ebe2',{roughness:.35}),iris=pm(o.eyes||(FEM?'#4a6a52':'#4a3420'),{roughness:.2}),lidM=pm('#'+sk.clone().multiplyScalar(.9).getHexString(),{roughness:.8});
-  for(const s of [-1,1]){const ex=s*.0235,ey=.0155,ez=fz(ex,ey)-.0046,R=FEM?.0118:.0094;
-    const eb=ball(R,white,14,10);eb.scale.set(1.25,.8,.75);eb.position.set(ex,ey,ez);hd.add(eb);
-    const ir=ball(R*(FEM?.6:.66),iris,14,8);ir.scale.set(1,1,.35);ir.position.set(ex-s*.0016,ey-.0002,ez+R*.62);hd.add(ir);
-    const pu=ball(R*.27,dark,8,6);pu.scale.set(1,1,.35);pu.position.set(ex-s*.0016,ey-.0002,ez+R*.74);hd.add(pu);
-    const hl=ball(R*.13,glow('#ffffff'),5,4);hl.position.set(ex+.0022,ey+.002,ez+R*.8);hd.add(hl);
-    const lid=mesh(new T.SphereGeometry(R*1.07,16,8,0,Math.PI*2,0,Math.PI*.25),lidM);lid.scale.set(1.25,.8,.78);lid.position.set(ex,ey,ez);lid.rotation.x=.3;hd.add(lid);
-    const low=mesh(new T.SphereGeometry(R*1.05,16,6,0,Math.PI*2,0,Math.PI*.2),lidM);low.scale.set(1.25,.8,.78);low.position.set(ex,ey,ez);low.rotation.x=Math.PI-.42;hd.add(low);
-    if(FEM){const pts=[];for(let k=0;k<=6;k++){const t=k/6,x=ex+(t-.5)*R*2.5*1.0,y=ey+R*.8*(.52+.32*Math.sin(Math.PI*t))-R*.12+(s*(t-.5)>0?R*.5*Math.pow(Math.abs(t-.5)*2,2.2):0);pts.push(V3(x,y,fz(x,y)+.0012))}
-      for(let k=0;k<6;k++)hd.add(limb(pts[k],pts[k+1],.0009,.0009,dark,4))}
+  // eyes: an eyeball set in the socket behind lids of skin with an almond opening; iris, pupil and a catch-light
+  const white=pm('#f2ede4',{roughness:.3}),iris=pm(o.eyes||(FEM?'#4d7a5c':'#5a3c22'),{roughness:.15}),irisRim=pm('#'+new T.Color(o.eyes||(FEM?'#4d7a5c':'#5a3c22')).multiplyScalar(.45).getHexString(),{roughness:.3}),lidM=pm('#'+sk.clone().multiplyScalar(.93).getHexString(),{roughness:.8,side:T.DoubleSide});
+  const EW=.8,EU=FEM?.46:.34,EL=.2,ETILT=FEM?.09:.03;        // opening: half-width, upper and lower height (as fractions of the eyeball), outer-corner lift
+  for(const s of [-1,1]){const ex=s*.0235,ey=.0155,R=FEM?.0112:.0098,SX=1.22,SZ=.8,ez=fz(ex,ey)-R*SZ*.62;
+    const eb=ball(R,white,18,12);eb.scale.set(SX,1,SZ);eb.position.set(ex,ey,ez);hd.add(eb);
+    // the opening, in the eyeball's own unit directions (x across, y up, z forward): an almond, higher above than below, lifted at the outer corner
+    const edge=(x,up)=>{const t=Math.max(0,1-(x/EW)**2);return (up?EU:-EL)*Math.pow(t,up?.8:.9)+ETILT*s*x};
+    const lidGeo=headShell(FEM,'lid'+s,()=>trimGeo(new T.SphereGeometry(1,40,28),(x,y,z)=>{if(z<=0)return 1;const t=1-(x/EW)**2;if(t<=0)return 1;return Math.max(y-edge(x,true),edge(x,false)-y)}));
+    const lid=mesh(lidGeo,lidM);lid.scale.set(R*1.07*SX,R*1.07,R*1.07*SZ);lid.position.set(ex,ey,ez);hd.add(lid);
+    const onEye=(x,y,k)=>{const z=Math.sqrt(Math.max(0,1-x*x-y*y));return V3(ex+x*R*SX*k,ey+y*R*k,ez+z*R*SZ*k)};
+    const gx=-s*.07,gy=.02;                                   // gaze: very slightly inward and level
+    const ir=ball(R*.5,iris,18,10);ir.scale.set(1,1,.22);ir.position.copy(onEye(gx,gy,.94));hd.add(ir);
+    const rim=mesh(new T.TorusGeometry(R*.5,R*.045,6,24),irisRim);rim.position.copy(onEye(gx,gy,1.0));hd.add(rim);
+    const pu=ball(R*.21,dark,12,8);pu.scale.set(1,1,.25);pu.position.copy(onEye(gx,gy,1.02));hd.add(pu);
+    const hl=ball(R*.1,glow('#ffffff'),6,5);hl.position.copy(onEye(gx+.2,gy+.2,1.06));hd.add(hl);
+    // the lash line along the upper lid (finer for men), with a small flick at the outer corner for women
+    {const pts=[];for(let k=0;k<=10;k++){const x=-EW+2*EW*k/10;pts.push(onEye(x,edge(x,true)+.02,1.085))}
+      for(let k=0;k<10;k++)hd.add(limb(pts[k],pts[k+1],FEM?.00075:.0005,FEM?.00075:.0005,dark,4));
+      if(FEM){const xo=s*EW;hd.add(limb(onEye(xo,edge(xo,true)+.02,1.085),onEye(xo*1.18,edge(xo,true)+.16,1.02),.0007,.0002,dark,4))}}
     // brows
     const bw=FEM?[.0012,.0016,.0008]:[.0022,.0028,.0015],by=FEM?.0362:.0318,arch=FEM?.0026:.0014,bp=[];
     for(let k=0;k<=5;k++){const t=k/5,x=s*(.0095+t*.029),y=by+arch*Math.sin(Math.PI*Math.min(1,t*1.05))+(FEM?.0012*t:-.0006*t);bp.push(V3(x,y,fz(x,y)+.001))}
@@ -1385,14 +1400,19 @@ function sculptHead(hd,o,FEM,skin,hairM){
   }
   // lips: seated in the mouth mound, a bowed upper and a fuller lower
   const lipC='#'+sk.clone().lerp(new T.Color(FEM?'#b23a4c':'#8e4a40'),FEM?.62:.4).getHexString(),lipM=pm(lipC,{roughness:FEM?.35:.6});
-  if(!(o.beard&&!FEM)||true){
-    for(const s of [-1,1]){const ul=ball(FEM?.0086:.0072,lipM,12,8);ul.scale.set(1.25,FEM?.36:.26,.5);ul.position.set(s*(FEM?.006:.0052),-.0392,fz(s*.0052,-.0392)-.0012);ul.rotation.z=s*(FEM?.2:.08);hd.add(ul)}
-    const ll=ball(FEM?.0112:.0098,lipM,14,8);ll.scale.set(1.18,FEM?.4:.28,.5);ll.position.set(0,-.0462,fz(0,-.0462)-.0018);hd.add(ll);
-    for(const s of [-1,1]){const cx=s*(FEM?.0152:.0135),cy=-.0412,cn=ball(.0022,lipM,6,5);cn.scale.set(1.5,.7,.5);cn.position.set(cx,cy,fz(cx,cy)-.0002);cn.rotation.z=s*.5;hd.add(cn)}
-    const line=ball(FEM?.0125:.0105,pm('#'+sk.clone().multiplyScalar(.42).getHexString(),{roughness:.9}),12,6);line.scale.set(1.2,.07,.4);line.position.set(0,-.0428,fz(0,-.0428)-.0006);hd.add(line)}
+  {const w=FEM?.0162:.0148,ym=-.0425,z0=fz(0,ym),smile=FEM?.0016:.0006;
+    // each lip is a lens that thins to nothing at the corner of the mouth, wrapped to the face, corners very slightly lifted
+    const lipGeo=(hOut,hIn,dep,bow,upper)=>{const g=new T.SphereGeometry(1,28,16),P=g.attributes.position;
+      for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=Math.pow(Math.max(0,1-x*x),.5),X=x*w;
+        const out=upper?y>0:y<0,hh=(out?hOut:hIn)*(upper&&out?1-bow*Math.exp(-((x/.16)**2))+bow*.5*Math.exp(-(((Math.abs(x)-.3)/.2)**2)):1);
+        P.setXYZ(i,X,ym+y*hh*k+smile*x*x,fz(X,ym)-.0004+z*dep*k)}
+      g.computeVertexNormals();return g};
+    hd.add(mesh(lipGeo(FEM?.0052:.0032,.0012,.0034,FEM?.3:.18,true),lipM));
+    hd.add(mesh(lipGeo(FEM?.0064:.004,.0012,.004,0,false),lipM));
+    const seam=mesh(lipGeo(.0006,.0006,.0039,0,true),pm('#'+sk.clone().multiplyScalar(.4).getHexString(),{roughness:.9}));hd.add(seam)}
   // hair: a fitted cap cut from the skull itself (hairline high on the brow, down past the temples, round the back)
-  const hairline=(X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X)/HS.a;if(dz<-.12)return Y+.058;const front=.07-.022*ax*ax-(FEM?.002:0),tb=(FEM?-.004:.012)+(dz-.1)*.09;return Math.max(Y-front,Math.min((.42-dz)*.05,Y-tb))};
-  const hairGeo=headShell(FEM,'hair',H=>H.shell(hairline,(X,Y,Z)=>.0045+.004*Math.max(0,Y/H.hy)));
+  const hairline=(X,Y,Z,dx,dy,dz)=>{const ax=Math.abs(X)/HS.a;if(dz<-.12)return Y+.058;const front=FEM?.082-.05*Math.pow(ax,1.2):.07-.022*ax*ax,tb=(FEM?-.004:.012)+(dz-.1)*.09;return Math.max(Y-front,Math.min((.42-dz)*.05,Y-tb))};
+  const hairGeo=headShell(FEM,'hair',H=>H.shell(hairline,(X,Y,Z)=>(.0045+.004*Math.max(0,Y/H.hy))*(FEM&&Z>-.03?1-.75*Math.exp(-((X/.0035)**2)):1)));
   hd.add(mesh(hairGeo,o.hair?pm(o.hair,{roughness:.85,side:T.DoubleSide}):pm('#3a2a1c',{roughness:.9,side:T.DoubleSide})));
   // whiskers, cut from the same surface
   if(o.beard){const bm=pm(o.beard,{roughness:.95,side:T.DoubleSide});
@@ -1519,7 +1539,7 @@ function buildFigure(o){
     if(FEM){
       for(const s of [-1,1])lock([[s*.05,.0,-.03],[s*.062,-.05,-.036],[s*.07,-.11,-.034],[s*.066,-.17,-.026],[s*.058,-.215,-.02]],.026,.011);   // falls over each shoulder
       lock([[0,-.01,-.062],[0,-.07,-.078],[0,-.14,-.08],[0,-.21,-.07],[0,-.255,-.06]],.044,.016,.8);                                   // down the back
-      lock([[-.05,.05,.03],[-.03,.074,.05],[0,.082,.056],[.03,.074,.05],[.05,.05,.03]],.011,.011);                                      // a soft roll at the brow
+      for(const s of [-1,1])lock([[s*.006,.101,.022],[s*.03,.088,.045],[s*.05,.058,.04],[s*.06,.02,.014],[s*.058,-.01,-.012]],.011,.017);   // swept from a centre part down past each temple
     }else{
       for(const s of [-1,1])lock([[s*.05,-.01,-.036],[s*.058,-.05,-.046],[s*.06,-.1,-.052],[s*.054,-.14,-.05]],.024,.012);
       lock([[0,-.02,-.062],[0,-.07,-.072],[0,-.125,-.068],[0,-.16,-.06]],.038,.016,.8);
