@@ -206,6 +206,12 @@ h1{font-family:var(--display);font-weight:400;font-size:27px;letter-spacing:.05e
 .hrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin:4px 0 6px}.hcell{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:4px;padding:5px 6px;min-width:0}
 .hcell b{display:block;font-family:var(--display);font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcell .bar{height:5px;border-radius:3px;background:#2a2630;margin:3px 0;overflow:hidden}.hcell .bar i{display:block;height:100%;background:#6fcf8a}.hcell .bar.mid i{background:#e0b040}.hcell .bar.low i{background:#e05a4a}
 .hcell span{font-size:12.5px;color:var(--dim);white-space:nowrap}.hcell em{font-style:normal;font-weight:700;color:#7fe0a0}.hcell em.mx{color:var(--gilt);font-weight:500}.hnote{font-size:13.5px!important;color:#9fe0b4;margin:0 0 10px!important;font-family:inherit!important}
+.recruit{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--gilt-dk);border-radius:5px;padding:10px;margin:6px 0 8px;background:rgba(0,0,0,.22)}
+.recruit img{width:92px;aspect-ratio:.8;border-radius:5px;background:radial-gradient(circle at 50% 35%,#3a3446,#141218);flex:none}
+.recruit b{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--gilt);line-height:1.1}.recruit .rt{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--vellum);margin:2px 0 6px}
+.recruit ul{margin:0;padding-left:16px}.recruit li,.recruit p{font-family:var(--prose);font-size:15px;line-height:1.3;margin:0 0 2px;color:var(--vellum)}
+.keeps{border-left:2px solid var(--gilt-dk);padding-left:10px;margin:0 0 8px}.keeps>div:not(.eyebrow){margin:3px 0}.keeps b{color:var(--gilt);font-weight:600;font-size:14.5px}.keeps span{display:block;font-size:13.5px;color:var(--dim)}
+.keeps.one{margin:10px 0;text-align:left}.redo{display:block;margin:0 0 12px auto}.price s{opacity:.6}
 .thread{font-family:var(--prose);font-style:italic;color:var(--vellum);border-left:2px solid var(--gilt-dk);padding-left:10px;margin:10px 0}
 .route svg{display:block;width:100%;height:auto}
 .route .opt-node .pulse{animation:node 1.1s ease-in-out infinite alternate}
@@ -614,7 +620,7 @@ function makeRecruit(c){
   const weapon=WEAPON[c.weapon]?c.weapon:'rapier';
   // En garde needs a blade or a polearm to turn the blow; a brace of pistols cannot parry.
   const skills=[...new Set((c.skills||[]).filter(k=>SKILL.includes(k)&&!(k==='guard'&&weapon==='pistols')))].slice(0,2);
-  return {side:'hero',id:'hY',key:'Y',type:'custom',name:String(c.name||'The Recruit'),role:'The Recruit',maxhp:7+3*V,mv:2+A,
+  return {side:'hero',id:'hY',key:'Y',type:'custom',name:String(c.name||'The Recruit'),role:String(c.title||'The Recruit'),maxhp:7+3*V,mv:2+A,
     lunge:3+P,duel:1,strike:3+P,pistol:4+P,stab:2,maxShots:1,swapRange:3,riposte:3,slam:3,physick:1,weapon,look:c.look||null,
     kit:[WEAPON[weapon],...skills,'kick'],bg:BACKGROUNDS[c.bg]?c.bg:'soldier'};
 }
@@ -626,13 +632,22 @@ function applyBackground(y,run){const b=y.bg;
   else if(b==='smuggler'){y.items=['grenade','rope']}
   else if(b==='noble'){y.lunge++;y.strike++;y.pistol++;y.maxhp-=2}
   y.hp=y.maxhp}
-function newRun(custom,adv,diff){
+// Keepsakes: one small permanent favour for each mission the company has won. They carry across missions; strength does not.
+const KEEPSAKES={
+ letter:{id:'ribbon',name:"The Queen's Ribbon",text:'Begin every mission with 1 Panache.'},
+ silver:{id:'purse',name:'A Treasury Purse',text:'Your first purchase at each road house costs 1 Panache less.'},
+ rochelle:{id:'napkin',name:'The Napkin of Saint-Gervais',text:'After every battle the company mends 1 more health.'},
+ dupes:{id:'ring',name:"The Cardinal's Ring",text:'Once a mission, send the road house away for fresh stock.'}
+};
+const keeps=(run,id)=>(run.keeps||[]).includes(id);
+function newRun(custom,adv,diff,kept){
   adv=ADVENTURES[adv]?adv:'letter';
   const heroes={};
   for(const k of Object.keys(HERO)){heroes[k]=Object.assign({side:'hero',id:'h'+k},HERO[k]);heroes[k].hp=heroes[k].maxhp}
   if(custom){heroes.Y=makeRecruit(custom);heroes.Y.hp=heroes.Y.maxhp}
   const st=ADVENTURES[adv].start;
-  const run={adv,diff:DIFF[diff]?diff:'musketeer',fight:0,node:st,path:[st],panache:0,heroes,taken:[],owned:[],rivalFled:false,rivalSlain:0,rivalMet:false};
+  const run={adv,diff:DIFF[diff]?diff:'musketeer',fight:0,node:st,path:[st],panache:0,heroes,taken:[],owned:[],rivalFled:false,rivalSlain:0,rivalMet:false,keeps:(kept||[]).filter(k=>Object.values(KEEPSAKES).some(q=>q.id===k))};
+  if(keeps(run,'ribbon'))run.panache=1;
   if(heroes.Y)applyBackground(heroes.Y,run);
   run.base=teamPower(run);
   return run;
@@ -1119,7 +1134,7 @@ function finishFight(){
   const r=S.run,notes=[];
   if(S.units.some(u=>u.type==='rival'&&u.alive))r.rivalFled=true;
   for(const h of Object.values(r.heroes))if(h.hp<=0){h.hp=4;notes.push(`${h.name} is bandaged and back in the saddle, barely.`)}
-  for(const h of Object.values(r.heroes)){h.hp=Math.min(h.maxhp,h.hp+2);h.items=(h.items||[]).filter(k=>k!=='chest')}
+  for(const h of Object.values(r.heroes)){h.hp=Math.min(h.maxhp,h.hp+2+(keeps(r,'napkin')?1:0));h.items=(h.items||[]).filter(k=>k!=='chest')}
   const healed=0;
   r.fight++;
   return {notes,healed,earned:S.fightPanache,done:!(NODES[r.node].next||[]).length};
@@ -1161,8 +1176,10 @@ function stock(run){
   const rest=shuf(['master','scouts','coats','steel','kit'].filter(id=>!(run.owned||[]).includes(id)&&!(id==='scouts'&&run.ambush))).slice(0,2);
   return run.stock=[hurt>=8?'surgeon':'wine',...(tr?['train-'+tr.key]:[]),...rest];
 }
-function shop(run){const st=stock(run);return allShop(run).filter(o=>st.includes(o.id)).sort((a,b)=>st.indexOf(a.id)-st.indexOf(b.id)).map(o=>({id:o.id,name:o.name,cost:o.cost,text:o.text,bought:(run.bought||[]).includes(o.id)||(o.once&&(run.owned||[]).includes(o.id)),ok:run.panache>=o.cost&&!(run.bought||[]).includes(o.id)&&!(o.once&&(run.owned||[]).includes(o.id))&&!(o.id==='scouts'&&run.ambush)}))}
-function buy(run,id){const o=allShop(run).find(o=>o.id===id);if(!o||run.panache<o.cost||(run.bought||[]).includes(id))return false;if(o.once&&(run.owned||[]).includes(id))return false;run.panache-=o.cost;run.bought=(run.bought||[]).concat(id);if(o.once)run.owned=(run.owned||[]).concat(id);o.apply(run);return true}
+const price=(run,o)=>Math.max(1,o.cost-(keeps(run,'purse')&&!(run.bought||[]).length?1:0));
+function restock(run){if(!keeps(run,'ring')||run.rerolled)return false;run.rerolled=true;const old=run.stock||[];run.stock=null;for(let k=0;k<6;k++){run.stock=null;if(stock(run).join()!==old.join())break}return true}
+function shop(run){const st=stock(run);return allShop(run).filter(o=>st.includes(o.id)).sort((a,b)=>st.indexOf(a.id)-st.indexOf(b.id)).map(o=>({id:o.id,name:o.name,cost:price(run,o),full:o.cost,text:o.text,bought:(run.bought||[]).includes(o.id)||(o.once&&(run.owned||[]).includes(o.id)),ok:run.panache>=price(run,o)&&!(run.bought||[]).includes(o.id)&&!(o.once&&(run.owned||[]).includes(o.id))&&!(o.id==='scouts'&&run.ambush)}))}
+function buy(run,id){const o=allShop(run).find(o=>o.id===id);if(!o||run.panache<price(run,o)||(run.bought||[]).includes(id))return false;if(o.once&&(run.owned||[]).includes(id))return false;run.panache-=price(run,o);run.bought=(run.bought||[]).concat(id);if(o.once)run.owned=(run.owned||[]).concat(id);o.apply(run);return true}
 function leaveShop(run){run.bought=[];run.stock=null}
 function applyUpgrade(run,id){const u=UPGRADES.find(u=>u.id===id);if(u){u.apply(run);run.taken.push(id)}}
 function exportState(){
@@ -1175,7 +1192,7 @@ function importState(d){
   S.units=S.units.map(u=>u.heroKey?run.heroes[u.heroKey]:u);
   return S;
 }
-return {aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
+return {KEEPSAKES,restock,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
   endPlayerTurn,enemyAct,beginPlayerPhase,lanes,inFormation,finishFight,offers,applyUpgrade,exportState,importState,unitAt,tileAt};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
@@ -1539,6 +1556,10 @@ function buildFigure(o){
     for(const [px,py] of [[0,.775],[0,.555],[-.068,.695],[.068,.695]]){const fl=ball(.013,trim,8,6);fl.position.set(px,py,z+s*.004);f.add(fl)}
     const sk=box(.022,FEM?.22:.12,.008,trim);sk.position.set(0,FEM?.33:.42,s*(FEM?.17:.138)*W);sk.rotation.x=-s*(FEM?.34:.3);f.add(sk);
   }
+  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c'};
+    o.honours.slice(0,4).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
+      const rs=ball(.0115,pm(HC[id]||'#e9c94a',{roughness:.3}),10,8);rs.scale.z=.45;rs.position.set(x,y,z);f.add(rs);const ct=ball(.0045,brass,6,5);ct.position.set(x,y,z+.005);f.add(ct);
+      f.add(box(.008,.02,.003,pm(HC[id]||'#e9c94a')).translateX(x).translateY(y-.016).translateZ(z-.001))})}
   if(o.armour){
     const st=metal(o.plate||'#b8c0cb');
     const bp=lathe([[0,.79],[.08,.785],[.138,.74],[.142,.67],[.128,.6],[.122,.565]],st,24);bp.scale.set(W,1,.84*W);f.add(bp);
@@ -2954,7 +2975,7 @@ function welcomeScreen(add,go){
     ['Follow one story through four missions,','1625 to 1630: the Queen\u2019s letter, the Spanish silver, the siege of La Rochelle, and the Day of the Dupes.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
-  go('Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen='create';show()});
+  {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
 }
 function createScreen(add){
   const left=POINTS-design.vigour-design.agility-design.prowess;
@@ -3014,11 +3035,12 @@ function show(){
   if(screen==='create'){createScreen(add);return}
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
+    recruitCard(add);
     add('p','','Four commissions, one story, from 1625 to 1630. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it. The story reads best from I to IV.');
     const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
-      b.addEventListener('click',()=>{run=E.newRun({name:design.name,vigour:design.vigour,agility:design.agility,prowess:design.prowess,weapon:design.weapon,skills:design.skills,look:lookOf(design),bg:design.bg},id,pickDiff);screen='journey';show()})}
+      b.addEventListener('click',()=>{run=E.newRun({name:design.name,vigour:design.vigour,agility:design.agility,prowess:design.prowess,weapon:design.weapon,skills:design.skills,look:Object.assign({},lookOf(design),{honours:doneList()}),title:recruitTitle(),bg:design.bg},id,pickDiff,keptIds());screen='journey';show()})}
     return;
   }
   if(screen==='journey'){journeyScreen(add,go);return}
@@ -3041,8 +3063,9 @@ function show(){
     add('h2','','Spend your Panache');
     add('p','','Word of your exploits has run ahead of you. Here, a reputation buys things.');
     healthRow(add);
-    for(const o of E.shop(run)){const b=add('button','choice small'+(o.bought?' on done':''),`<b>${o.name}<span class="price">${o.bought?'Bought':o.cost+' Panache'}</span></b><span>${o.text}</span>`);b.type='button';b.disabled=!o.ok;
+    for(const o of E.shop(run)){const b=add('button','choice small'+(o.bought?' on done':''),`<b>${o.name}<span class="price">${o.bought?'Bought':(o.cost<o.full?`<s>${o.full}</s> `:'')+o.cost+' Panache'}</span></b><span>${o.text}</span>`);b.type='button';b.disabled=!o.ok;
       b.addEventListener('click',()=>{if(!gained(o.name,()=>E.buy(run,o.id)))return;if(o.id==='master'){offer=E.offers(run);summary.extra=true;screen='upgrade2'}show()})}
+    if((run.keeps||[]).includes('ring')&&!run.rerolled){const rr=add('button','choice small','<b>The Cardinal\'s Ring<span class="price">Once a mission</span></b><span>Show the ring: the house clears its shelves and lays out fresh stock.</span>');rr.type='button';rr.addEventListener('click',()=>{E.restock(run);show()})}
     go('Ride on',()=>{GAIN=null;E.leaveShop(run);const opts=E.routeOptions(run);if(opts.length>1)screen='route';else{gained(E.NODES[opts[0].id].boon?'On the road':'',()=>E.chooseRoute(run,opts[0].id));screen='journey'}show()});
   }else if(screen==='upgrade2'){
     add('div','eyebrow','The fencing master');add('h2','','A second reward');add('p','','On top of your prize for the battle: choose one more.');
@@ -3067,11 +3090,11 @@ function show(){
     add('p','gain',`+${gn} renown, for ${meta().renown} in all. ${nextUnlock()}`);
     go('Ride again',restart);
   }else if(screen==='won'){
-    clearSave();const gw=award(true);
+    const firstWin=!((meta().done)||{})[run.adv],won1=!run.awarded;clearSave();const gw=award(true);if(won1)run.newKeep=firstWin;
     const pz=prizeFor(run.earned|0,run.adv);
     if(!run.recorded){run.recorded=true;try{const h=honours();h.unshift({d:new Date().toISOString().slice(0,10),who:(run.heroes.Y?run.heroes.Y.name:'The company')+' · '+E.ADVENTURES[run.adv||'letter'].title,t:pz.s,p:run.earned|0});localStorage.setItem('afo-honours',JSON.stringify(h.slice(0,20)))}catch(e){}}
     {const U=advUI();add('div','eyebrow',U.wonEy);add('h2','',U.wonH);add('p','',U.wonP)}
-    add('div','prize',medal(pz));add('div','prize-t',pz.t);add('div','prize-s',`${pz.s} · ${run.earned|0} Panache earned on the road`);
+    add('div','prize',medal(pz));if(E.KEEPSAKES[run.adv]){const K=E.KEEPSAKES[run.adv];add('div','keeps one',`<div class="eyebrow">${run.newKeep?'A keepsake, yours from now on in every mission':'Your keepsake from this mission'}</div><div><b>${K.name}</b><span>${K.text}</span></div>`)}add('div','prize-t',pz.t);add('div','prize-s',`${pz.s} · ${run.earned|0} Panache earned on the road`);
     add('p','trail',run.path.map(id=>E.NODES[id].place).join(' → '));
     {const U=advUI(),ks=Object.keys(E.ADVENTURES),dn=(meta().done)||{},nx=ks.slice(ks.indexOf(run.adv)+1).concat(ks).map(k=>[k,E.ADVENTURES[k]]).find(([k])=>k!==run.adv&&!dn[k]);add('p','thread',U.thread);
      add('p','note',`Earn 15 Panache on the road for ${U.prizes[1].t}, and 30 for ${U.prizes[2].t}. Ride again, take the other road, or try another mission.`+(nx?` Next in the story: ${nx[1].part} · ${nx[1].title}.`:''))}
@@ -3229,7 +3252,10 @@ function journeyScreen(add,go){
   const pro=run.fight===0,J=pro?PROLOGUE[run.adv]:JOURNEY[run.node],a=E.ADVENTURES[run.adv],yn=run.heroes.Y?run.heroes.Y.name:'the recruit';
   if(!J){screen='intro';show();return}
   add('div','eyebrow',pro?`${a.part} · ${a.title}`:`On the road · chapter ${WORD[run.fight].toLowerCase()} of five`);add('h2','',J[0]);
-  const d=add('div','journey','');for(const t of J[1])d.appendChild(el('p','',t.replace(/\{Y\}/g,yn)));
+  const d=add('div','journey','');let paras=J[1];
+  if(pro&&run.heroes.Y){const deeds=doneList().filter(k=>k!==run.adv).map(k=>DEEDS[k]);if(deeds.length){const list=deeds.length>1?deeds.slice(0,-1).join(', ')+' and '+deeds[deeds.length-1]:deeds[0],line=`And {Y} rides with them, no longer the new recruit: the musketeer who ${list}.`;
+    paras=run.adv==='letter'?paras.slice(0,-1).concat(line):paras.concat(line)}}
+  for(const t of paras)d.appendChild(el('p','',t.replace(/\{Y\}/g,yn)));
   const f=E.fightInfo(run),extra=f.intro.slice((E.NODES[run.node].intro||'').length).trim();
   const ah=add('div','ahead',`<div class="eyebrow">${pro?'Chapter one of five · ':''}${f.place}</div><b>${f.title}</b>${extra?`<p>${extra}</p>`:''}`);
   if(f.goal)add('p','goal',`<b>Objective:</b> ${f.goal.text}`);
@@ -3270,6 +3296,18 @@ function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow',
   for(const h of hs){const g=GAIN&&GAIN.by[h.key],f=Math.max(0,h.hp/h.maxhp);
     row.appendChild(el('div','hcell',`<b style="color:${WHO[h.key]}">${h.name}</b><div class="bar${f<=.3?' low':f<=.6?' mid':''}"><i style="width:${f*100}%"></i></div><span>${h.hp} / ${h.maxhp}${g&&g.d>0?` <em>+${g.d}</em>`:''}${g&&g.m>0?` <em class="mx">max +${g.m}</em>`:''}</span>`))}
   if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
+// The recruit's service: what they have done, what they are called for it, and what they carry.
+const DEEDS={letter:"carried the Queen's letter to Calais",silver:"brought the King's silver back from Roncevaux",rochelle:'saved the sea wall at La Rochelle',dupes:"stood at the King's door at Versailles"};
+const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade'];
+const doneList=()=>Object.keys(E.ADVENTURES).filter(k=>((meta().done)||{})[k]);
+const recruitTitle=()=>TITLES[Math.min(4,doneList().length)];
+const keptIds=()=>doneList().map(k=>E.KEEPSAKES[k].id);
+const hasRecruit=()=>{try{return !!localStorage.getItem('afo-recruit')}catch(e){return false}};
+function recruitCard(add){const dn=doneList(),src=figurine(Object.assign({},lookOf(design),{honours:dn}));
+  const c=add('div','recruit',`${src?`<img alt="" src="${src}">`:''}<div><div class="eyebrow">Your musketeer</div><b>${cleanName(design.name)}</b><span class="rt">${recruitTitle()}</span>`+
+    (dn.length?`<ul>${dn.map(k=>`<li>${E.ADVENTURES[k].year}: ${DEEDS[k]}.</li>`).join('')}</ul>`:'<p>Nine days a musketeer, and everything polished twice.</p>')+`</div>`);
+  if(dn.length)add('div','keeps','<div class="eyebrow">Keepsakes</div>'+dn.map(k=>`<div><b>${E.KEEPSAKES[k].name}</b><span>${E.KEEPSAKES[k].text}</span></div>`).join(''));
+  const rd=add('button','linkbtn redo','Redesign your musketeer');rd.type='button';rd.addEventListener('click',()=>{screen='create';show()});return c}
 function rulesList(){
   const ul=el('ul');
   ["<b>Every musketeer moves and acts each turn.</b> Tap one, tap a blue marker to move, pick an action, tap a gold target. Then end the turn.",
@@ -3281,7 +3319,7 @@ function rulesList(){
   ].forEach(t=>ul.appendChild(el('li','',t)));
   return ul;
 }
-function restart(){S=null;run=null;clearSave();screen='create';show()}
+function restart(){S=null;run=null;clearSave();screen=hasRecruit()?'mission':'create';show()}
 function snap(){if(!run)return null;if(S&&(screen==='play'||screen==='rules'))return {engine:E.exportState(),screen:'play',sel};
   const sc=screen==='talk'?(TQ&&TQ.saveAs):screen;if(!['intro','journey','upgrade','route','shop'].includes(sc))return null;return {run:JSON.parse(JSON.stringify(run)),screen:sc,offer,summary}}
 function saveGame(){try{const d=snap();if(d)localStorage.setItem('afo-save',JSON.stringify(d))}catch(e){}}
