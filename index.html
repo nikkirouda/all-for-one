@@ -1437,11 +1437,21 @@ function buildFigure(o){
     f.add(limb(h,k,(FEM?.052:.058)*W,FEM?.035:.04,breech));
     const kn=ball(FEM?.036:.041,breech);kn.position.copy(k);f.add(kn);
     const top=k.clone().lerp(h,.12);
-    f.add(limb(top,a,FEM?.038:.043,FEM?.031:.035,bootM));
+    // boot: the shaft narrows to an ankle, then a shaped foot (instep, toe, heel) on a sole
+    const ak=V3(a.x,.078,a.z),fs=FEM?.9:1,sole=pm('#140d08');
+    f.add(limb(top,ak,FEM?.038:.043,.027*fs,bootM));
+    const ab=ball(.029*fs,bootM,12,10);ab.position.copy(ak);f.add(ab);
+    f.add(limb(ak,V3(a.x,.04,a.z-.006),.027*fs,.03*fs,bootM));
+    const hb=ball(.031*fs,bootM,12,10);hb.scale.set(1,.85,1);hb.position.set(a.x,.04,a.z-.012);f.add(hb);
+    const ins=limb(V3(a.x,.044,a.z-.004),V3(a.x,.03,a.z+.092*fs),.031*fs,.025*fs,bootM,14);ins.scale.z=.8;f.add(ins);
+    const toe=ball(.026*fs,bootM,12,10);toe.scale.set(1,.72,1.25);toe.position.set(a.x,.027,a.z+.098*fs);f.add(toe);
+    const sl=box(.05*fs,.011,.15*fs,sole);sl.position.set(a.x,.0065,a.z+.042*fs);f.add(sl);
+    const hl=cyl(.024*fs,.021*fs,.03,sole,12);hl.position.set(a.x,.016,a.z-.02);f.add(hl);
     const cuff=mesh(new T.CylinderGeometry(FEM?.062:.068,FEM?.04:.045,.08,18,1,true),bootD);cuff.position.copy(top);orient(cuff,new T.Vector3().subVectors(top,a));if(!FEM)f.add(cuff); // under the long skirt the boot cuff only pokes through the cloth
-    const foot=ball(.04,bootM);foot.scale.set(.85,.62,1.95);foot.position.set(a.x,.035,a.z+.045);f.add(foot);
-    const heel=box(.05,.03,.04,pm('#140d08'));heel.position.set(a.x,.015,a.z-.03);f.add(heel);
-    const spur=mesh(new T.TorusGeometry(.02,.004,4,10),brass);spur.position.set(a.x,.05,a.z-.06);spur.rotation.x=Math.PI/2;f.add(spur);
+    // spur: a strap round the ankle and a small rowel behind the heel
+    const strap=mesh(new T.TorusGeometry(.03*fs,.0035,5,16),leather);strap.rotation.x=Math.PI/2-.35;strap.position.set(a.x,.066,a.z-.004);f.add(strap);
+    f.add(limb(V3(a.x,.056,a.z-.03),V3(a.x,.052,a.z-.058),.004,.003,brass,6));
+    const rw=cyl(.011,.011,.004,brass,8);rw.rotation.z=Math.PI/2;rw.position.set(a.x,.051,a.z-.064);f.add(rw);
   }
   if(o.cape){
     const cg=new T.PlaneGeometry(.38*W,.62,14,12),P=cg.attributes.position;
@@ -1517,7 +1527,14 @@ function buildFigure(o){
     const eb=ball(FEM?.029:.033,doub);eb.position.copy(e);f.add(eb);
     f.add(limb(e,h,FEM?.027:.031,FEM?.023:.026,doub));
     const cuff=mesh(new T.CylinderGeometry(.047,.029,.075,16,1,true),pm(o.glove||'#8d6c45',{side:T.DoubleSide}));cuff.position.copy(e.clone().lerp(h,.74));orient(cuff,new T.Vector3().subVectors(h,e));f.add(cuff);
-    const hand=ball(FEM?.026:.03,glove);hand.scale.set(1,1.1,.85);hand.position.copy(h);f.add(hand);
+    // hand: a gloved fist — palm, a row of knuckles with the fingers curled under, and a thumb across them
+    {const hg=new T.Group(),k=FEM?.86:1,dir=new T.Vector3().subVectors(h,e).normalize();hg.position.copy(h);orient(hg,dir);hg.scale.setScalar(k);
+      const palm=ball(.026,glove,14,10);palm.scale.set(1,1.05,.72);hg.add(palm);
+      for(let i=0;i<4;i++){const x=(i-1.5)*.0125,kn=ball(.0088,glove,8,6);kn.position.set(x,.02-Math.abs(i-1.5)*.002,.004);hg.add(kn);
+        hg.add(limb(V3(x,.02,.006),V3(x,.012,.021),.0082,.0078,glove,7));const tp=ball(.0078,glove,8,6);tp.position.set(x,.012,.021);hg.add(tp);
+        hg.add(limb(V3(x,.012,.021),V3(x,-.002,.02),.0078,.007,glove,7))}
+      const sd=s.x>0?-1:1;hg.add(limb(V3(sd*.022,-.012,.004),V3(sd*.014,.006,.024),.0095,.008,glove,8));const tt=ball(.008,glove,8,6);tt.position.set(sd*.014,.006,.024);hg.add(tt);
+      f.add(hg)}
   }
   const rH=P.R[1].clone();rH.x*=W;const lH=P.L[1].clone();lH.x*=W;
   if(o.weapon==='musket'||o.weapon==='blunder'){const w=weapon(o.weapon);w.position.set(.07*W,.74,-.08);orient(w,P.dir);f.add(w)}
