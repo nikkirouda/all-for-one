@@ -912,8 +912,8 @@ const ACTIONS={
    for(const [x,y] of blast([t.x,t.y])){const v=unitAt(x,y);if(v)hit(v,4,'bomb',u);if(tileAt(x,y)==='K')explode(x,y,u)}}},
  brandy:{name:'Brandy',desc:()=>`A long pull from the flask: mends wounds well. One use.`,targets:null,
   exec:u=>{useItem(u,'brandy');u.hp=Math.min(u.maxhp,u.hp+6);say(`${u.name} takes a long pull of brandy.`);fx(u.x,u.y,'Brandy','gold')}},
- pepper:{name:'Pepper',desc:()=>`Throw a pot of pepper: every enemy beside you is left sneezing and dazed for a turn. One use.`,targets:null,
-  exec:u=>{useItem(u,'pepper');let n=0;for(const e of adjEnemies(u)){e.stunned=Math.max(e.stunned,1);fx(e.x,e.y,'Achoo!','note');n++}say(n?`${u.name} throws pepper. The enemy sneezes helplessly.`:`${u.name} throws pepper at nobody in particular.`)}},
+ pepper:{name:'Pepper',desc:()=>`Throw a pot of pepper: every enemy beside you is left sneezing and dazed for a turn. Even a master swordsman cannot parry through a sneezing fit: none of them can turn aside a blow this turn or next. One use.`,targets:null,
+  exec:u=>{useItem(u,'pepper');let n=0;for(const e of adjEnemies(u)){e.stunned=Math.max(e.stunned,1);e.parry=false;e.sneezing=true;fx(e.x,e.y,'Achoo!','note');n++}say(n?`${u.name} throws pepper. The enemy sneezes helplessly.`:`${u.name} throws pepper at nobody in particular.`)}},
  rope:{name:'Rope',desc:()=>`Swing on a rope to any open square up to four away, over tables, heads and water alike. Land beside an enemy and you crash into him: he is knocked down, dazed for a turn. One use.`,
   targets:u=>{const out=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)&&Math.max(Math.abs(x-u.x),Math.abs(y-u.y))<=4&&!(S.items||[]).some(i=>i.x===x&&i.y===y))out.push({x,y,label:enemies().some(e=>dist(e,{x,y})===1)?'Swing in':''});return out},
   exec:(u,t)=>{useItem(u,'rope');const fx0=u.x,fy0=u.y;u.x=t.x;u.y=t.y;
@@ -1099,7 +1099,7 @@ function beginPlayerPhase(){
   if(g.type==='hold'){if(S.turn>g.turns){S.result='won';say('The line held!');return}
     if(S.turn%2===0){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.spawn||'g',x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them arrive.')}}
   for(const u of S.units)if(u.side==='enemy')u.buckler=true;
-  for(const u of S.units){if(u.side==='hero'){u.moved=false;u.run=false;u.acted=u.key==='C';u.guard=false;u.prev=null}else u.parry=true}
+  for(const u of S.units){if(u.side==='hero'){u.moved=false;u.run=false;u.acted=u.key==='C';u.guard=false;u.prev=null}else{u.parry=!u.sneezing;u.sneezing=false}}
 }
 function finishFight(){
   const r=S.run,notes=[];
@@ -2638,7 +2638,7 @@ function render(){
     p.innerHTML=`<h2>Not yet, perhaps</h2><p class="warn">${names(idle.map(v=>v.name))} ${idle.length>1?'have':'has'} not acted this turn. Tap a musketeer to give orders, or tap End turn again to pass.</p>`;
   }else if(ins){
     p.innerHTML=`<h2>${ins.name}<small>${ins.role} · ${hurt(ins)}</small></h2><p>${ins.info}</p>`+
-      `<div class="chips">${ins.stunned?'<span class="chip good">Dazed: loses his next turn</span>':''}${ins.reload?'<span class="chip good">Reloading: cannot fire this turn</span>':ins.type==='marksman'?'<span class="chip warn">Loaded: fires on his turn</span>':''}${ins.type==='rival'?`<span class="chip ${ins.parry?'warn':'good'}">${ins.parry?'Parry ready':'Parry spent'}</span>`:''}</div>`;
+      `<div class="chips">${ins.stunned?'<span class="chip good">Dazed: loses his next turn</span>':''}${(ins.type==='rival'||ins.type==='don')&&!ins.parry?'<span class="chip good">Cannot parry this turn</span>':''}${ins.reload?'<span class="chip good">Reloading: cannot fire this turn</span>':ins.type==='marksman'?'<span class="chip warn">Loaded: fires on his turn</span>':''}${ins.type==='rival'?`<span class="chip ${ins.parry?'warn':'good'}">${ins.parry?'Parry ready':'Parry spent'}</span>`:''}</div>`;
   }else if(u){
     const chips=[];
     if(u.guard)chips.push('<span class="chip good">En garde</span>');
@@ -2695,8 +2695,8 @@ function tap(x,y){
   if(u&&!u.moved&&E.reach(u).some(c=>c[0]===x&&c[1]===y)){E.moveHero(u,x,y);SFX.play('step');after();return}
   render();
 }
-const ITEMTIP={cloak:'Throw it over an enemy up to three squares away. Next turn he cannot shoot or throw, and swings his blade half-blind.',caltrops:'Scatter spikes across three squares. The first enemy onto each one stops dead and is hurt.',salts:'Stand beside a fallen musketeer and bring them back on their feet. A rare find: keep it for when it matters.',oil:'Set a table, crate or cart alight. It scorches everyone beside it, friend or foe, for two turns.',grenade:'Lob it at an enemy within a few squares. It bursts at once and hurts everyone around the spot, friend or foe.',
- brandy:'Drink it to mend wounds well.',pepper:'Throw it and every enemy beside you sneezes away his next turn.',
+const ITEMTIP={pepper:'Throw it with enemies beside you: they sneeze helplessly and lose their next turn. Valcour, Don Rodrigo and the Duke cannot parry while they sneeze.',cloak:'Throw it over an enemy up to three squares away. Next turn he cannot shoot or throw, and swings his blade half-blind.',caltrops:'Scatter spikes across three squares. The first enemy onto each one stops dead and is hurt.',salts:'Stand beside a fallen musketeer and bring them back on their feet. A rare find: keep it for when it matters.',oil:'Set a table, crate or cart alight. It scorches everyone beside it, friend or foe, for two turns.',grenade:'Lob it at an enemy within a few squares. It bursts at once and hurts everyone around the spot, friend or foe.',
+ brandy:'Drink it to mend wounds well.',
  rope:'Swing to any open square nearby, clean over tables and heads.',spare:'One heavy pistol shot down a straight line.',
  chest:'Carry it to a green square to complete the objective. It slows whoever carries it.'};
 const TIPS=new Set();try{for(const k of JSON.parse(localStorage.getItem('afo-tips')||'[]'))TIPS.add(k)}catch(e){}
