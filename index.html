@@ -203,6 +203,9 @@ h1{font-family:var(--display);font-weight:400;font-size:27px;letter-spacing:.05e
 .journey p{font-family:var(--prose);font-size:17px;line-height:1.5;margin:0 0 12px;color:var(--vellum)}
 .ahead{border-top:1px solid var(--line);margin:6px 0 8px;padding-top:10px}.ahead b{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--gilt);margin-top:2px}.ahead p{margin:6px 0 0;font-family:var(--prose);font-style:italic;color:var(--vellum)}
 .journey p:first-child::first-letter{font-size:2.4em;float:left;line-height:.9;padding:3px 6px 0 0;color:var(--gilt)}
+.hrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin:4px 0 6px}.hcell{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:4px;padding:5px 6px;min-width:0}
+.hcell b{display:block;font-family:var(--display);font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcell .bar{height:5px;border-radius:3px;background:#2a2630;margin:3px 0;overflow:hidden}.hcell .bar i{display:block;height:100%;background:#6fcf8a}.hcell .bar.mid i{background:#e0b040}.hcell .bar.low i{background:#e05a4a}
+.hcell span{font-size:12.5px;color:var(--dim);white-space:nowrap}.hcell em{font-style:normal;font-weight:700;color:#7fe0a0}.hcell em.mx{color:var(--gilt);font-weight:500}.hnote{font-size:13.5px!important;color:#9fe0b4;margin:0 0 10px!important;font-family:inherit!important}
 .thread{font-family:var(--prose);font-style:italic;color:var(--vellum);border-left:2px solid var(--gilt-dk);padding-left:10px;margin:10px 0}
 .route svg{display:block;width:100%;height:auto}
 .route .opt-node .pulse{animation:node 1.1s ease-in-out infinite alternate}
@@ -719,9 +722,11 @@ function hit(t,n,cause,by){
     t.hp=0;t.alive=false;
     if(t.bomb){(S.loose=S.loose||[]).push({c:t.bomb,dmg:t.dmg,name:t.type==='grenadier'&&t.look==='petardier'?'petard':'grenade'});t.bomb=null}
     if(t.side==='enemy'){
-      say(`${t.name} falls.`);bark(t,'fall',.45);bark(by&&by.side==='hero'?by:null,'kill',.6);
+      // Madame de Sorel lives to scheme another day: beaten, she runs (except where the story ends her road).
+      if(t.type==='spy'&&!['mill','lodge'].includes(S.run.node)){t.fled=true;say(`${t.name} breaks away and flees.`);bark(t,'flee')}
+      else{say(`${t.name} falls.`);bark(t,'fall',.45)}bark(by&&by.side==='hero'?by:null,'kill',.6);
       if(t.type==='rival'){S.run.rivalSlain=(S.run.rivalSlain|0)+1;S.run.rivalFled=false;panache(2,'the rival is beaten',t.x,t.y)}
-      if(t.type==='spy')panache(2,'the spymistress is taken',t.x,t.y);
+      if(t.type==='spy')panache(2,t.fled?'the spymistress is routed':'the spymistress is taken',t.x,t.y);
       if(t.type==='boss')panache(4,'the Captain falls',t.x,t.y);
       if(t.type==='don')panache(4,t.look==='morlaix'?'the Duke is beaten':'Don Rodrigo is beaten',t.x,t.y);
       if(t.type==='widow')panache(3,'the Widow is taken',t.x,t.y);
@@ -2133,7 +2138,7 @@ function sync3D(){
   {const nb=$('#next');if(nb&&G.ok)nb.hidden=!playing;}
   for(const v of S.units){
     let o=G.units.get(v.id);
-    if(!v.alive){if(o&&o.dying<0){o.dying=0;const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}}continue}
+    if(!v.alive){if(o&&o.dying<0){o.dying=0;if(v.fled){const hs=S.units.filter(h=>h.side==='hero'&&h.alive);let dx=0,dz=0;for(const h of hs){dx+=v.x-h.x;dz+=v.y-h.y}if(Math.abs(dx)+Math.abs(dz)<.01){dx=0;dz=-1}const L=Math.hypot(dx,dz);o.flee={x:dx/L,z:dz/L};o.face=Math.atan2(dx,dz)}const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}}continue}
     if(!o||o.dying>=0){o=buildUnit(v);o.root.position.set((v.x-OX),0,(v.y-OZ));o.cx=v.x;o.cy=v.y;G.world.add(o.root);G.units.set(v.id,o)}
     if(o.cx!==v.x||o.cy!==v.y){o.from=o.root.position.clone();o.from.y=0;o.to=new T.Vector3((v.x-OX),0,(v.y-OZ));o.t=0;o.cx=v.x;o.cy=v.y}
     if(v.hp<o.hp)o.shake=1;o.hp=v.hp;
@@ -2269,7 +2274,7 @@ const LINES={
  widow:{taunt:["Silver is heavy, darling. Let me carry it for you.","Bordeaux is my town."],fire:["Say hello to my late husband!","Bang, darling."],hit:["Messy, isn't it?"],hurt:["You'll pay for that. And for the dress."],fall:["Bury me... with the silver..."]},
  don:{taunt:["Don Rodrigo de Vargas, at your service. Briefly.","The silver goes to Madrid. You go into the snow."],hit:["¡Touché!","An old Toledo trick."],hurt:["A fair hit. My compliments."],phase:["¡Perros! To me!","Enough. Release the hounds!"],fall:["Well fought... Frenchmen..."]},
  boss:{taunt:["Rochemont does not lose.","Line up, musketeers. It saves time."],hit:["Feel that?","Steel is steel."],hurt:["You tickle.","My armour thanks you."],phase:["To me, men! To me!","Enough games!"],fall:["His Eminence... will..."]},
- spy:{taunt:["Such handsome couriers. Such a pity.","The Cardinal sends his regards. And knives."],hit:["Did that sting?","Darling, you're bleeding."],hurt:["You will regret that.","My dress!"],fall:["The Cardinal... will know..."]}
+ spy:{flee:["Another time, darlings.","You have not seen the last of me.","The Cardinal will hear of this. From me."],taunt:["Such handsome couriers. Such a pity.","The Cardinal sends his regards. And knives."],hit:["Did that sting?","Darling, you're bleeding."],hurt:["You will regret that.","My dress!"],fall:["The Cardinal... will know..."]}
 };
 const MORELINES={
  I:{start:["Shall we begin, or do you need a moment to pray?","I was promised a quiet evening.","Form a queue, gentlemen. I take you one at a time.","Steel out. Smiles on.","My sword has been bored all week.","Let us see who taught you. Badly, I expect.","On guard, if you have one.","I do love an audience.","They outnumber us. How very unfair to them.","Ladies first. That would be me."],
@@ -2330,7 +2335,7 @@ const NEWLINES={
  household:{taunt:["In the name of the Duc de Morlaix!","His Grace wants no witnesses.","The King's men are yesterday's men.","Stand aside for the swan."],hit:["For His Grace!","Yesterday's men!","Down, musketeer!"],hurt:["His Grace will hear of this!","Gah!","Close up!"],fall:["The Duke... promised...","Wrong side...","Black and silver... what a waste..."]},
  huntsman:{taunt:["View halloo!","His Grace's woods. His Grace's game.","Loose the dogs."],aim:["Steady, like a stag.","There's the fox!","Gone away!"],hit:["Brought him down!","Clean kill, near enough."],hurt:["Poachers!","My arm!"],fall:["Call off... the dogs...","Bad day's sport..."]},
  morlaix:{taunt:["A prince of the blood does not explain himself to sentries.","Five years I have waited. You will not cost me a sixth.","Kneel now and I may remember it kindly.","You are standing between me and a kingdom."],hit:["Royal blood, royal steel.","You fence like the King. Poorly.","I was taught by better men than you have met."],hurt:["You DARE.","A scratch, on a Morlaix!","Insolence!"],phase:["Guards! To your Duke!","Household, to me!"],fall:["I was... to be... Regent..."]},
- sorel:{taunt:["Darling, we really must stop meeting.","I have sold better men than you. Twice.","Do come closer. I have missed you.","Whose side am I on tonight? Let me think."],hit:["Did that sting, darling?","A keepsake.","I never miss old friends."],hurt:["That was unkind.","My last good gown!","You will be sorry. I always see to it."],fall:["Out of... buyers..."]}
+ sorel:{flee:["Another night, darlings.","You have not seen the last of me.","Keep the room. I never liked it."],taunt:["Darling, we really must stop meeting.","I have sold better men than you. Twice.","Do come closer. I have missed you.","Whose side am I on tonight? Let me think."],hit:["Did that sting, darling?","A keepsake.","I never miss old friends."],hurt:["That was unkind.","My last good gown!","You will be sorry. I always see to it."],fall:["Out of... buyers..."]}
 };
 for(const k in NEWLINES)LINES[k]=NEWLINES[k];
 const HEARD=(()=>{try{return JSON.parse(localStorage.getItem('afo-heard')||'{}')||{}}catch(e){return {}}})();
@@ -2432,7 +2437,11 @@ function loop(now){
     o.fig.position.x=fx;o.fig.position.z=fz;if(o.dying<0){o.fig.rotation.x=rx;o.fig.rotation.y=ry}
     if(o.stars.visible)o.stars.rotation.y=time*3;
     o.ring.material.opacity=o.pulse?.5+.4*Math.sin(time*5):.95;
-    if(o.dying>=0){o.dying+=dt;const k=Math.min(1,o.dying/.5);o.fig.rotation.x=-k*k*Math.PI/2;o.fig.position.y=.078+k*.1;
+    if(o.dying>=0&&o.flee){o.dying+=dt;const sp=o.dying<.25?0:4.2;o.root.position.x+=o.flee.x*sp*dt;o.root.position.z+=o.flee.z*sp*dt;
+      o.root.position.y=sp?Math.abs(Math.sin(o.dying*16))*.09:0;o.fig.rotation.x=sp?.22:0;
+      const k=Math.max(0,1-Math.max(0,o.dying-1.15)/.3);o.root.scale.setScalar(Math.max(.001,k));
+      if(o.dying>1.45){G.world.remove(o.root);if(G.units.get(id)===o)G.units.delete(id)}}
+    else if(o.dying>=0){o.dying+=dt;const k=Math.min(1,o.dying/.5);o.fig.rotation.x=-k*k*Math.PI/2;o.fig.position.y=.078+k*.1;
       if(o.dying>.9)o.root.position.y=-(o.dying-.9)*.8;
       if(o.dying>1.6){G.world.remove(o.root);if(G.units.get(id)===o)G.units.delete(id)}}
   }
@@ -2871,7 +2880,7 @@ async function conclude(){
   busy=true;render();await sleep(1300);busy=false;
   if(S.result==='lost'){screen='lost';show();return}
   const fledNow=!!S.units.find(u=>u.type==='rival'&&(u.fled||u.alive)),sc=SCRIPTS[run.node]||{};
-  summary=E.finishFight();
+  summary=gained('A night at an inn',()=>E.finishFight());
   const lines=sc.outro||(fledNow?sc.fled:sc.slain);
   if(summary.done){talk(lines,()=>{screen='won';show()});return}
   offer=E.offers(run);talk.saveAs='upgrade';talk(lines,()=>{screen='upgrade';show()});
@@ -3023,21 +3032,22 @@ function show(){
   }else if(screen==='upgrade'){
     add('div','eyebrow','Victory · the field is yours');add('h2','','Choose your reward');add('p','','Your prize for this battle: one of these, yours for the rest of the mission.');
     const s=summary,lines=[...s.notes];
-    lines.push('A night at an inn eases everyone’s wounds.');lines.push(`You earned ${s.earned} Panache in that fight, and carry ${run.panache} in all.`);
+    healthRow(add);lines.push(`You earned ${s.earned} Panache in that fight, and carry ${run.panache} in all.`);
     add('p','note',lines.join(' '));
     for(const o of offer){const b=add('button','choice',`<b>${o.name}</b><span>${o.text}</span>`);b.type='button';
-      b.addEventListener('click',()=>{E.applyUpgrade(run,o.id);screen=summary.extra?'shop':'shop';summary.extra=false;show()})}
+      b.addEventListener('click',()=>{gained(o.name,()=>E.applyUpgrade(run,o.id));screen=summary.extra?'shop':'shop';summary.extra=false;show()})}
   }else if(screen==='shop'){
     const hd=add('div','shophead',`<div class="eyebrow">Between chapters · the road house</div><span class="seal" title="Panache"><i>P</i><span class="panache">${run.panache}</span></span>`);
     add('h2','','Spend your Panache');
     add('p','','Word of your exploits has run ahead of you. Here, a reputation buys things.');
+    healthRow(add);
     for(const o of E.shop(run)){const b=add('button','choice small'+(o.bought?' on done':''),`<b>${o.name}<span class="price">${o.bought?'Bought':o.cost+' Panache'}</span></b><span>${o.text}</span>`);b.type='button';b.disabled=!o.ok;
-      b.addEventListener('click',()=>{if(!E.buy(run,o.id))return;if(o.id==='master'){offer=E.offers(run);summary.extra=true;screen='upgrade2'}show()})}
-    go('Ride on',()=>{E.leaveShop(run);const opts=E.routeOptions(run);if(opts.length>1)screen='route';else{E.chooseRoute(run,opts[0].id);screen='journey'}show()});
+      b.addEventListener('click',()=>{if(!gained(o.name,()=>E.buy(run,o.id)))return;if(o.id==='master'){offer=E.offers(run);summary.extra=true;screen='upgrade2'}show()})}
+    go('Ride on',()=>{GAIN=null;E.leaveShop(run);const opts=E.routeOptions(run);if(opts.length>1)screen='route';else{gained(E.NODES[opts[0].id].boon?'On the road':'',()=>E.chooseRoute(run,opts[0].id));screen='journey'}show()});
   }else if(screen==='upgrade2'){
     add('div','eyebrow','The fencing master');add('h2','','A second reward');add('p','','On top of your prize for the battle: choose one more.');
     for(const o of offer){const b=add('button','choice',`<b>${o.name}</b><span>${o.text}</span>`);b.type='button';
-      b.addEventListener('click',()=>{E.applyUpgrade(run,o.id);screen='shop';show()})}
+      b.addEventListener('click',()=>{gained(o.name,()=>E.applyUpgrade(run,o.id));screen='shop';show()})}
   }else if(screen==='route'){
     routeScreen(add);
   }else if(screen==='lost'){
@@ -3223,18 +3233,18 @@ function journeyScreen(add,go){
   const f=E.fightInfo(run),extra=f.intro.slice((E.NODES[run.node].intro||'').length).trim();
   const ah=add('div','ahead',`<div class="eyebrow">${pro?'Chapter one of five · ':''}${f.place}</div><b>${f.title}</b>${extra?`<p>${extra}</p>`:''}`);
   if(f.goal)add('p','goal',`<b>Objective:</b> ${f.goal.text}`);
-  if(run.fight===0)card.appendChild(castRow());
-  go(run.fight===0?'Draw swords':'En avant',()=>beginFight(true));
+  if(run.fight===0)card.appendChild(castRow());else healthRow(add);
+  go(run.fight===0?'Draw swords':'En avant',()=>{GAIN=null;beginFight(true)});
 }
 function routeScreen(add){
   const opts=E.routeOptions(run);
   add('div','eyebrow',`Chapter ${WORD[run.fight]} of five · ${advUI().routeEy}`);add('h2','','Which way now?');
   add('p','',advUI().routeP+' Tap a town on the map or a road below.');
   const mp=card.appendChild(el('div','',routeMap(opts)));
-  const goRoute=id=>{E.chooseRoute(run,id);screen='journey';show()};
+  const goRoute=id=>{gained(E.NODES[id].boon?'On the road':'',()=>E.chooseRoute(run,id));screen='journey';show()};
   mp.querySelectorAll('[data-go]').forEach(n=>{n.addEventListener('click',()=>goRoute(n.dataset.go));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goRoute(n.dataset.go)}})});
   for(const o of opts){const b=add('button','choice',`<b>${o.title}</b><span>${o.pitch}</span>${o.boon?`<em>${o.boon}</em>`:''}`);b.type='button';
-    b.addEventListener('click',()=>{E.chooseRoute(run,o.id);screen='journey';show()})}
+    b.addEventListener('click',()=>goRoute(o.id))}
 }
 // Same move, different word: button names vary from round to round. The icon stays put
 // so the button is still recognisable; the first round of every fight uses the plain name.
@@ -3252,6 +3262,14 @@ const FLAIR={
 function flair(a,u){const L=FLAIR[a.id];if(!L||!S||S.turn<=1)return a.name;
   // From round two each man steps through the other words one per round, starting from his own place, so no word repeats round to round and two men never match.
   const off=Math.max(0,'IGLYC'.indexOf(u&&u.key))+(S.run.fight|0);return L[1+((off+S.turn-2)%(L.length-1))]}
+// What the company's health did just now: taken before and after anything that can mend or toughen, and shown as a row.
+let GAIN=null;
+function gained(label,fn){const before={};for(const h of Object.values(run.heroes))before[h.key]=[h.hp,h.maxhp];const r=fn();
+  const g={label,by:{}};let any=false;for(const h of Object.values(run.heroes)){const d=h.hp-before[h.key][0],m=h.maxhp-before[h.key][1];if(d||m){g.by[h.key]={d,m};any=true}}GAIN=any?g:{label,by:{}};return r}
+function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow','');
+  for(const h of hs){const g=GAIN&&GAIN.by[h.key],f=Math.max(0,h.hp/h.maxhp);
+    row.appendChild(el('div','hcell',`<b style="color:${WHO[h.key]}">${h.name}</b><div class="bar${f<=.3?' low':f<=.6?' mid':''}"><i style="width:${f*100}%"></i></div><span>${h.hp} / ${h.maxhp}${g&&g.d>0?` <em>+${g.d}</em>`:''}${g&&g.m>0?` <em class="mx">max +${g.m}</em>`:''}</span>`))}
+  if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
 function rulesList(){
   const ul=el('ul');
   ["<b>Every musketeer moves and acts each turn.</b> Tap one, tap a blue marker to move, pick an action, tap a gold target. Then end the turn.",
