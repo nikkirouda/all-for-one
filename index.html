@@ -540,7 +540,7 @@ Object.assign(NODES,{
   pitch:"Straight up the cliff by the old stair, a thousand steps cut in the rock with a drop on one side. No castle to pass. Nothing to hide behind either.",boon:{panache:2,text:'Sheer nerve: +2 Panache.'},
   intro:"A thousand steps, a hand's width of ice on each, and the valley very small below. The dragon-sworn hold the landings. Above them, on the peak, something large shifts its weight and the whole stair hums.",
   map:["~~~.x.i~","~~~.K..~","~~k...~~","~..k~~~~","~.T*.~~~","~~...v.~","~~~~..~~","~~~...~~","~~......","~~.IGLY."]},
- lair:{goal:{type:'slay',text:"Slay the dragon. The fight ends when the beast falls. Its breath scorches a whole line: watch for the red ground and step out of it."},
+ lair:{goal:{type:'slay',text:"Slay the dragon. The fight ends when the beast falls. Its breath spreads in a cone, three squares wide and five deep: watch for the red ground and get clear of it."},
   title:"The Dragon's Rock",place:'The peak of Valdombre',kind:'road',prop:'cart',edge:'gorge',boss:true,
   pitch:"The peak. The dragon, and its prisoner chained to the rock behind it.",
   parley:[{text:'Isabeau: “Dragon! I challenge you by the laws of chivalry.”',eff:{panache:3},reply:[['dragon','*a long, rattling hiss that might be laughter*'],['narr','+3 Panache. It has eaten people who said that.']]},{text:'Gaspard throws it the ham',eff:{ambush:true},reply:[['G','I was saving that.'],['narr','The dragon looks at the ham. The dragon eats the ham. The enemy starts the fight dazed.']]},{text:'Lucien: “Its wolves answer the horn. Take the horn first.”',eff:{removeType:'hound'},reply:[['narr','One quiet knife-throw, and the horn-bearer will not be calling anything.']]}],
@@ -660,7 +660,7 @@ const ENEMY={
  B:{type:'don',look:'garin',spawn:'k',name:'Sir Garin the Dragon-sworn',role:'The best sword in the Ardennes',maxhp:13,mv:3,dmg:3,
     info:'He turns aside the first sword blow each turn and strikes twice up close. At a distance he shoots. Wounded, he calls his knights.'},
  N:{type:'dragon',look:'dragon',spawn:'v',name:'The Dragon of Valdombre',role:'The mountain itself',maxhp:39,mv:2,dmg:4,
-    info:'Its scales blunt every blow. It draws breath along a line, shown in red, and next turn sets that whole line ablaze, friend or foe. Anyone beside it is raked by claw and tail. Wounded, it roars and the wolves come.'},
+    info:'Its scales blunt every blow. It draws breath, and the red ground shows where the fire will fall next turn: a cone three squares wide and five deep, burning friend and foe alike. Anyone beside it is raked by claw and tail. Wounded, it roars and the wolves come.'},
  t:{type:'guard',look:'watch',name:'Watchman',role:'Sword and lantern',maxhp:7,mv:2,dmg:2,
     info:'One of the London Watch. More dangerous when a comrade presses the same musketeer.'},
  s:{type:'cutthroat',look:'cutpurse',name:'Cutpurse',role:'Knife',maxhp:5,mv:4,dmg:2,
@@ -893,7 +893,12 @@ function trace(x,y,dx,dy){
 }
 function laneCells(e){
   const out=[];let cx=e.x+e.aim[0],cy=e.y+e.aim[1];
-  while(inB(cx,cy)){const t=S.tiles[cy][cx];if(t==='#'||t==='T')break;out.push([cx,cy]);if(t==='K')break;if(e.type==='dragon'&&out.length>=5)break;cx+=e.aim[0];cy+=e.aim[1]}
+  if(e.type==='dragon'){ // a spreading cone: one square wide at the jaws, three wide from the second square on, five deep
+    for(let i=1;i<=5&&inB(cx,cy);i++){const t=S.tiles[cy][cx];if(t==='#'||t==='T')break;out.push([cx,cy]);
+      if(i>=2)for(const s of [-1,1]){const sx=cx+e.aim[1]*s,sy=cy+e.aim[0]*s;if(inB(sx,sy)&&S.tiles[sy][sx]!=='#'&&S.tiles[sy][sx]!=='T'&&S.tiles[sy][sx]!=='~')out.push([sx,sy])}
+      if(t==='K')break;cx+=e.aim[0];cy+=e.aim[1]}
+    return out}
+  while(inB(cx,cy)){const t=S.tiles[cy][cx];if(t==='#'||t==='T')break;out.push([cx,cy]);if(t==='K')break;cx+=e.aim[0];cy+=e.aim[1]}
   return out;
 }
 function blast(c){const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inB(c[0]+dx,c[1]+dy))out.push([c[0]+dx,c[1]+dy]);return out}
