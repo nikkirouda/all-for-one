@@ -698,6 +698,8 @@ const inB=(x,y)=>x>=0&&y>=0&&x<W&&y<H;
 const tileAt=(x,y)=>inB(x,y)?S.tiles[y][x]:'#';
 const unitAt=(x,y)=>S.units.find(u=>u.alive&&u.x===x&&u.y===y)||null;
 const heroes=()=>S.units.filter(u=>u.alive&&u.side==='hero');
+const NPC=u=>!!u&&(u.key==='C'||u.type==='ally'); // on your side, but not yours to command in a fight
+const ALLYNAMES=['La Fleur','Sans-Souci','Picard','La Ramée','Champagne','Breton','Jolicoeur','La Tulipe'];
 const enemies=()=>S.units.filter(u=>u.alive&&u.side==='enemy');
 const dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
 const adj=(a,b)=>dist(a,b)===1;
@@ -741,6 +743,67 @@ const KEEPSAKES={
  dragon:{id:'scale',name:"A Dragon's Scale",text:'Your own musketeer has 2 more health.'},
  tower:{id:'key',name:"A Warder's Key",text:'Your own musketeer begins every mission with a coil of rope.'}
 };
+// ---- Mission VII: The Road to Casale, 1629-1630 ----
+Object.assign(NODES,{
+ gelasse:{title:'The Picket in the Snow',place:'Below the Pass of Susa',kind:'road',prop:'sledge',edge:'gorge',next:['goatpath','barricades'],
+  pitch:'The Duke of Savoy has shut the road into Italy. Clear his pickets before the King\'s army comes up at dawn.',
+  intro:"The fifth of March, 1629. Snow to the knee, and a road one cart wide with a drop on either hand. Somewhere above, the Duke of Savoy has built three walls across the pass. Down here he has only left men to listen.",
+  map:["~1.2.~","~....~","..#1..",".T....","~3.3.~","~.*..~","..#...","......","~....~","~IGLY~"]},
+ goatpath:{goal:{type:'reach',turns:7,text:'Get any one musketeer to a green square at the top within seven turns, before the alarm is raised. You need not beat them all; you need to climb.'},
+  title:'The Goat Path',place:'The cliff above Susa',kind:'road',prop:'sledge',edge:'gorge',next:['susa','dora'],
+  pitch:'A shepherd swears there is a path round the barricades, up a cliff no soldier would guard. He is nearly right.',boon:{panache:1,text:'The shepherd shows you the first handholds: +1 Panache.'},
+  intro:"A ledge four feet wide, ice on it, and the valley a long way down on the left. Above you are the Duke's mountain scouts, who were born on paths like this. If you are still on the cliff when their horn sounds, the whole garrison will be waiting at the top.",
+  map:["E.E~","1.2~","~...","~.#.","3..~","...~","~.T.","~..3",".#.~","...~","~1..","~...","IGLY"]},
+ barricades:{title:'The Barricades of Susa',place:'The Pass of Susa',kind:'road',prop:'barricade',next:['susa','dora'],
+  pitch:'Straight up the road with the French Guards, over three walls of logs, into the Duke of Savoy\'s muskets. The King is watching.',boon:{heal:2,text:'The King\'s own surgeon sees to you before the drums: everyone mends a little.'},
+  parley:[{text:'Isabeau: “Messieurs of Savoy, the King of France asks leave to pass.”',eff:{panache:2},reply:[['savoycol','His Highness of Savoy regrets that the road is closed for repairs.'],['narr','+2 Panache. The Guards behind you cheer.']]},{text:'Gaspard calls for volunteers from the Guards',cost:2,eff:{remove:1},reply:[['gardes','With you, monsieur! Over the top!'],['narr','A rush of guardsmen carries the nearest Savoyard off the first wall.']]},{text:'Lucien has the drums beat the charge early',eff:{ambush:true},reply:[['savoycol','Already? Stand to! Stand to!'],['narr','The defenders are caught at their breakfast. The enemy starts the fight dazed.']]}],
+  intro:"Three barricades of pine logs, one behind another, and Savoyard muskets resting on every one. The drums of the French Guards are beating behind you. Their men will go up the road beside you and fight on their own account; you cannot order them, but you can go first.",
+  map:["..O2..","2.1..1","TT.TTT","......","1.2..1","TTT.TT","..2...",".3..K.","T.TT.T","......","..*...","J.JJ.J",".IGLY."]},
+ susa:{goal:{type:'grab',text:'Seize the Duke\'s dispatch chest and carry it to a green square behind you. The fight ends the moment it gets there. It is heavy: whoever carries it moves slowly.'},
+  title:'The Market of Susa',place:'Susa',kind:'court',prop:'barrow',next:['trenches','po'],
+  pitch:'The Duke of Savoy left Susa in a hurry and his papers more slowly. They are in the market square, under guard, waiting for a mule.',boon:{heal:3,text:'The town opens its cellars to the King\'s men: everyone mends a little.'},
+  intro:"Susa has changed hands since breakfast and has not decided how it feels. In the market square a chest with the white cross of Savoy sits on a cart with no mule, and the Duke's rearguard is arguing about who is to carry it.",
+  map:["1..2$2..1","...#.#...","#...1...#","..T...T..",".3..K....","#.......#","...T.*...","E.......E","E..IGLY.E"]},
+ dora:{goal:{type:'hold',turns:5,spawn:'1',text:"Hold the bridge for five turns while the King's guns are hauled across behind you."},
+  title:'The Bridge on the Dora',place:'The Dora Riparia',kind:'docks',prop:'crate',edge:'torrent',next:['trenches','po'],
+  pitch:'One stone bridge carries the road to Italy over the Dora. The Duke\'s rearguard means to take it back and break it.',boon:{panache:1,text:'The gunners share their brandy: +1 Panache.'},
+  intro:"The Dora in March is snowmelt, the colour of slate and loud as a mill. The bridge is twelve feet wide with no parapet to speak of. Behind you the King's gunners are swearing a twelve-pounder over the cobbles. In front, the Savoyards have come back for their bridge.",
+  map:["~.1.2.~","~.....~","~1.T..~","~.....~","~..K.3~","~.T...~","~.....~","~..*..~","~IGLY.~"]},
+ trenches:{goal:{type:'blast',reinforce:{every:3,spawn:'p',until:9},text:'Blow up all three powder magazines: shoot a keg, throw a grenade, or kick something into it. Do not stand beside one. Spanish pikemen keep coming until it is done.'},
+  title:'The Spanish Batteries',place:'The siege lines before Casale',kind:'road',prop:'cart',next:['field'],
+  pitch:'Spinola\'s guns are grinding the citadel down. Go into his batteries by night and send his powder to heaven.',boon:{panache:2,text:'A deserter sells you a map of the saps: +2 Panache.'},
+  intro:"Late summer, 1630. For four months Monsieur de Toiras has held the citadel of Casale against Spinola, the best general in Europe, and the walls are nearly done. Three magazines feed the Spanish guns. There are more Spaniards in these lines than you could fight in a year, so do not try: light the powder and be somewhere else.",
+  map:["a..K...K..a",".#.5.#.5.#.","....p.p....",".T..#.#..T.","d....K.....","..#.....#..","....T.T....","..*.....*..","...IGLY...."]},
+ po:{goal:{type:'escort',who:'The Powder Sergeant',look:'gardes',text:"Bring the powder sergeant and his barrels to a green square at the water gate. He cannot fight, and Toiras cannot hold without him."},
+  title:'The Night Boats on the Po',place:'The river under Casale',kind:'docks',prop:'crate',edge:'river',next:['field'],
+  pitch:'Casale is down to its last barrels of powder. Run a boat-load up the Po under the Spanish guard-posts and in at the water gate.',boon:{heal:3,text:'A miller on the river feeds you and asks no questions: everyone mends a little.'},
+  intro:"The Po at night, low and slow. The Spaniards have staked the river and put guard-boats on it, and a landing stage of planks and barrels where their sentries warm their hands. The water gate of Casale is a hundred yards beyond them, with a lantern in it.",
+  map:["..E..E..",".a....d.","~~..#.~~","~.5.K..~",".p.T....","....~~.d","~.#....~","~...*..~","..IGLY..","...C...."]},
+ field:{goal:{type:'escort',who:'Signor Mazarini',look:'mazarin',text:"Bring Signor Mazarini through the fighting to a green square beside the Spanish standard. The battle stops the moment he gets there. He cannot fight."},
+  title:'The Field of Casale',place:'Before Casale, 26 October 1630',kind:'road',prop:'cart',boss:true,
+  pitch:"Two armies, drawn up and about to engage, and one papal envoy with a treaty in his hat. Get him across before the guns open.",
+  parley:[{text:'Isabeau: “Don Íñigo! A truce is signed. Will you hear it?”',eff:{panache:2},reply:[['maestre','I hear drums, señora. I hear nothing else.'],['narr','+2 Panache.']]},{text:'Gaspard asks the Guards for their best file',cost:3,eff:{remove:2},reply:[['gardes','For Toiras and the King!'],['narr','The French line surges; two Spaniards go down before the fight is joined.']]},{text:'Lucien rides ahead waving a white napkin',eff:{ambush:true},reply:[['maestre','What is that fool doing? Hold your fire!'],['narr','The Spanish front rank hesitates. The enemy starts the fight dazed.']]}],
+  intro:"The twenty-sixth of October, 1630. The French army has come down to relieve Casale; the Spanish have come out of their lines to stop it. The front ranks are a musket-shot apart and closing. And between them, on foot now because his horse has been shot, a young man in black is running with a paper held over his head, shouting one word in Italian. The French Guards will fight beside you. Get him to the Spanish general.",
+  map:[".a...EHE...a.","..p.d...d.p..","....#.5.#....","....p...p..a.","......K......","..T.......T..",".......d.....",".............",".J.J.IGLY.J.J","..J...C...J.."]}
+});
+Object.assign(ENEMY,{
+ '1':{type:'guard',look:'savoy',name:'Savoyard Guard',role:'Sword and cuirass',maxhp:7,mv:2,dmg:2,
+    info:'A soldier of the Duke of Savoy. More dangerous when a comrade presses the same musketeer.'},
+ '2':{type:'marksman',look:'savoyshot',name:'Savoyard Musketeer',role:'Musket',maxhp:6,mv:2,dmg:3,
+    info:'Shoots at once down a straight line. The ball strikes the first body in its path, friend or foe, and long shots may miss. He must spend the next turn reloading.'},
+ '3':{type:'cutthroat',look:'alpin',name:'Mountain Scout',role:'Knife and ice-axe',maxhp:5,mv:4,dmg:2,
+    info:'Fast and sure-footed. He goes for whoever is weakest or alone.'},
+ '5':{type:'grenadier',look:'gunner',name:'Spanish Gunner',role:'Grenades',maxhp:6,mv:2,dmg:3,
+    info:'Lights a grenade and lobs it; it bursts next turn over the red squares. Step clear, or kick it back.'},
+ O:{type:'don',look:'savoycol',spawn:'1',name:'The Chevalier de Montjovet',role:'Colonel of the barricades',maxhp:13,mv:3,dmg:3,
+    info:'A master fencer: he turns aside the first sword blow each turn and strikes twice up close. At a distance he shoots. Wounded, he shouts for his guards.'},
+ H:{type:'boss',look:'maestre',spawn:'p',name:'Don Íñigo de Ayala',role:'Maestre de campo',maxhp:16,mv:2,dmg:3,
+    info:'Armoured: every blow against him is blunted by one. He strikes everyone beside him. Wounded, he calls up his pikes.'}
+});
+Object.assign(ADVENTURES,{
+ casale:{title:'The Road to Casale',part:'VII',year:'1629–30',scale:1.4,extra:0,grunt:'1',start:'gelasse',pitch:'The King is going to war in Italy, over the Alps in the snow. Force the pass at Susa beside the French Guards, then save the fortress of Casale from the greatest general in Europe.',foes:'The Duke of Savoy\'s guards, musketeers and mountain scouts, Spanish pikes and gunners, the Chevalier de Montjovet and Don Íñigo de Ayala.'}
+});
+KEEPSAKES.casale={id:'flask',name:"Toiras's Powder Flask",text:'Your own musketeer begins every mission with a grenade.'};
 const keeps=(run,id)=>(run.keeps||[]).includes(id);
 let KEEPTAX=.02; // each keepsake held makes the enemy this much tougher, so the odds stay where they were
 function newRun(custom,adv,diff,kept){
@@ -753,6 +816,7 @@ function newRun(custom,adv,diff,kept){
   if(keeps(run,'ribbon'))run.panache=1;
   if(heroes.Y&&keeps(run,'scale')){heroes.Y.maxhp+=2;heroes.Y.hp+=2}
   if(heroes.Y&&keeps(run,'key'))heroes.Y.items=['rope'];
+  if(heroes.Y&&keeps(run,'flask'))heroes.Y.items=(heroes.Y.items||[]).concat('grenade');
   run.royal=custom&&custom.look&&custom.look.fem?'prince':'princess';
   if(heroes.Y)applyBackground(heroes.Y,run);
   run.base=teamPower(run);
@@ -799,6 +863,7 @@ function startFight(run){
       else if(c==='E'){S.exits.push([x,y]);line.push('.')}
       else if(c==='$'){S.items.push({x,y,kind:'chest'});line.push('.')}
       else if(c==='C'){const g=f.goal||{};S.units.push({side:'hero',id:'hC',key:'C',type:'courier',name:fillR(g.who||'The Courier',run),role:'Under your protection',look:g.look||null,maxhp:14,hp:14,mv:2,x,y,alive:true,kit:[],items:[],acted:true,moved:false});line.push('.')}
+      else if(c==='J'){const k=S.units.filter(u=>u.type==='ally').length;S.units.push({side:'hero',id:'hA'+k,key:'A',type:'ally',name:'Guardsman '+ALLYNAMES[k%ALLYNAMES.length],role:'French Guards · fights at your side',look:'gardes',maxhp:7,hp:7,mv:2,dmg:2,x,y,alive:true,kit:[],items:[],acted:true,moved:true});line.push('.')}
       else if(c==='*'){const k=rollItem(pool,run.lastItem);run.lastItem=k;S.items.push({x,y,kind:k});line.push('.')}
       else if(c==='R'&&f.rival==='optional'&&!run.rivalFled)line.push('.');
       else if(f.absent&&f.absent[c]&&run.path.includes(f.absent[c]))line.push('.');
@@ -879,6 +944,7 @@ function explode(x,y,by){
     if(S.tiles[ny][nx]==='K')chain.push([nx,ny]);
   }
   for(const [cx,cy] of chain)if(S.tiles[cy][cx]==='K')explode(cx,cy,by);
+  if(S.fight&&S.fight.goal&&S.fight.goal.type==='blast')checkEnd();
 }
 function trace(x,y,dx,dy){
   const cells=[];let cx=x+dx,cy=y+dy;
@@ -951,7 +1017,7 @@ function reach(u){
 function moveHero(u,x,y){try{return moveHero0(u,x,y)}finally{checkEnd()}}
 function moveHero0(u,x,y){u.prev={x:u.x,y:u.y,item:null,afterAct:!!u.acted,run:!!u.run};u.run=false;u.x=x;u.y=y;u.moved=true;
   const it=(S.items||[]).find(i=>i.x===x&&i.y===y);u.items=u.items||[];
-  if(it&&u.key==='C')return;
+  if(it&&NPC(u))return;
   if(it&&u.items.length>=2&&it.kind!=='chest'){fx(x,y,'Hands full','note');say(`${u.name}'s hands are full.`)}
   if(it&&(u.items.length<2||it.kind==='chest')){S.items.splice(S.items.indexOf(it),1);u.items.push(it.kind);u.prev.item=it;say(`${u.name} picks up ${ITEMS[it.kind].a}.`);fx(x,y,ITEMS[it.kind].name,'gold');bark(u,'loot',.8)}}
 function canUndo(u){return !!(u&&u.prev&&(!u.acted||u.prev.afterAct)&&tileAt(u.prev.x,u.prev.y)==='.'&&!unitAt(u.prev.x,u.prev.y))}
@@ -1074,7 +1140,7 @@ const ACTIONS={
    for(const k of [0,-1,1]){const x=t.x+px*k,y=t.y+py*k;if(tileAt(x,y)==='.'&&caltropAt(x,y)<0){S.caltrops.push([x,y]);n++}}
    anim('lob',u,t);say(`${u.name} scatters caltrops across ${n} square${n>1?'s':''}.`);fx(t.x,t.y,'Caltrops','gold')}},
  salts:{name:'Smelling salts',desc:()=>`Bring a fallen comrade beside you back to his feet with a little strength. He can act again next turn. One use.`,
-  targets:u=>S.units.filter(v=>v.side==='hero'&&!v.alive&&v.key!=='C'&&dist(v,u)<=1&&!unitAt(v.x,v.y)).map(v=>({x:v.x,y:v.y,label:'Revive'})),
+  targets:u=>S.units.filter(v=>v.side==='hero'&&!v.alive&&!NPC(v)&&dist(v,u)<=1&&!unitAt(v.x,v.y)).map(v=>({x:v.x,y:v.y,label:'Revive'})),
   exec:(u,t)=>{useItem(u,'salts');const v=S.units.find(w=>w.side==='hero'&&!w.alive&&w.x===t.x&&w.y===t.y);v.alive=true;v.hp=Math.max(3,Math.round(v.maxhp*.3));v.acted=true;v.moved=true;v.guard=false;
    say(`${u.name} waves smelling salts under ${v.name}'s nose. ${v.name} is back on their feet!`);fx(v.x,v.y,'Revived','gold');bark(v,'wind')}},
  oil:{name:'Lantern oil',desc:()=>`Douse a table, crate or cart up to three squares away and set it alight. It burns for two turns, scorching anyone beside it, friend or foe, then falls to ash. One use.`,
@@ -1084,6 +1150,9 @@ const ACTIONS={
  spare:{name:'Spare pistol',desc:()=>`A loaded pistol, picked up off the floor. One heavy shot at anything in clear sight; long shots miss more often. One use.`,
   targets:u=>shots(u,'enemy',7).filter(o=>o.v).map(o=>({x:o.x,y:o.y,label:range(o.n)})),
   exec:(u,t)=>{useItem(u,'spare');anim('shot',u,t);const n=reachShot(u,t);if(!shotHits(n)){say(`${u.name} fires the spare pistol and misses.`);fx(t.x,t.y,'Miss','note');return}const e=unitAt(t.x,t.y);say(`${u.name} fires the spare pistol at ${e.name}.`);hit(e,5,'pistol',u)}},
+ fuse:{name:'Light the fuse',desc:()=>'Set a slow match to the powder keg beside you. It goes up when your turn ends, scorching everyone next to it: light it, then use your move to get clear.',
+  targets:u=>{const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=u.x+dx,y=u.y+dy;if((dx||dy)&&tileAt(x,y)==='K'&&!(S.loose||[]).some(b=>b.c[0]===x&&b.c[1]===y))out.push({x,y,label:'Fuse'})}return out},
+  exec:(u,t)=>{(S.loose=S.loose||[]).push({c:[t.x,t.y],name:'fuse',dmg:0,fuse:true});say(`${u.name} lights the fuse. Run!`);fx(t.x,t.y,'Lit!','boom')}},
  kick:{name:'Kick',desc:()=>`Kick the ${S.fight.prop} beside you. It slides until it meets something, hurting and dazing whoever it hits, and blocks musket fire where it lands.`,
   targets:u=>{const out=[];for(const [dx,dy] of DIRS){const x=u.x+dx,y=u.y+dy;if(tileAt(x,y)!=='T')continue;const o=kickOutcome(u,x,y);if(!o.ok)continue;
     out.push({x,y,label:o.keg?'Boom':o.unit?'Hit':'Slide'})}return out},
@@ -1094,7 +1163,7 @@ const ACTIONS={
 };
 const KIT={duelist:['lunge','guard','kick'],bruiser:['strike','shove','kick'],schemer:['pistol','stab','swap','kick']};
 function actionsFor(u){
-  return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])]].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
+  return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
     const a=ACTIONS[id],targets=a.targets?a.targets(u):null;
     return {id,name:a.name,desc:a.desc(u),targets,enabled:!u.acted&&(targets===null||targets.length>0)};
@@ -1107,10 +1176,12 @@ function doAction(u,id,t){
 const onExit=u=>(S.exits||[]).some(([x,y])=>x===u.x&&y===u.y);
 function checkEnd(){
   if(S.result)return;
-  const g=S.fight.goal||{},mus=heroes().filter(h=>h.key!=='C'),cr=S.units.find(u=>u.key==='C');
+  const g=S.fight.goal||{},mus=heroes().filter(h=>!NPC(h)),cr=S.units.find(u=>u.key==='C');
   if(!mus.length){S.result='lost';return}
   if(g.type==='escort'&&cr&&!cr.alive){S.result='lost';S.why=`${cr.name} has fallen.`;return}
   if(g.type==='escort'&&cr&&cr.alive&&onExit(cr)){S.result='won';say(`${cr.name} is through!`);return}
+  if(g.type==='reach'){const c=mus.find(onExit);if(c){S.result='won';say(`${c.name} is over the top!`);return}}
+  if(g.type==='blast'&&!S.tiles.some(r=>r.includes('K'))){S.result='won';say('The last magazine goes up. Time to be elsewhere!');return}
   if(g.type==='grab'){const c=heroes().find(h=>(h.items||[]).includes('chest')&&onExit(h));if(c){S.result='won';say(`${c.name} carries the chest to safety.`);return}}
   if(!enemies().length){if(g.type==='grab'||g.type==='escort'){if(!S.clear){S.clear=true;say(g.type==='grab'?'The field is clear. Now carry the chest to a green square.':`The field is clear. Now bring ${cr?cr.name:'him'} to a green square.`)}}else S.result='won'}
 }
@@ -1152,6 +1223,7 @@ function aimDir(e){
   return null;
 }
 function enemyAct(e){
+  if(e.type==='ally'){allyAct(e);return}
   if(!e.alive||S.result)return;
   if(e.stunned>0){e.stunned--;say(`${e.name} is dazed.`);fx(e.x,e.y,'Dazed','note');return}
   if(e.blind){e.blind=false;e.aim=null;
@@ -1250,16 +1322,27 @@ function burn(){
   for(const f of (S.fires||[]).slice()){f.turns--;
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const u=unitAt(f.x+dx,f.y+dy);if(u){fx(u.x,u.y,'Burned','note');hit(u,1,'fire')}}
     if(f.turns<=0){S.fires.splice(S.fires.indexOf(f),1);S.tiles[f.y][f.x]='.';say(`The ${S.fight.prop} burns down to ash.`)}}}
-function looseBombs(){for(const b of (S.loose||[]).splice(0)){if(S.result)break;say(`The ${b.name} left on the floor bursts.`);fx(b.c[0],b.c[1],'Boom','boom');
+function looseBombs(){for(const b of (S.loose||[]).splice(0)){if(S.result)break;if(b.fuse){if(tileAt(b.c[0],b.c[1])!=='K')continue;say('The fuse burns down.')}else{say(`The ${b.name} left on the floor bursts.`);fx(b.c[0],b.c[1],'Boom','boom')}
     for(const [x,y] of blast(b.c)){const u=unitAt(x,y);if(u)hit(u,b.dmg,'bomb',{side:'enemy'});if(tileAt(x,y)==='K')explode(x,y,{side:'enemy'})}}checkEnd()}
-function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();looseBombs();for(const h of heroes())h.prev=null;return enemies()}
+function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();looseBombs();for(const h of heroes())h.prev=null;return heroes().filter(h=>h.type==='ally').concat(enemies())}
+// Allied soldiers act for themselves once your turn is over: close with the nearest enemy and strike.
+function allyAct(a){
+  const ts=enemies();if(!ts.length)return;
+  if(!ts.some(t=>adj(t,a)))approach(a,ts);
+  const near=enemies().filter(t=>adj(t,a)).sort((p,q)=>p.hp-q.hp)[0];if(!near)return;
+  anim('melee',a,near);const r=swordRoll(a.dmg);if(r.tag)fx(near.x,near.y,r.tag,'note');
+  if(r.d<=0){say(`${a.name} lunges at ${near.name} and is turned.`);return}
+  say(`${a.name} strikes ${near.name}.`);hit(near,r.d,'sword',a);
+}
 function beginPlayerPhase(){
   S.phase='player';S.turn++;S.heroic=false;
   const g=S.fight.goal||{};
+  if(g.type==='reach'&&S.turn>g.turns){S.result='lost';S.why='The horn sounds from the cliff top. The garrison is waiting, and the climb is lost.';return}
+  if(g.reinforce&&S.turn%g.reinforce.every===0&&S.turn<=g.reinforce.until){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.reinforce.spawn,x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them come up from the lines.')}
   if(g.type==='hold'){if(S.turn>g.turns){S.result='won';say('The line held!');return}
     if(S.turn%2===0){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.spawn||'g',x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them arrive.')}}
   for(const u of S.units)if(u.side==='enemy')u.buckler=true;
-  for(const u of S.units){if(u.side==='hero'){u.moved=false;u.run=false;u.acted=u.key==='C';u.guard=false;u.prev=null}else{u.parry=!u.sneezing;u.sneezing=false}}
+  for(const u of S.units){if(u.side==='hero'){u.moved=false;u.run=false;u.acted=NPC(u);if(u.type==='ally')u.moved=true;u.guard=false;u.prev=null}else{u.parry=!u.sneezing;u.sneezing=false}}
 }
 function finishFight(){
   const r=S.run,notes=[];
@@ -1280,7 +1363,7 @@ function offers(run){
   return out.map(u=>({id:u.id,name:u.name,text:typeof u.text==='function'?u.text(run):u.text}));
 }
 const COST={heroic:3,wind:2};
-function canHeroic(u){return !!(S&&S.phase==='player'&&!S.result&&u&&u.alive&&u.side==='hero'&&u.key!=='C'&&!S.heroic&&u.acted&&S.run.panache>=COST.heroic)}
+function canHeroic(u){return !!(S&&S.phase==='player'&&!S.result&&u&&u.alive&&u.side==='hero'&&!NPC(u)&&!S.heroic&&u.acted&&S.run.panache>=COST.heroic)}
 function canWind(u){return !!(S&&S.phase==='player'&&!S.result&&u&&u.alive&&u.side==='hero'&&!u.winded&&u.hp<u.maxhp&&S.run.panache>=COST.wind)}
 function heroic(u){if(!canHeroic(u))return false;S.run.panache-=COST.heroic;S.heroic=true;u.acted=false;u.moved=false;u.prev=null;
   say(`Heroic moment! ${u.name} goes again.`);fx(u.x,u.y,'Heroic!','gold');bark(u,'heroic');return true}
@@ -1323,7 +1406,7 @@ function importState(d){
   S.units=S.units.map(u=>u.heroKey?run.heroes[u.heroKey]:u);
   return S;
 }
-return {KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
+return {NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
   endPlayerTurn,enemyAct,beginPlayerPhase,lanes,inFormation,finishFight,offers,applyUpgrade,exportState,importState,unitAt,tileAt};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
@@ -1850,8 +1933,8 @@ function buildFigure(o){
     for(const [px,py] of [[0,.775],[0,.555],[-.068,.695],[.068,.695]]){const fl=ball(.013,trim,8,6);fl.position.set(px,py,z+s*.004);f.add(fl)}
     const sk=box(.022,FEM?.22:.12,.008,trim);sk.position.set(0,FEM?.33:.42,s*(FEM?.17:.138)*W);sk.rotation.x=-s*(FEM?.34:.3);f.add(sk);
   }
-  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8'};
-    o.honours.slice(0,6).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
+  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8',casale:'#3a6ea8'};
+    o.honours.slice(0,8).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
       const rs=ball(.0115,pm(HC[id]||'#e9c94a',{roughness:.3}),10,8);rs.scale.z=.45;rs.position.set(x,y,z);f.add(rs);const ct=ball(.0045,brass,6,5);ct.position.set(x,y,z+.005);f.add(ct);
       f.add(box(.008,.02,.003,pm(HC[id]||'#e9c94a')).translateX(x).translateY(y-.016).translateZ(z-.001))})}
   if(o.armour){
@@ -2940,8 +3023,8 @@ function loop(now){
   const fo=unit(inspect)||unit(sel),fob=fo&&G.units.get(fo.id),tx=fob?fob.root.position.x:0,tz=fob?fob.root.position.z:0;
   G.pan=G.pan||new T.Vector3();if(G.panFor!==(fo&&fo.id)){G.panFor=fo&&fo.id;G.pan.set(0,0,0)}
   G.look=G.look||new T.Vector3();G.look.lerp(V3(tx*G.zoom+Math.sin(G.theta)*.35*(1-G.zoom)+G.pan.x,-.6+1.1*G.zoom,tz*G.zoom+Math.cos(G.theta)*.35*(1-G.zoom)+G.pan.z),Math.min(1,dt*6));
-  const ct=Math.abs(Math.cos(G.theta)),st=Math.abs(Math.sin(G.theta)),bk0=Math.max(1,(E.W*ct+E.H*st)/10.4,(E.W*st+E.H*ct)/10.4),tf=Math.tan(.314)*(G.w/G.h||1),hw=Math.min(E.W*ct/2+E.H*st/2+.3,2.9),nd=E.W*st/2+E.H*ct/2;
-  let bk=bk0;for(let i=0;i<20&&hw/Math.hypot(10.4*bk-nd,11.4*bk)>tf;i++)bk+=.04;bk=bk0+(bk-bk0)*(1-G.zoom);
+  const ct=Math.abs(Math.cos(G.theta)),st=Math.abs(Math.sin(G.theta)),bk0=Math.max(1,(E.W*ct+E.H*st)/10.4,(E.W*st+E.H*ct)/10.4),tf=Math.tan(.314)*(G.w/G.h||1),hw=Math.min(E.W*ct/2+E.H*st/2+.3,2.9+Math.max(0,E.W-10)*.6),nd=E.W*st/2+E.H*ct/2;
+  let bk=bk0;for(let i=0;i<(E.W>10?70:20)&&hw/Math.hypot(10.4*bk-nd,11.4*bk)>tf;i++)bk+=.04;bk=bk0+(bk-bk0)*(1-G.zoom);
   const D=(10.4-6.6*G.zoom)*bk*(1-.38*G.tilt),H=(11.4-8.6*G.zoom)*bk*(1+.5*G.tilt);G.cam.position.set(G.look.x+Math.sin(G.theta)*D,G.look.y+.6+H-1.1*G.zoom,G.look.z+Math.cos(G.theta)*D);G.cam.lookAt(G.look);
   for(const [id,o] of G.units){
     if(o.t<1){o.t=Math.min(1,o.t+dt/.3);const e=o.t<.5?2*o.t*o.t:1-Math.pow(-2*o.t+2,2)/2;o.root.position.lerpVectors(o.from,o.to,e);o.root.position.y=Math.sin(o.t*Math.PI)*.2}
@@ -3126,7 +3209,8 @@ const el=(tag,cls,html)=>{const n=document.createElement(tag);if(cls)n.className
 function buildCells(){cellBtns.length=0;$('#cells').innerHTML='';for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++){const b=el('button','');b.type='button';b.addEventListener('click',()=>tap(x,y));$('#cells').appendChild(b);cellBtns.push(b)}}
 buildCells();
 const unit=id=>S&&S.units.find(u=>u.id===id&&u.alive)||null;
-const squad=()=>S.units.filter(v=>v.side==='hero');
+const NPC=E.NPC;
+const squad=()=>S.units.filter(v=>v.side==='hero'&&v.type!=='ally');
 const canAct=v=>!v.acted&&E.actionsFor(v).some(a=>a.enabled);
 const stuck=v=>v.moved&&!v.acted&&!canAct(v);
 const spent=v=>(v.acted||stuck(v))&&(v.moved||!E.reach(v).length);
@@ -3144,6 +3228,7 @@ function status(v){
 }
 const ICON={
  lunge:'<path d="M20.5 3.5L9.5 14.5M7 12l5 5M9.5 14.5l-4 4"/><circle cx="4.6" cy="19.4" r="1.2"/>',guard:'<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/>',
+ fuse:'<path d="M7 10h8v10H7z"/><path d="M11 10c0-3 2-3 3-5"/><path d="M14 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/>',
  kick:'<path d="M8 3h4v8l5 3c2 1 3 2 3 4v2H5v-6l3-3z"/>',strike:'<path d="M18.5 3l2.5 2.5-9.5 9.5-2.5-2.5z"/><path d="M6.5 11.5l6 6M9.2 14.8l-4.2 4.2"/><circle cx="4.4" cy="19.6" r="1.2"/>',
  shove:'<path d="M3 12h12M11 7l5 5-5 5M20 4v16"/>',pistol:'<path d="M3 8h16v4h-8l-2 7H5l1.5-7H3z"/>',
  reload:'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',stab:'<path d="M19 5l-7.5 7.5"/><path d="M19 5l-1 3.5-5.5 5.5-1-1z"/><path d="M9 11l4 4M11 13l-4.5 4.5"/><circle cx="6" cy="18" r="1.1"/>',
@@ -3162,7 +3247,7 @@ function render(){
   const u=unit(sel),playing=S.phase==='player'&&!S.result&&!busy,idle=waiting();
   const tn=$('#turn');
   const gl=S.fight.goal||{};
-  tn.textContent=S.phase==='player'?`Turn ${S.turn}${gl.type==='hold'?' of '+gl.turns:''} · ${idle.length?idle.length+' still to act':'all have acted'}`:advUI().reply;
+  tn.textContent=S.phase==='player'?`Turn ${S.turn}${gl.type==='hold'||gl.type==='reach'?' of '+gl.turns:''} · ${idle.length?idle.length+' still to act':'all have acted'}`:advUI().reply;
   tn.className=S.phase==='player'&&idle.length?'call':'';
   const acts=u?E.actionsFor(u):[],cur=act?acts.find(a=>a.id===act):null;
   sync3D();
@@ -3272,7 +3357,7 @@ async function after(){
   if(S.result){await conclude();return}
   const u=unit(sel);
   // Moved and acted: hand over to the next man in order who still has something to do (his last move can still be undone by tapping him again).
-  if(!u||(u.acted&&spent(u))){const sq=squad().filter(v=>v.key!=='C'),i=Math.max(0,sq.indexOf(u)),order=sq.slice(i+1).concat(sq.slice(0,i+1));
+  if(!u||(u.acted&&spent(u))){const sq=squad().filter(v=>!NPC(v)),i=Math.max(0,sq.indexOf(u)),order=sq.slice(i+1).concat(sq.slice(0,i+1));
     const next=order.find(v=>v.alive&&!spent(v));if(next){await sleep(500);if(busy||S.result||unit(sel)!==u)return;sel=next.id}render()}
 }
 const PACES={brisk:{pre:220,post:650,label:'Brisk'},steady:{pre:450,post:1300,label:'Steady'},leisurely:{pre:700,post:2100,label:'Leisurely'}};
@@ -3284,7 +3369,7 @@ async function enemyPhase(){
   if(waiting().length&&!endWarn){endWarn=true;inspect=null;act=null;render();return}
   endWarn=false;busy=true;act=null;inspect=null;
   G.hurry=false;const pc=PACES[pace];
-  const list=E.endPlayerTurn();render();banner(advUI().move,'foe');await nap(pc.pre);
+  const list=E.endPlayerTurn();render();banner(list.some(e=>e.type==='ally')?'The Guards go in beside you':advUI().move,'foe');await nap(pc.pre);
   for(const e of list){
     if(!e.alive)continue;
     G.actor=e.id;render();await nap(pc.pre);
@@ -3298,7 +3383,7 @@ async function enemyPhase(){
   if(!S.result)E.beginPlayerPhase();
   busy=false;
   if(S.result){await conclude();return}
-  const first=squad().find(v=>v.alive&&v.key!=='C')||squad().find(v=>v.alive);sel=first?first.id:null;
+  const first=squad().find(v=>v.alive&&!NPC(v))||squad().find(v=>v.alive);sel=first?first.id:null;
   render();
 }
 const SCRIPTS={
@@ -3484,7 +3569,7 @@ function welcomeScreen(add,go){
   for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
     ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
     ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
-    ['Six missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes, and then a dragon in the Ardennes and a diamond in the Tower of London.']])
+    ['Seven missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes; then a dragon in the Ardennes, a diamond in the Tower of London, and a war over the Alps.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
   {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
@@ -3548,7 +3633,7 @@ function show(){
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
     recruitCard(add);
-    add('p','','Six commissions. The first four tell one story, from 1625 to 1630, and read best from I to IV; then a tall tale of Gaspard’s, and a night’s work in London. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
+    add('p','','Seven commissions. The first four tell one story, from 1625 to 1630, and read best from I to IV; then a tall tale of Gaspard’s, a night’s work in London, and the King’s war in Italy. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
     const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
@@ -3758,7 +3843,7 @@ function keepRetry(){try{localStorage.setItem('afo-retry',JSON.stringify(run))}c
 function loadRetry(){try{const r=JSON.parse(localStorage.getItem('afo-retry')||'null');return r&&run&&r.node===run.node&&r.adv===run.adv&&r.fight===run.fight?r:null}catch(e){return null}}
 function enterFight(){
   {keepRetry();S=E.startFight(run);screen='play';act=null;inspect=null;endWarn=false;veil.classList.remove('open');
-    const first=squad().find(v=>v.alive&&v.key!=='C')||squad().find(v=>v.alive);sel=first?first.id:null;G.thetaT=G.theta=E.H>E.W+1?(G.w<G.h?0:.16):.42;G.tiltT=G.tilt=0;if(G.pan)G.pan.set(0,0,0);render()}
+    const first=squad().find(v=>v.alive&&!NPC(v))||squad().find(v=>v.alive);sel=first?first.id:null;G.thetaT=G.theta=E.W>10?0:E.H>E.W+1?(G.w<G.h?0:.16):.42;G.tiltT=G.tilt=0;if(G.pan)G.pan.set(0,0,0);render()}
 }
 function journeyScreen(add,go){
   const pro=run.fight===0,J=pro?PROLOGUE[run.adv]:JOURNEY[run.node],a=E.ADVENTURES[run.adv],yn=run.heroes.Y?run.heroes.Y.name:'the recruit';
@@ -3794,6 +3879,7 @@ const FLAIR={
  thrust:['Thrust','Jab','Prod','Spear'],
  guard:['En garde','Parry','Block','Defend','Ward','Riposte','Stand fast','Dodge'],
  pistol:['Pistol','Fire','Shoot','Let fly','Give fire'],
+ fuse:['Light the fuse','Fire the train','Touch it off'],
  kick:['Kick','Boot','Hoof','Punt','Heel'],
  shove:['Shove','Push','Barge','Heave','Shoulder']
 };
@@ -3810,7 +3896,7 @@ function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow',
   if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
 // The recruit's service: what they have done, what they are called for it, and what they carry.
 const DEEDS={letter:"carried the Queen's letter to Calais",silver:"brought the King's silver back from Roncevaux",rochelle:'saved the sea wall at La Rochelle',dupes:"stood at the King's door at Versailles"};
-const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','The Legend of the Company'];
+const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','The Legend of the Company'];
 // ---- Missions V and VI: scenes, travel, maps (2026-12-03) ----
 Object.assign(FOES,{dragonsworn:'Dragon-sworn Knight',crossbow:'Crossbowman',firepriest:'Fire-priest',ashwolf:'Ash Wolf',garin:'Sir Garin the Dragon-sworn',dragon:'The Dragon',watch:'Watchman',cutpurse:'Cutpurse',warder:'Yeoman Warder',lion:'Tower Lion',bess:'Black Bess',blackwood:'Sir Hugh Blackwood',page:'The Royal Page',english:'Trained Band',queen:'The Queen of England'});
 LOOK.queen={dress:true,bare:true,hair:'#2a1c12',tabard:'#2c50bd',cross:'#e9c94a',noCross:true,doublet:'#2c50bd',glove:'#f4f1e8',skin:'#f0d2b8',weapon:'none'};
@@ -3894,6 +3980,89 @@ Object.assign(MAPS,{
    mCompass(26,24)+mCartouche(6,196,104,'The Road to the Tower','Anno 1631')}
 });
 
+// ---- Mission VII: The Road to Casale — looks, lines, scenes, map, stages (2026-12-04) ----
+Object.assign(LOOK,{
+ savoy:{helmet:true,armour:true,plate:'#8a8e98',tabard:'#3a6ea8',cross:'#f4f1e8',sash:'#f4f1e8',doublet:'#2a4a78',breeches:'#22304a',stache:'#3a2a1c',hair:'#3a2a1c',weapon:'broad'},
+ savoyshot:{hat:'#1a1a22',band:'#f4f1e8',plume:'#3a6ea8',plume2:'#f4f1e8',tabard:'#3a6ea8',cross:'#f4f1e8',noCross:true,bandolier:true,doublet:'#d8dce4',breeches:'#22304a',beard:'#4a3424',hair:'#4a3424',weapon:'musket'},
+ alpin:{hat:'#6a5a48',band:'#3a2a1c',noPlume:true,tabard:'#d8d4c8',cross:'#8a8478',noCross:true,cape:'#c8c4b8',sash:'#6a4a2a',doublet:'#8a8478',breeches:'#4a4238',beard:'#2a1c12',hair:'#2a1c12',weapon:'dagger',offhand:true},
+ savoycol:{helmet:true,armour:true,plate:'#c8ccd4',tabard:'#3a6ea8',cross:'#f4f1e8',cape:'#22304a',sash:'#e9c94a',doublet:'#2a4a78',breeches:'#22304a',stache:'#8a8478',goatee:true,hair:'#8a8478',wide:true,weapon:'rapier',offhand:true},
+ gunner:{hat:'#3a3028',band:'#c8402f',noPlume:true,tabard:'#6a4a2a',cross:'#e0b040',noCross:true,sash:'#c8402f',doublet:'#c8a060',breeches:'#3a2a1a',beard:'#1a1410',hair:'#1a1410',weapon:'grenade',bandolier:true},
+ maestre:{helmet:true,armour:true,plate:'#26262c',tabard:'#16161a',cross:'#c8402f',cape:'#8a1622',sash:'#c8402f',doublet:'#22222a',breeches:'#16161a',boot:'#16161a',beard:'#3a3a3a',wide:true,weapon:'broad'},
+ gardes:{hat:'#3a3a44',band:'#b0212e',plume:'#f4f1e8',plume2:'#b0212e',tabard:'#2a4a8a',cross:'#f4f1e8',noCross:true,sash:'#b0212e',doublet:'#8a8e98',breeches:'#b0212e',stache:'#5a4030',hair:'#5a4030',weapon:'broad'},
+ mazarin:{hat:'#16161a',band:'#3a3a40',noPlume:true,tabard:'#1c1c22',cross:'#f4f1e8',noCross:true,cape:'#16161a',doublet:'#f4f1e8',breeches:'#16161a',boot:'#16161a',stache:'#2a1c12',goatee:true,hair:'#2a1c12',weapon:'none'},
+ toiras:{bare:true,armour:true,plate:'#8a8e98',tabard:'#2a4a8a',cross:'#e9c94a',noCross:true,sash:'#f4f1e8',doublet:'#e7dfcc',breeches:'#2a2a3a',beard:'#6a5a48',hair:'#6a5a48',wide:true,weapon:'none'}
+});
+Object.assign(ENEMY_TAG,{savoy:'Savoyard',savoyshot:'Musket',alpin:'Scout',savoycol:'Montjovet',gunner:'Gunner',maestre:'Don Íñigo',gardes:'Guard'});
+WHO.A='#9fb8e8';
+Object.assign(FOES,{savoy:'Savoyard Guard',savoyshot:'Savoyard Musketeer',alpin:'Mountain Scout',savoycol:'The Chevalier de Montjovet',gunner:'Spanish Gunner',maestre:'Don Íñigo de Ayala',gardes:'Sergeant of the French Guards',mazarin:'Signor Mazarini',toiras:'Monsieur de Toiras'});
+Object.assign(LINES,{
+ savoy:{taunt:["Savoia!","The Duke's road is closed!","Back down the mountain, Frenchman!","Hold the wall!","You'll not see Italy this year!","For His Highness!"],hit:["Savoia!","Go home!","That's the toll!"],hurt:["Dio!","They're over the wall!","Close up!"],fall:["The pass... holds...","Tell the Duke...","Too many..."]},
+ savoyshot:{taunt:["Pick the tall one.","Rest it on the log, boys.","They come up in a line. Lovely."],aim:["Steady on the wall...","Fuoco!","That feather.","Now!"],hit:["One for the Duke!","Down he goes!"],hurt:["My hand!","Reload! Reload!"],fall:["Damp match...","Should have run..."]},
+ alpin:{taunt:["Mind the edge, flatlander.","My goats climb better.","It's a long way down.","You're on my mountain."],hit:["Slip!","Careful, now.","That's the mountain's share."],hurt:["Ah! Lucky!","You fight like an avalanche."],fall:["Falling... again...","The goats... who'll..."]},
+ savoycol:{taunt:["Montjovet. Three walls, gentlemen.","His Highness regrets the inconvenience.","I have held this gorge since Christmas.","You have courage. It is not on the list of things I let through."],hit:["First wall.","Savoy sends its compliments.","Mind the step."],hurt:["Well struck, monsieur.","You are spoiling a fine defence.","My good cuirass!"],phase:["Guards! To the colonel!","Second line, to me!"],fall:["The road... is open..."]},
+ gunner:{taunt:["¡A las piezas!","Keep them off the powder!","You are standing in my battery, señor."],throw:["¡Fuego!","Catch!","¡Cuidado!","From Spinola, with compliments!"],hit:["¡Toma!"],hurt:["¡Mi brazo!","Not near the match!"],fall:["The guns... keep the guns...","Madre..."]},
+ maestre:{taunt:["Ayala, maestre de campo. Stand aside.","My orders do not mention envoys.","The tercio has never broken. It will not begin for a paper.","I have waited five months for this battle."],hit:["¡Santiago!","That for your treaty.","Spain does not parley on a field."],hurt:["A scratch on good Milan steel.","¡Cierra España!","You fight well. It changes nothing."],phase:["Picas! To the standard!","Tercio, to me!"],fall:["Then... read it to me..."]},
+ gardes:{hit:["For the King!","Guards, forward!","En avant!"],hurt:["I'm hit! Keep going!","A scratch!","Close the file!"],fall:["Vive le Roi...","Tell the sergeant...","Go on... musketeers..."]}
+});
+Object.assign(SCRIPTS,{
+ gelasse:{intro:[['narr','Below the Pass of Susa. Four in the morning, and colder than the Cardinal\'s opinion of Savoy.'],['G','I was promised Italy. Italy is warm. This is not Italy.'],['L','Italy is behind three walls and a duke.'],['savoy','Halt! Who comes up His Highness\'s road?'],['I','The King of France. He is a little way behind us.']],
+  outro:[['L','Their pickets are down. Two ways up: the road, with the Guards, into the barricades; or a goat path a shepherd swears by.'],['G','Does the goat path have a rail?'],['L','It has a goat.'],['Y','Which did the goat take?'],['L','The goat stayed at the bottom. Draw your own conclusions.']]},
+ goatpath:{intro:[['narr','The goat path. The shepherd has gone home.'],['G','Nobody look left.'],['Y','What is on the left?'],['G','Nothing. That is the difficulty.'],['alpin','Frenchmen on the cliff! Fetch the horn!'],['I','Climb. Do not stop to fence. Climb!']],
+  outro:[['narr','From the cliff top you look down on the backs of three barricades, and a great many men facing the wrong way.'],['L','Gentlemen, we appear to be behind them.'],['I','Then let us be noticed.'],['narr','A shout from above, a volley from below, and the Duke of Savoy\'s walls are suddenly somewhere nobody wishes to stand. By noon the King rides through the gorge.']]},
+ barricades:{intro:[['narr','The barricades of Susa, at first light. The King is on the hill behind you, on a grey horse, where everybody can see him.'],['gardes','Musketeers! Are you coming up with us, or have you come to watch?'],['G','We have come to show you the way.'],['savoycol','Montjovet, colonel to His Highness of Savoy. Three walls, gentlemen. I should turn back at the first.'],['choice']],
+  outro:[['savoycol','Enough. The pass is yours. Tell your King he fights like a sergeant.'],['I','He will take it as praise.'],['narr','By noon the King of France rides through the third barricade. He touches his hat to the Guards; and then, after a moment, to four people in blue who are sitting on a log sharing a sausage.'],['G','He looked at the sausage.'],['L','He looked at us, Gaspard.'],['G','He looked at the sausage.']]},
+ susa:{intro:[['narr','Susa, the same afternoon. The market is still set out; nobody has dared take the cheeses in.'],['L','The white cross on that chest. The Duke\'s own papers, and he has left them behind like a hat.'],['savoy','Nobody touches His Highness\'s baggage!'],['G','We only want to carry it for him.']],
+  outro:[['L','Letters from Madrid. Spain promised Savoy the pass would hold till summer, and that Casale would have fallen by then.'],['I','It has not fallen.'],['L','Not this year.'],['narr','Within the fortnight the Spanish lift the siege of Casale. Everybody goes home and says it is over. It is not over.']]},
+ dora:{intro:[['narr','The bridge on the Dora. The river is doing its best to take it away without help.'],['savoy','Take the bridge! Throw them in the river!'],['G','After you.'],['L','Five minutes, the gunners say.'],['I','Gunners always say five minutes.']],
+  outro:[['narr','The last gun rolls off the far end of the bridge. The gunner captain raises his hat.'],['Y','Was that all of Savoy?'],['L','That was the rearguard. Savoy itself has gone away to think again.'],['narr','Within the fortnight the Spanish lift the siege of Casale. Everybody goes home and says it is over. It is not over.']]},
+ trenches:{intro:[['narr','The siege lines before Casale. Late summer, 1630. A year and a half later, and it was not over.'],['L','Spinola himself is in those lines. Ill, they say, and the worse-tempered for it.'],['I','Three magazines. Light them and leave. We are not here to win a battle.'],['G','I am better at the first part.'],['gunner','¿Quién va? Sentries! To the batteries!']],
+  outro:[['narr','Three columns of fire stand up over the Spanish lines, one after another, and the guns that have beaten on Casale since May fall quiet.'],['narr','On the citadel wall a man with his arm in a sling takes off his hat.'],['toiras','Whoever you are down there: breakfast is on Toiras!'],['G','At last, a general I understand.']]},
+ po:{intro:[['narr','The Po, past midnight. Six barrels of powder and a sergeant who has not stopped whispering since Turin.'],['gardes:The Powder Sergeant','If a spark touches this boat, messieurs, we shall all arrive in Casale at once, and from above.'],['L','Then nobody fires. I include the Spaniards in that.'],['pikeman','¡Alto! A boat on the stakes!'],['G','So much for including the Spaniards.']],
+  outro:[['narr','The water gate opens the width of one boat.'],['toiras','Powder. Six barrels. I had eleven shots left to my name.'],['toiras','Blue tabards. I saw blue tabards on the causeway at Ré, three years ago, doing something foolish.'],['I','That may have been us, monsieur.'],['toiras','Then do it again. Bring me a French army.']]},
+ field:{intro:[['narr','The plain before Casale. Two armies, drums, and a few hundred paces of stubble between them.'],['mazarin','Pace! Pace! Peace, signori! It is signed, it is SIGNED. Would somebody kindly stop that gentleman shooting at me?'],['I','Signor Mazarini? Stay behind us, and keep running.'],['maestre','Ayala, maestre de campo. I have my orders, and they do not mention Italians with papers.'],['choice']],
+  outro:[['narr','Mazarini reaches the Spanish standard with a musket-ball through his hat and the paper over his head.'],['maestre','A truce. Sealed. ...Sound the recall.'],['narr','The drums stop. Along a mile of front two armies lower their weapons and look at one another, somewhat embarrassed.'],['mazarin','I shall remember this, messieurs. I have an excellent memory, and I intend to be somebody.'],['L','I believe him. Be polite to that one.'],['narr','Casale is saved. Toiras marches out with his drums beating, and in France the Cardinal reads the dispatch twice and asks for the name of the young Italian.'],['I','All for one.'],['Y','And one for all.']]}
+});
+Object.assign(PROLOGUE,{
+ casale:['The Alps, March 1629',["The Duke of Mantua has died without a son, and his nearest heir is a Frenchman. Spain will not have a Frenchman in the middle of Italy, and has laid siege to his fortress of Casale, on the Po. The Duke of Savoy, who owns the mountains in between, has been promised a share for keeping the door shut.","So the King of France has done what nobody expected in the dead of winter: he has marched his army to the foot of the Alps and come with it himself, the Cardinal riding beside him. At Susa the road into Italy runs through a gorge, and across the gorge Savoy has built three barricades.","The assault is for dawn. The French Guards will make it. The King's Musketeers have asked, very politely, to go first."]]
+});
+Object.assign(JOURNEY,{
+ goatpath:['The shepherd\'s road',["The shepherd is about eleven and wants a silver écu, in advance. He leads you off the road, round a shoulder of rock, and points straight up.","“My father's goats go up it,” he says. Lucien asks how many come down. The boy considers. “Most.”","Above, the cliff goes grey with the first light. Somewhere over the top of it are the backs of three barricades. Gaspard looks up, then down, then tightens his belt with the air of a man making a will."]],
+ barricades:['Drums in the gorge',["The French Guards form up on the road in the dark, twelve abreast, because that is all the road will hold. Their sergeants walk down the files saying the same four words to every man.","On the slope behind, a group of horsemen: one in a grey cloak whom everybody is careful not to stare at, and beside him a thin figure in a cuirass over red. The King has come to watch his army climb a wall. So has the Cardinal.","A drummer boy of the Guards looks at your tabards. “Musketeers go first?” he says. “That is the custom,” says Isabeau. “It is a new one. We are starting it this morning.”"]],
+ susa:['Into Susa',["Susa is a small grey town with a Roman arch that has seen armies before and is not impressed. The Savoyards have gone through it at a run. The townspeople stand in their doorways and watch the French come in, the way people watch weather.","In the market the stalls are still out. A cheese-seller is trying to work out which king's money to ask for.","Lucien stops. In the middle of the square, on a cart with no mule, is a brass-bound chest with a white cross on a red shield, and around it a number of men who very much wish they had a mule."]],
+ dora:['The road down',["Below Susa the valley opens and the road runs down beside the Dora towards Turin. The King's guns have to go that way, and guns go nowhere without a bridge.","There is one. It is Roman, or looks it: a single arch of stone, twelve feet wide, with the river going under it like something being poured.","The gunners have the first piece half way across when a line of blue coats comes out of the trees on the far bank. “Five minutes,” says the gunner captain, not looking up. “Keep them off my bridge for five minutes.”"]],
+ trenches:['Eighteen months later',["Everybody went home and said it was over. Then the Emperor sent an army over the passes, Mantua was sacked, and Ambrogio Spinola, who took Breda, sat down in front of Casale with the patience he was famous for.","Inside the citadel, with a garrison that shrinks by the week, is Monsieur de Toiras, who held the Île de Ré against the English and does not know how to give up a wall. A French army is coming. It is slow.","So four people have come ahead of it, in borrowed Spanish cloaks, through the saps at night. The batteries are lit by their own matches. You can count three magazines, and a great many pikes."]],
+ po:['Eighteen months later',["Everybody went home and said it was over. Then the Emperor sent an army over the passes, Mantua was sacked, and Ambrogio Spinola, who took Breda, sat down in front of Casale with the patience he was famous for.","Inside the citadel is Monsieur de Toiras, who held the Île de Ré against the English and does not know how to give up a wall. What he does know is that a fortress without powder is a large stone box.","There is powder at Turin, and a boat, and a sergeant of the Guards who volunteered before he was told what for. The river is low. The Spanish have staked it."]],
+ field:['The twenty-sixth of October',["The relieving army has come down out of the hills at last. The Spanish have left their trenches and drawn up across the plain to meet it. It is a fine dry morning, which generals like.","Somewhere between Vienna and Madrid a truce has been agreed, and nobody on this field has been told except one young captain in the Pope's service, who has ridden all night with it. He is twenty-eight. His name is Giulio Mazarini.","The French drums beat the advance. The Spanish matches are lit. And out of the Spanish lines, at a gallop, comes a single horseman waving a paper, straight into the space where the two volleys are about to meet."]]
+});
+Object.assign(ADVUI,{
+ casale:{move:'The enemy moves',reply:'The enemy replies',routeEy:'the road to Casale',routeP:'Two ways on, and an army behind you that will take whichever one you open.',
+  lostEy:'The road is shut',lostP:'The pass holds, or Casale falls. Either way Spain keeps the door of Italy.',
+  wonEy:'Casale · the twenty-seventh of October, 1630',wonH:'The drums of Casale',wonP:'Casale is relieved without a battle. Toiras marches out with his colours flying, the armies go home, and a young Italian named Mazarini has made his name in a single morning.',
+  thread:'Lucien has written the name down: Giulio Mazarini. In a dozen years he will be a cardinal and First Minister of France, and he will remember four blue tabards.',
+  prizes:[{t:'A Sprig of Alpine Pine',s:'Present at Susa',c1:'#3f8a4f',c2:'#f4f1e8'},{t:'A Ball from Mazarini’s Hat',s:'Present at Casale',c1:'#8a8e98',c2:'#16161a'},{t:'The Ribbon of the Truce',s:'Peacemaker of Casale',c1:'#f4f1e8',c2:'#3a6ea8'}]}
+});
+MAPS.casale={pos:{gelasse:[34,118,'The picket','b'],goatpath:[76,64,'The goat path','t'],barricades:[84,168,'The barricades','b'],susa:[132,88,'Susa','t'],dora:[140,156,'The Dora bridge','b'],trenches:[214,68,'The batteries','t'],po:[218,164,'The Po','b'],field:[266,114,'Casale','t']},
+  deco:()=>mPeaks(8,60,5,5)+mPeaks(6,196,4,11)+mPeaks(30,22,4,3)+mRiver('M96 120C120 130 150 128 176 124S230 140 258 126S290 120 300 124','Po',196,140,4)+mRiver('M60 96C80 104 110 112 140 122','Dora',92,98,18)+
+   mTown(176,118,'Turin','r')+mTrees(110,196,6,6,30)+mTrees(246,196,6,14,30)+mTrees(160,30,6,21,30)+mHills(250,40,3,8)+mHills(170,196,2,17)+mVines(262,150,2)+
+   mCompass(276,24)+mCartouche(96,196,108,'The Road to Casale','Anno 1629–1630')};
+DEEDS.casale='forced the pass of Susa and stopped the battle of Casale';
+SNOW.add('gelasse');SNOW.add('goatpath');SNOW.add('barricades');
+PROPS.sledge=function(g,r){const wd=mat('#6a4a2a'),dk=mat('#3a2616');for(const s of [-1,1]){g.add(box(.05,.06,.86,dk).at(s*.24,.03,0));const cv=box(.05,.2,.05,dk);cv.position.set(s*.24,.12,.42);cv.rotation.x=-.6;g.add(cv);for(const z of [-.25,.2])g.add(box(.04,.2,.04,wd).at(s*.24,.15,z))}
+  g.add(box(.56,.04,.74,wd).at(0,.26,-.02));const ld=ball(.26,mat('#b8a070'),8,6);ld.scale.set(1,.6,1.2);ld.position.set(0,.42,-.05);g.add(ld);for(const z of [-.2,.15]){const rp=box(.6,.015,.03,mat('#d8c8a0'));rp.position.set(0,.5,z);g.add(rp)}
+  const sn=ball(.2,mat('#f4f6fa'),7,5);sn.scale.set(1.2,.3,1.4);sn.position.set(0,.58,-.05);g.add(sn)};
+PROPS.barricade=function(g,r){const c=['#6a4a2a','#7a5632','#5a3e22'];for(let i=0;i<3;i++){const l=cyl(.11,.12,.92,mat(c[i]),8);l.rotation.z=Math.PI/2;l.position.set((r()-.5)*.04,.12+i*.21,(i%2?.05:-.05));g.add(l);for(const sx of [-.46,.46]){const e=cyl(.1,.1,.01,mat('#c8a878'),8);e.rotation.z=Math.PI/2;e.position.set(sx,.12+i*.21,l.position.z);g.add(e)}}
+  for(const x of [-.3,.3]){const st=cyl(.04,.05,.9,mat('#4a3018'),5);st.position.set(x,.42,.2);st.rotation.x=-.5;g.add(st);g.add(cone(.04,.14,mat('#4a3018'),5).at(x,.86,.44).rotateX(-.5))}
+  const sn=ball(.3,mat('#f4f6fa'),7,5);sn.scale.set(1.5,.2,.5);sn.position.set(0,.72,0);g.add(sn)};
+Object.assign(STAGE,{
+ gelasse:{sky:'night',T:'sledge',H:['menhir','*'],back:['mountains'],k:{bg:'#1a2238',hemi:['#b8c8f0','#2a3048',.6]}},
+ goatpath:{sky:'dawn',T:'sledge',H:['stalag','*'],back:['mountains']},
+ barricades:{sky:'snowdusk',T:'barricade',H:['palis','*'],back:['mountains','castle']},
+ susa:{sky:'noon',tint:'#e8dcc0',stone:'#b8a890',H:['stall','well','stall'],back:['mountains','church']},
+ dora:{sky:'overcast',tint:'#b8c0c0',H:['*','sacks'],back:['mountains','city']},
+ trenches:{sky:'night',tint:'#b8a888',H:['gabion','cannon','gabion'],back:['ramparts','castle'],k:{ground:'#3a3226',point:['#ff9a4a',.8,11]}},
+ po:{sky:'night',tint:'#8a98a8',H:['boatup','*'],back:['castle'],k:{bg:'#0e1626'}},
+ field:{sky:'autumn',tint:'#e0d0a0',H:['gabion','hay','cannon'],back:['castle','ramparts'],k:{ground:'#6a6a3a'}}
+});
 const doneList=()=>Object.keys(E.ADVENTURES).filter(k=>((meta().done)||{})[k]);
 const recruitTitle=()=>TITLES[Math.min(TITLES.length-1,doneList().length)];
 const keptIds=()=>doneList().map(k=>E.KEEPSAKES[k].id);
@@ -3932,7 +4101,7 @@ $('#undo').addEventListener('click',()=>{const u=unit(sel);if(u&&!busy){E.undoMo
 $('#rules').addEventListener('click',()=>{if(screen==='play'&&!busy){screen='rules';show()}});
 $('#spin').addEventListener('click',()=>{G.thetaT+=Math.PI/2});
 $('#zoom').addEventListener('click',()=>setZoom(G.zoomT>.5?0:1));
-function tabHero(dir){if(screen!=='play'||!S||busy)return;const all=squad().filter(v=>v.alive&&v.key!=='C');if(!all.length)return;
+function tabHero(dir){if(screen!=='play'||!S||busy)return;const all=squad().filter(v=>v.alive&&!NPC(v));if(!all.length)return;
   const todo=all.filter(v=>!spent(v)),list=todo.length?todo:all,i=list.findIndex(v=>v.id===sel);
   const v=list[((i<0?(dir>0?-1:0):i)+dir+list.length)%list.length];sel=v.id;act=null;inspect=null;inspectItem=null;endWarn=false;render()}
 $('#next').addEventListener('click',()=>tabHero(1));
