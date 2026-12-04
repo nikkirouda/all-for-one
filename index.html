@@ -2584,7 +2584,7 @@ function buildScene(kind){
   if(G.kind===kind&&G.world)return;
   G.kind=kind;G.wait=2;$('#loading').hidden=false;HX=E.W/2;HZ=E.H/2;OX=HX-.5;OZ=HZ-.5;
   if(G.world)G.scene.remove(G.world);
-  for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.emberFx=null;G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
+  for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.emberFx=null;G.slides=[];G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
   for(const b of G.bubbles||[])b.el.remove();G.bubbles=[];G.items=new Map();
   const ST=stageOf(),K=Object.assign({},KIND[kind==='road'&&FOREST.has(G.node)?'forest':kind==='road'&&SNOW.has(G.node)?'pass':kind],SKY[ST.sky]||{},ST.k||{}),w=G.world=new T.Group();G.scene.add(w);
   G.scene.background=new T.Color(K.bg);G.scene.fog=new T.Fog(K.bg,K.fog[0],K.fog[1]);
@@ -2617,6 +2617,11 @@ function sync3D(){
   if(!G.ok||!S)return;
   if(G.S!==S){G.S=S;G.kind=null;G.seed=S.seed||1+Math.floor(Math.random()*1e6)}
   G.node=S.run.node;buildScene(kindOf(S.fight));
+  {// furniture that was kicked or shoved keeps its own model and slides to the new square, instead of being rebuilt as a different one
+    const gone=[],fresh=[];for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++){const t=S.tiles[y][x],p=G.props.get(x+','+y);if(p&&p.t==='T'&&t!=='T')gone.push([x,y]);else if(t==='T'&&!p)fresh.push([x,y])}
+    for(const [nx,ny] of fresh){if(!gone.length)break;let bi=-1,bd=1e9;gone.forEach(([gx,gy],i)=>{if(gx!==nx&&gy!==ny)return;const d=Math.abs(gx-nx)+Math.abs(gy-ny);if(d<bd){bd=d;bi=i}});if(bi<0)continue;
+      const [gx,gy]=gone.splice(bi,1)[0],p=G.props.get(gx+','+gy);G.props.delete(gx+','+gy);G.props.set(nx+','+ny,p);
+      p.obj.userData.slide={fx:p.obj.position.x,fz:p.obj.position.z,tx:nx-OX,tz:ny-OZ,t:0};(G.slides=G.slides||[]).push(p.obj)}}
   for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++){
     const t=S.tiles[y][x],k=x+','+y,p=G.props.get(k);
     if(t==='.'){if(p){burstAt(x,y,'#8a6a3e',10,1.6,.06,2);G.world.remove(p.obj);G.props.delete(k)}continue}
@@ -2979,6 +2984,7 @@ function loop(now){
   for(const o of (G.items?G.items.values():[])){o.userData.spin&&(o.userData.spin.rotation.y=time*2,o.userData.spin.position.y=.42+Math.sin(time*3)*.05);o.userData.bob&&(o.userData.bob.position.y=1.75+Math.sin(time*2.5)*.08,o.userData.bob.rotation.y=time*1.5)}
   if(G.exitMat)G.exitMat.opacity=.3+.25*Math.sin(time*3);
   const p=.5+.5*Math.sin(time*6);G.tgtMat.opacity=.55+.4*p;G.fillMat.opacity=.1+.18*p;G.reachRingMat.opacity=.25+.2*p;
+  if(G.slides&&G.slides.length)G.slides=G.slides.filter(o=>{const q=o.userData.slide;q.t=Math.min(1,q.t+dt/.28);const e=1-(1-q.t)*(1-q.t);o.position.x=q.fx+(q.tx-q.fx)*e;o.position.z=q.fz+(q.tz-q.fz)*e;return q.t<1});
   for(const f of G.flames){f.scale.x=f.scale.z=1+Math.sin(time*13+f.id)*.15;f.scale.y=1.5+Math.sin(time*9+f.id*2)*.3}
   for(const w of G.walls||[]){const f=w.n.x*Math.sin(G.theta)+w.n.z*Math.cos(G.theta),tg=f>.35?.2:1;w.s+=(tg-w.s)*Math.min(1,dt*6);w.g.scale.y=w.s}
   for(const f of G.fire||[]){f.scale.y=1+Math.sin(time*11+f.id)*.28;f.scale.x=f.scale.z=1+Math.sin(time*7+f.id)*.1}
