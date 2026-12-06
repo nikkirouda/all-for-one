@@ -804,6 +804,62 @@ Object.assign(ADVENTURES,{
  casale:{title:'The Road to Casale',part:'VII',year:'1629–30',scale:1.4,extra:0,grunt:'1',start:'gelasse',pitch:'The King is going to war in Italy, over the Alps in the snow. Force the pass at Susa beside the French Guards, then save the fortress of Casale from the greatest general in Europe.',foes:'The Duke of Savoy\'s guards, musketeers and mountain scouts, Spanish pikes and gunners, the Chevalier de Montjovet and Don Íñigo de Ayala.'}
 });
 KEEPSAKES.casale={id:'flask',name:"Toiras's Powder Flask",text:'Your own musketeer begins every mission with a grenade.'};
+// ---- Mission VIII: The Lion of the North, 1631 ----
+const SWEDES={look:'swede',pike:'swedepike',title:'Swedish Army · fights at your side',names:['Lars','Nils','Anders','Erik','Olof','Per','Sven','Johan'],rank:'Soldier',pikeRank:'Pikeman'};
+Object.assign(NODES,{
+ mainz:{title:'The Ferry at Mainz',place:'The Rhine at Mainz',kind:'docks',prop:'crate',edge:'Rhine',next:['spessart','fulda'],
+  pitch:'Four musketeers, one wagon, and more French gold than any of them will see again, bound for the King of Sweden.',
+  intro:"January, 1631. The Rhine ferry at Mainz, and the Emperor's toll-men on the landing stage with a list of contraband that somehow includes your wagon. Behind them, two horsemen in sheepskin with long carbines and no interest in lists.",
+  map:["0..6...0.","..#...#..",".8..T..8.","....K....","#..T.....","....*..#.",".........","..IGLY..."]},
+ spessart:{title:'The Spessart',place:'The Spessart forest',kind:'road',prop:'cart',next:['oder','barwalde'],
+  pitch:'The short way east, through a forest the Croats have made their own.',boon:{panache:1,text:'A charcoal-burner points out the Croats\' trail: +1 Panache.'},
+  intro:"Snow among the oaks, and the road a white ribbon with hoofprints on it, going both ways. The Emperor's Croat light horse ride where they please and take what they like. Today they like wagons.",
+  map:["8..0#...8.","..#....#..","....6.....",".T.....#..","...#..8...","..*....T..","..........","...IGLY..."]},
+ fulda:{goal:{type:'hold',turns:5,spawn:'0',text:'The recruiting party wants your wagon and your boots. Hold the inn for five turns, until the snow eases and the road opens.'},
+  title:'The Inn at Fulda',place:'Fulda',kind:'tavern',prop:'table',next:['oder','barwalde'],
+  pitch:'A night\'s shelter at a posting inn, shared, it turns out, with an Imperial recruiting party that pays in irons.',boon:{heal:3,text:'Hot soup and a fire: everyone mends a little.'},
+  intro:"The Golden Lamb at Fulda, snowed in. The recruiting sergeant has his eye on Gaspard, his men have their eye on the wagon, and everyone has an eye on the door.",
+  map:["0..T..0.","........",".T..0.T.","...K....","........","#.*..T.#","........","..IGLY.."]},
+ oder:{goal:{type:'escort',who:'The Gold Wagon',look:'goldwagon',heavy:true,lost:'The gold wagon has gone through the ice, and France\'s promise with it.',text:'Get the gold wagon across the frozen Oder to a green square. It is far too heavy for thin ice: never leave it on a dark square. Anyone left standing on thin ice cracks it; a cracked square breaks.'},
+  title:'The Frozen Oder',place:'The Oder, near Bärwalde',kind:'road',prop:'sledge',next:['magdeburg','werben'],
+  pitch:'The bridges are watched. The river is frozen, mostly. Take the gold straight across.',boon:{panache:1,text:'A fisherman shows you where the ice is thick: +1 Panache.'},
+  intro:"The Oder in January, white from bank to bank. The thick ice is pale and opaque; the thin ice is dark, and you can see the river moving under it. On the far bank, the Emperor's men have seen the wagon.",
+  map:["6..E.E..6",".8..0..8.","-..---..-","--.-.--.-","-...-...-","--.---.--","-..-.-..-","#.......#",".*.IGLY..","....C...."]},
+ barwalde:{goal:{type:'grab',text:'The Emperor\'s agent has stolen the signed treaty. Take it back and carry it to a green square before he gets it out of the castle.'},
+  title:'The Castle at Bärwalde',place:'Bärwalde, in the Neumark',kind:'court',prop:'barrow',ally:SWEDES,next:['magdeburg','werben'],
+  pitch:'The treaty is signed at Bärwalde on the twenty-third of January. By the twenty-fourth, someone has stolen it.',boon:{heal:2,text:'Swedish beer, which Gaspard approves of: everyone mends a little.'},
+  intro:"The Swedish headquarters in a borrowed castle. The treaty was signed this morning, two copies, sealed. One is in Monsieur de Charnacé's coat. The other is in a leather case in the hands of a quiet man in black who was, until an hour ago, a secretary.",
+  map:["0..P$...0","..#...#..",".6..T..6.","....0....","#.T...T.#","....K....","..J...J..","E..*....E","E..IGLY.E"]},
+ magdeburg:{goal:{type:'escort',who:'Frau Grete and the children',look:'grete',spread:2,lost:'The fire has taken the street, and the family with it.',text:'Magdeburg is burning. Get Frau Grete and her children to a green square at the river gate. The fire spreads every turn; anyone standing in it when your turn ends is burned.'},
+  title:'The Burning of Magdeburg',place:'Magdeburg, 20 May 1631',kind:'court',prop:'barrow',next:['breitenfeld'],
+  pitch:'Tilly\'s army has stormed Magdeburg and the city is on fire. You are too late to save it. You are not too late for one street.',boon:{heal:2,text:'A cellar full of water: everyone mends a little.'},
+  intro:"The twentieth of May, 1631. Tilly's army is in Magdeburg and nobody is in command of it. Smoke fills the streets from roof to roof. A woman with three children is trying to reach the river gate, and between her and it are the fire, and men who have stopped being soldiers.",
+  map:["..E..E..","^..#...^",".8..0...","..T..^..","#...8..#","..^...T.",".0..*...","..#..^..",".IGLY...","...C...."]},
+ werben:{goal:{type:'hold',turns:6,spawn:'7',breach:true,text:'Tilly is attacking the Swedish camp at Werben. Hold for six turns, and let nobody through: if one of his soldiers reaches the gold squares inside the camp, the camp is lost. A soldier with a musketeer or a Swede beside him stops to fight, so plug the gaps in the earthworks. His cuirassiers charge in straight lines, shown in red: get out of the way, or stand en garde and break the charge. Swedish pikes break it too.'},
+  title:'The Camp at Werben',place:'Werben, on the Elbe',kind:'road',prop:'gabion',ally:SWEDES,next:['breitenfeld'],
+  pitch:'The King of Sweden has dug in on the Elbe, and Tilly means to dig him out.',boon:{panache:1,text:'King Gustavus himself thanks you for the gold: +1 Panache.'},
+  intro:"August, 1631. A camp of earth and timber in a bend of the Elbe, and the Swedish guns on the walls. Tilly's army has come up out of the summer haze. His heavy horse are forming in front of the gap where the wagons go in and out.",
+  map:[".9..6.6..9.","...7...7...","..0.....0..","..#.....#..","TT.TT.TT.TT","...........",".J..U.U..J.","...IGLY*...","..=======.."]},
+ breitenfeld:{goal:{type:'hold',turns:6,spawn:'0',breach:true,text:'The Saxons have broken and run. Hold the gap they left for six turns, until the Swedish second line can wheel round to close it. If any Imperial soldier reaches the gold squares behind you, the battle is lost. A soldier with someone of yours beside him stops to fight. Cavalry charge in straight lines: dodge them, or break them.'},
+  title:'The Field of Breitenfeld',place:'Breitenfeld, near Leipzig',kind:'road',prop:'cart',ally:SWEDES,boss:true,
+  pitch:'Tilly and Gustavus, face to face at last, on a dusty plain north of Leipzig.',
+  parley:[{text:'Isabeau rides out to salute Pappenheim',eff:{panache:2},reply:[['pappenheim','A Frenchwoman in a Swedish battle. The world is upside down. I shall set it right.'],['narr','+2 Panache.']]},{text:'Gaspard asks the Swedish pikes to close up beside him',cost:3,eff:{remove:2},reply:[['swede','Ja! Shoulder to shoulder, Frenchman!'],['narr','The Swedish front rank surges; two of the enemy go down before the fight is joined.']]},{text:'Lucien has the Swedish guns fire early',eff:{ambush:true},reply:[['pappenheim','What? Their guns are ready already? Steady, steady!'],['narr','The Imperial front rank is caught in the open. The enemy starts the fight dazed.']]}],
+  intro:"The seventeenth of September, 1631. The Saxon army on the Swedish left has broken at the first charge and is streaming away towards Eilenburg. Where it stood there is now a hole in the line, and the whole of Tilly's right is wheeling into it. In front of them all rides a big man in black armour with a scarred face: Pappenheim. Four French musketeers and a few Swedish files are all that stand in the gap.",
+  map:["6...9.W.9...6","..7.......7..",".0...7.7...0.","..#.......#..","......K......","....T...T....",".............",".U..J...J..U.","....IGLY.....","J...........J","...=======..."]}
+});
+Object.assign(ENEMY,{
+ '0':{type:'guard',look:'impguard',name:'Imperial Soldier',role:'Sword and buff coat',maxhp:7,mv:2,dmg:2,info:'A soldier of the Emperor. More dangerous when a comrade presses the same musketeer.'},
+ '6':{type:'marksman',look:'impshot',name:'Imperial Musketeer',role:'Musket',maxhp:6,mv:2,dmg:3,info:'Shoots at once down a straight line. The ball strikes the first body in its path, friend or foe, and long shots may miss. He must spend the next turn reloading.'},
+ '7':{type:'pikeman',look:'imppike',name:'Imperial Pikeman',role:'Pike',maxhp:8,mv:2,dmg:3,info:'Strikes from two squares away, over a man\'s shoulder. Hard to close with; easier to outflank.'},
+ '8':{type:'cutthroat',look:'croat',name:'Croat Horseman',role:'Light horse',maxhp:5,mv:4,dmg:2,info:'Imperial light horse: fast, and he goes for whoever is weakest or alone.'},
+ '9':{type:'cavalry',look:'cuirassier',name:'Cuirassier',role:'Heavy horse',maxhp:9,mv:2,dmg:3,info:'Heavy cavalry. He marks a line in red, then next turn charges down it, riding over everyone in his path. Get out of the line, or stand en garde in it: a musketeer en garde, or a pikeman, breaks the charge and hurts him.'},
+ W:{type:'cavalry',chief:true,look:'pappenheim',spawn:'9',name:'Count Pappenheim',role:'General of horse',maxhp:16,mv:2,dmg:3,info:'He charges like his cuirassiers, down a line he marks in red, and his armour blunts every blow by one. Wounded, he calls up more horse. Beaten, he is carried from the field.'},
+ P:{type:'spy',look:'agent',name:'Doctor Stralenberg',role:'The Emperor\'s agent',maxhp:11,mv:3,dmg:3,info:'A clever man with a pistol and a sword-cane. He keeps his distance and shoots; corner him and he fights. Beaten, he slips away.'}
+});
+Object.assign(ADVENTURES,{
+ north:{title:'The Lion of the North',part:'VIII',year:'1631',scale:1.55,extra:0,grunt:'0',start:'mainz',pitch:'France will pay the King of Sweden to fight the Emperor, and somebody has to carry the money. Take the gold across Germany in winter, then stand with the Lion of the North at Breitenfeld.',foes:'Imperial soldiers, musketeers and pikes, Croat light horse, cuirassiers, the Emperor\'s agent and Count Pappenheim.'}
+});
+KEEPSAKES.north={id:'cloak',name:'A Swedish Riding Cloak',text:'Your own musketeer begins every mission with a heavy cloak.'};
 const keeps=(run,id)=>(run.keeps||[]).includes(id);
 let KEEPTAX=.02; // each keepsake held makes the enemy this much tougher, so the odds stay where they were
 function newRun(custom,adv,diff,kept){
@@ -816,6 +872,7 @@ function newRun(custom,adv,diff,kept){
   if(keeps(run,'ribbon'))run.panache=1;
   if(heroes.Y&&keeps(run,'scale')){heroes.Y.maxhp+=2;heroes.Y.hp+=2}
   if(heroes.Y&&keeps(run,'key'))heroes.Y.items=['rope'];
+  if(heroes.Y&&keeps(run,'cloak'))heroes.Y.items=(heroes.Y.items||[]).concat('cloak');
   if(heroes.Y&&keeps(run,'flask'))heroes.Y.items=(heroes.Y.items||[]).concat('grenade');
   run.royal=custom&&custom.look&&custom.look.fem?'prince':'princess';
   if(heroes.Y)applyBackground(heroes.Y,run);
@@ -850,10 +907,10 @@ function teamPower(run){let off=0,hp=0;for(const h of Object.values(run.heroes))
 // Enemies grow with the company (toughness with its striking power, bite with its staying power), each difficulty by its own measure.
 function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'],A=ADVENTURES[run.adv]||{},b=run.base||teamPower(run),t=teamPower(run),ro=t.off/b.off,rh=t.hp/b.hp;
   e.maxhp=Math.max(2,Math.round(e.maxhp*D.hp*(A.scale||1)*(1+KEEPTAX*(run.keeps||[]).length)*Math.pow(ro,D.pace)*(1+D.ramp*ch)));e.dmg=Math.max(1,e.dmg+D.dmg+Math.floor((rh-1)*D.bite+1e-9));e.hp=e.maxhp}
-function mk(c,x,y,stun){const e=Object.assign({side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
+function mk(c,x,y,stun){S.raidN=(S.raidN|0)+1;const e=Object.assign({raider:S.raidN%(S.run.diff==='squire'?4:2)===0},{side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
 function startFight(run){
   const f=fightInfo(run);
-  S={run,fight:f,tiles:[],units:[],items:[],exits:[],caltrops:[],fires:[],embers:[],anims:[],phase:'player',turn:1,fightPanache:0,log:[],fx:[],barks:[],result:null};
+  S={run,fight:f,tiles:[],units:[],items:[],exits:[],caltrops:[],fires:[],embers:[],blaze:[],ice:{},gap:{},anims:[],phase:'player',turn:1,fightPanache:0,log:[],fx:[],barks:[],result:null};
   const pool=ITEMPOOL[f.kind]||ITEMPOOL.tavern,ch=run.fight;
   let n=0;H=f.map.length;W=f.map[0].length;
   f.map.forEach((row,y)=>{
@@ -863,7 +920,11 @@ function startFight(run){
       else if(c==='E'){S.exits.push([x,y]);line.push('.')}
       else if(c==='$'){S.items.push({x,y,kind:'chest'});line.push('.')}
       else if(c==='C'){const g=f.goal||{};S.units.push({side:'hero',id:'hC',key:'C',type:'courier',name:fillR(g.who||'The Courier',run),role:'Under your protection',look:g.look||null,maxhp:14,hp:14,mv:2,x,y,alive:true,kit:[],items:[],acted:true,moved:false});line.push('.')}
-      else if(c==='J'){const k=S.units.filter(u=>u.type==='ally').length;S.units.push({side:'hero',id:'hA'+k,key:'A',type:'ally',name:'Guardsman '+ALLYNAMES[k%ALLYNAMES.length],role:'French Guards · fights at your side',look:'gardes',maxhp:7,hp:7,mv:2,dmg:2,x,y,alive:true,kit:[],items:[],acted:true,moved:true});line.push('.')}
+      else if(c==='J'||c==='U'){const A=f.ally||{look:'gardes',pike:'gardes',title:'French Guards · fights at your side',names:ALLYNAMES,rank:'Guardsman',pikeRank:'Guardsman'},k=S.units.filter(u=>u.type==='ally').length,pk=c==='U';
+        S.units.push({side:'hero',id:'hA'+k,key:'A',type:'ally',pike:pk,name:(pk?A.pikeRank:A.rank)+' '+A.names[k%A.names.length],role:A.title,look:pk?A.pike:A.look,maxhp:pk?8:7,hp:pk?8:7,mv:2,dmg:2,x,y,alive:true,kit:[],items:[],acted:true,moved:true});line.push('.')}
+      else if(c==='='){(S.gap=S.gap||{})[x+','+y]=1;line.push('.')}
+      else if(c==='-'){(S.ice=S.ice||{})[x+','+y]=0;line.push('.')}
+      else if(c==='^'){(S.blaze=S.blaze||[]).push({x,y});line.push('.')}
       else if(c==='*'){const k=rollItem(pool,run.lastItem);run.lastItem=k;S.items.push({x,y,kind:k});line.push('.')}
       else if(c==='R'&&f.rival==='optional'&&!run.rivalFled)line.push('.');
       else if(f.absent&&f.absent[c]&&run.path.includes(f.absent[c]))line.push('.');
@@ -876,9 +937,10 @@ function startFight(run){
     });
     S.tiles.push(line);
   });
+  {let k=0;for(const u of S.units)if(u.side==='enemy'&&['guard','pikeman','cutthroat'].includes(u.type))u.raider=(k++)%(S.run.diff==='squire'?4:2)===0}
   S.seed=1+Math.floor(Math.random()*1e6);S.low={};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(S.tiles[y][x]==='#'){const v=rngE(S.seed+x*131+y*17+13)();if((f.kind==='docks'&&v>=.3&&v<.55)||(f.kind==='road'&&v>=.55&&v<.75))S.low[x+','+y]=1}
-  const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound','dragon'].includes(u.type));
+  const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound','dragon','cavalry'].includes(u.type));
   if(ch>=2&&grunts.length){const v=grunts.reduce((a,b)=>b.maxhp>a.maxhp?b:a);v.vet=true;v.name='Veteran '+v.name;v.maxhp+=3;v.hp=v.maxhp}
   const md=run.mods||{};run.mods=null;
   const minor=()=>S.units.filter(u=>u.side==='enemy'&&u.alive&&!['rival','spy','boss','widow','don'].includes(u.type));
@@ -898,7 +960,7 @@ function startFight(run){
 
 function hit(t,n,cause,by){
   if(!t.alive||n<=0)return false;
-  if(t.type==='boss'||t.type==='dragon')n=Math.max(1,n-1);
+  if(t.type==='boss'||t.type==='dragon'||t.chief)n=Math.max(1,n-1);
   if(t.type==='duelista'&&t.buckler&&['pistol','musket','knife'].includes(cause)){t.buckler=false;say(`${t.name} turns the shot on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
   t.hp-=n;fx(t.x,t.y,'-'+n,'dmg');
   if(t.type==='rival'&&S.fight.rivalFlees&&t.hp>0&&t.hp<=6){
@@ -911,7 +973,8 @@ function hit(t,n,cause,by){
     if(t.bomb){(S.loose=S.loose||[]).push({c:t.bomb,dmg:t.dmg,name:t.type==='grenadier'&&t.look==='petardier'?'petard':'grenade'});t.bomb=null}
     if(t.side==='enemy'){
       // Madame de Sorel lives to scheme another day: beaten, she runs (except where the story ends her road).
-      if(t.type==='spy'&&!['mill','lodge'].includes(S.run.node)){t.fled=true;say(`${t.name} breaks away and flees.`);bark(t,'flee')}
+      if(t.chief){t.fled=true;say(`${t.name}, bleeding, is carried from the field by his troopers.`);bark(t,'fall');panache(4,'Pappenheim is driven off',t.x,t.y)}
+      else if(t.type==='spy'&&!['mill','lodge'].includes(S.run.node)){t.fled=true;say(`${t.name} breaks away and flees.`);bark(t,'flee')}
       else{say(`${t.name} falls.`);bark(t,'fall',.45)}bark(by&&by.side==='hero'?by:null,'kill',.6);
       if(t.type==='rival'){S.run.rivalSlain=(S.run.rivalSlain|0)+1;S.run.rivalFled=false;panache(2,'the rival is beaten',t.x,t.y)}
       if(t.type==='spy')panache(2,t.fled?'the spymistress is routed':'the spymistress is taken',t.x,t.y);
@@ -930,6 +993,8 @@ function hit(t,n,cause,by){
     if(t.spawn||!S.noHounds){let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'w',x,y,1);fx(x,y,t.spawn?'Reinforcements':'Hounds!','note');n2++}}}}
   if(t.type==='dragon'&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;t.mv=3;bark(t,'phase');say(`${t.name} roars, and the mountain answers.`);
     if(!S.noHounds){let n2=0;for(let y=0;y<3&&n2<2;y++)for(let x=0;x<W&&n2<2;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk('v',x,y,1);fx(x,y,'Wolves!','note');n2++}}}}
+  if(t.chief&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;bark(t,'phase');say(`${t.name} shouts for his horse.`);
+    let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'9',x,y,1);fx(x,y,'Reinforcements','note');n2++}}}
   if(t.type==='boss'&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;t.mv=3;bark(t,'phase');say(`${t.name} roars for his men.`);
     let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'g',x,y,1);fx(x,y,'Reinforcements','note');n2++}}}
   bark(t,'hurt',t.side==='hero'?.22:t.type==='boss'?.35:.12);if(by&&by!==t)bark(by,'hit',.14);
@@ -964,11 +1029,11 @@ function laneCells(e){
       if(i>=2)for(const s of [-1,1]){const sx=cx+e.aim[1]*s,sy=cy+e.aim[0]*s;if(inB(sx,sy)&&S.tiles[sy][sx]!=='#'&&S.tiles[sy][sx]!=='T'&&S.tiles[sy][sx]!=='~')out.push([sx,sy])}
       if(t==='K')break;cx+=e.aim[0];cy+=e.aim[1]}
     return out}
-  while(inB(cx,cy)){const t=S.tiles[cy][cx];if(t==='#'||t==='T')break;out.push([cx,cy]);if(t==='K')break;cx+=e.aim[0];cy+=e.aim[1]}
+  while(inB(cx,cy)){const t=S.tiles[cy][cx];if(t==='#'||t==='T'||(e.type==='cavalry'&&t==='~'))break;out.push([cx,cy]);if(t==='K')break;if(e.type==='cavalry'&&out.length>=6)break;cx+=e.aim[0];cy+=e.aim[1]}
   return out;
 }
 function blast(c){const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(inB(c[0]+dx,c[1]+dy))out.push([c[0]+dx,c[1]+dy]);return out}
-function lanes(){const out=[];for(const e of enemies()){if(e.aim)out.push(...laneCells(e));if(e.bomb)out.push(...blast(e.bomb))}for(const b of S.loose||[])out.push(...blast(b.c));for(const m of S.embers||[])out.push([m.x,m.y]);return out}
+function lanes(){const out=[];for(const e of enemies()){if(e.aim)out.push(...laneCells(e));if(e.bomb)out.push(...blast(e.bomb))}for(const b of S.loose||[])out.push(...blast(b.c));for(const m of S.embers||[])out.push([m.x,m.y]);for(const m of S.blaze||[])out.push([m.x,m.y]);for(const k in S.ice||{})if(S.ice[k]===1)out.push(k.split(',').map(Number));return out}
 function aimLanes(){const out=[];for(const e of enemies())if(e.aim)out.push(...laneCells(e));return out}
 function bombs(){return enemies().filter(e=>e.bomb).map(e=>e.bomb).concat((S.loose||[]).map(b=>b.c))}
 function rngE(seed){let s=(seed*2654435761)>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
@@ -1178,7 +1243,7 @@ function checkEnd(){
   if(S.result)return;
   const g=S.fight.goal||{},mus=heroes().filter(h=>!NPC(h)),cr=S.units.find(u=>u.key==='C');
   if(!mus.length){S.result='lost';return}
-  if(g.type==='escort'&&cr&&!cr.alive){S.result='lost';S.why=`${cr.name} has fallen.`;return}
+  if(g.type==='escort'&&cr&&!cr.alive){S.result='lost';S.why=g.lost||`${cr.name} has fallen.`;return}
   if(g.type==='escort'&&cr&&cr.alive&&onExit(cr)){S.result='won';say(`${cr.name} is through!`);return}
   if(g.type==='reach'){const c=mus.find(onExit);if(c){S.result='won';say(`${c.name} is over the top!`);return}}
   if(g.type==='blast'&&!S.tiles.some(r=>r.includes('K'))){S.result='won';say('The last magazine goes up. Time to be elsewhere!');return}
@@ -1224,6 +1289,10 @@ function aimDir(e){
 }
 function enemyAct(e){
   if(e.type==='ally'){allyAct(e);return}
+  if(e.type==='cavalry'&&e.alive&&!S.result&&!(e.stunned>0)&&!e.blind){cavalryAct(e);return}
+  if(S.fight.goal&&S.fight.goal.breach&&e.raider&&e.alive&&!(e.stunned>0)&&['guard','pikeman','cutthroat'].includes(e.type)&&!heroes().some(h=>adj(h,e))){
+    // some of them do not want a fight: they want to get through
+    const path=bfsPath(e,(x,y)=>!!S.gap[x+','+y],true);if(path){let st=0;for(const [x,y] of path){if(st>=e.mv||unitAt(x,y))break;e.x=x;e.y=y;st++;if(tread(e))break}if(st){say(`${e.name} makes for the gap.`);return}}}
   if(!e.alive||S.result)return;
   if(e.stunned>0){e.stunned--;say(`${e.name} is dazed.`);fx(e.x,e.y,'Dazed','note');return}
   if(e.blind){e.blind=false;e.aim=null;
@@ -1318,13 +1387,51 @@ function enemyAct(e){
   checkEnd();
 }
 function burn(){
+  for(const m of S.blaze||[]){const u=unitAt(m.x,m.y);if(u&&u.alive){fx(u.x,u.y,'Burned','note');say(`${u.name} is caught by the fire.`);hit(u,2,'fire');if(S.result)break}}
   for(const m of S.embers||[]){const u=unitAt(m.x,m.y);if(u&&u.alive&&u.type!=='dragon'){fx(u.x,u.y,'Burned','note');say(`${u.name} is burned by the smouldering ground.`);hit(u,2,'fire');if(S.result)break}}S.embers=[];
   for(const f of (S.fires||[]).slice()){f.turns--;
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const u=unitAt(f.x+dx,f.y+dy);if(u){fx(u.x,u.y,'Burned','note');hit(u,1,'fire')}}
     if(f.turns<=0){S.fires.splice(S.fires.indexOf(f),1);S.tiles[f.y][f.x]='.';say(`The ${S.fight.prop} burns down to ash.`)}}}
 function looseBombs(){for(const b of (S.loose||[]).splice(0)){if(S.result)break;if(b.fuse){if(tileAt(b.c[0],b.c[1])!=='K')continue;say('The fuse burns down.')}else{say(`The ${b.name} left on the floor bursts.`);fx(b.c[0],b.c[1],'Boom','boom')}
     for(const [x,y] of blast(b.c)){const u=unitAt(x,y);if(u)hit(u,b.dmg,'bomb',{side:'enemy'});if(tileAt(x,y)==='K')explode(x,y,{side:'enemy'})}}checkEnd()}
-function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();looseBombs();for(const h of heroes())h.prev=null;return heroes().filter(h=>h.type==='ally').concat(enemies())}
+function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();looseBombs();iceCheck();for(const h of heroes())h.prev=null;return heroes().filter(h=>h.type==='ally').concat(enemies())}
+// Thin ice: whoever is left standing on it when your turn ends cracks it; a cracked square, stood on again, breaks. The wagon breaks it at once.
+function iceCheck(){
+  const g=S.fight.goal||{};
+  for(const k of Object.keys(S.ice||{})){const [x,y]=k.split(',').map(Number),u=unitAt(x,y);if(!u)continue;
+    if(S.ice[k]===0&&!(u.key==='C'&&g.heavy)){S.ice[k]=1;fx(x,y,'Crack','note');say(`The ice cracks under ${u.name}.`);continue}
+    delete S.ice[k];S.tiles[y][x]='~';fx(x,y,'Splash','boom');
+    if(u.key==='C'){u.alive=false;u.hp=0;say(`${u.name} goes through the ice.`);checkEnd();if(S.result)return;continue}
+    if(u.side==='enemy'){u.alive=false;u.hp=0;say(`${u.name} goes through the ice.`);bark(u,'fall',.6);panache(1,'the river takes him',x,y);continue}
+    say(`${u.name} goes through the ice and is hauled out, frozen.`);hit(u,3,'cold');
+    if(u.alive){let best=null;for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++)if(tileAt(xx,yy)==='.'&&!unitAt(xx,yy)&&!(S.ice[xx+','+yy]>=0)){const d=Math.abs(xx-x)+Math.abs(yy-y);if(!best||d<best.d)best={x:xx,y:yy,d}}if(best){u.x=best.x;u.y=best.y}}
+  }
+  checkEnd();
+}
+// Fire spreading through a burning town, a few squares every turn.
+function spreadBlaze(n){const B=S.blaze||[];for(let i=0;i<n;i++){const c=[];for(const b of B)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=b.x+dx,y=b.y+dy;if(tileAt(x,y)==='.'&&!B.some(q=>q.x===x&&q.y===y)&&!onExit({x,y})&&!c.some(q=>q.x===x&&q.y===y))c.push({x,y})}
+  if(!c.length)return;const p=c[Math.floor(Math.random()*c.length)];B.push(p)}if(n)say('The fire spreads.')}
+// A cavalry charge: down the line marked last turn, over everyone in it, unless someone en garde, or a pike, breaks it.
+function charge(e){
+  const cells=laneCells(e);e.aim=null;say(`${e.name} charges!`);bark(e,'fire',.7);let last=null;
+  for(const [x,y] of cells){const u=unitAt(x,y);
+    if(u&&u!==e){
+      if(u.side==='hero'&&(u.guard||u.pike)){u.guard=false;say(`${u.name} stands firm and breaks the charge!`);fx(x,y,'Charge broken','gold');if(!NPC(u))panache(2,'broke the charge',x,y);
+        anim('melee',u,e);if(last){e.x=last[0];e.y=last[1]}hit(e,3,'pike',u);if(e.alive)e.stunned=1;return}
+      anim('melee',e,u);fx(x,y,'Ridden down','note');hit(u,e.dmg+1,'charge',e);if(S.result)return}
+    else if(!u)last=[x,y]}
+  if(last){e.x=last[0];e.y=last[1]}
+}
+function cavalryAct(e){
+  if(e.aim){charge(e);return}
+  const ts0=heroes().filter(h=>adj(h,e));
+  if(ts0.length){const t=ts0.sort((a,b)=>a.hp-b.hp)[0];enemySword(e,t,e.dmg)}
+  if(!e.alive||S.result)return;
+  let best=null;for(const d of DIRS){e.aim=d;const L=laneCells(e),n=L.filter(([x,y])=>{const u=unitAt(x,y);return u&&u.side==='hero'}).length;if(n&&L.length>=2&&(!best||n>best.n))best={d,n}}
+  e.aim=best?best.d:null;
+  if(best){say(`${e.name} wheels and lowers his sword for a charge.`);fx(e.x,e.y,'Charge!','note')}
+  else if(!ts0.length)approach(e,heroes());
+}
 // Allied soldiers act for themselves once your turn is over: close with the nearest enemy and strike.
 function allyAct(a){
   const ts=enemies();if(!ts.length)return;
@@ -1337,6 +1444,8 @@ function allyAct(a){
 function beginPlayerPhase(){
   S.phase='player';S.turn++;S.heroic=false;
   const g=S.fight.goal||{};
+  if(g.breach&&!S.result){const b=enemies().find(e=>S.gap[e.x+','+e.y]);if(b){S.result='lost';S.why=`${b.name} is through the gap, and the line is broken.`;return}}
+  if(g.spread&&!S.result)spreadBlaze(g.spread);
   if(g.type==='reach'&&S.turn>g.turns){S.result='lost';S.why='The horn sounds from the cliff top. The garrison is waiting, and the climb is lost.';return}
   if(g.reinforce&&S.turn%g.reinforce.every===0&&S.turn<=g.reinforce.until){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.reinforce.spawn,x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them come up from the lines.')}
   if(g.type==='hold'){if(S.turn>g.turns){S.result='won';say('The line held!');return}
@@ -1406,7 +1515,7 @@ function importState(d){
   S.units=S.units.map(u=>u.heroKey?run.heroes[u.heroKey]:u);
   return S;
 }
-return {NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
+return {get GAP(){return S&&S.gap},NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
   endPlayerTurn,enemyAct,beginPlayerPhase,lanes,inFormation,finishFight,offers,applyUpgrade,exportState,importState,unitAt,tileAt};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
@@ -1876,7 +1985,7 @@ function buildFigure(o){
   const breech=pm(o.breeches||'#3b3444'),doub=pm(o.doublet||'#e7dfcc'),glove=pm(o.glove||'#8d6c45'),coat=pm(o.tabard),coatD=pm(o.tabard,{side:T.DoubleSide});
   const trim=pm(o.cross||'#e9edf7',{roughness:.35}),leather=pm('#5b3a1f',{roughness:.45}),brass=metal('#cfa24a'),hairC=o.hair||o.stache||o.beard||'#2a1c12',hairM=pm(hairC,{roughness:.8});
   const HX=FEM?.058:.065,legs=[[V3(-HX*W,.5,0),V3(-.08*W,.28,.06),V3(-.085*W,.06,.08)],[V3(HX*W,.5,0),V3(.09*W,.27,-.035),V3(.1*W,.06,-.07)]];
-  if(!o.dress)for(const [h,k,a] of legs){
+  if(!o.dress&&!o.noLegs)for(const [h,k,a] of legs){
     f.add(limb(h,k,(FEM?.052:.058)*W,FEM?.035:.04,breech));
     const kn=ball(FEM?.036:.041,breech);kn.position.copy(k);f.add(kn);
     const top=k.clone().lerp(h,.12);
@@ -1933,7 +2042,7 @@ function buildFigure(o){
     for(const [px,py] of [[0,.775],[0,.555],[-.068,.695],[.068,.695]]){const fl=ball(.013,trim,8,6);fl.position.set(px,py,z+s*.004);f.add(fl)}
     const sk=box(.022,FEM?.22:.12,.008,trim);sk.position.set(0,FEM?.33:.42,s*(FEM?.17:.138)*W);sk.rotation.x=-s*(FEM?.34:.3);f.add(sk);
   }
-  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8',casale:'#3a6ea8'};
+  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8',casale:'#3a6ea8',north:'#e9c94a'};
     o.honours.slice(0,8).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
       const rs=ball(.0115,pm(HC[id]||'#e9c94a',{roughness:.3}),10,8);rs.scale.z=.45;rs.position.set(x,y,z);f.add(rs);const ct=ball(.0045,brass,6,5);ct.position.set(x,y,z+.005);f.add(ct);
       f.add(box(.008,.02,.003,pm(HC[id]||'#e9c94a')).translateX(x).translateY(y-.016).translateZ(z-.001))})}
@@ -2667,7 +2776,7 @@ function buildScene(kind){
   if(G.kind===kind&&G.world)return;
   G.kind=kind;G.wait=2;$('#loading').hidden=false;HX=E.W/2;HZ=E.H/2;OX=HX-.5;OZ=HZ-.5;
   if(G.world)G.scene.remove(G.world);
-  for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.emberFx=null;G.slides=[];G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
+  for(const h of G.hbs.values())h.remove();G.hbs.clear();G.units.clear();G.props.clear();G.flames=[];G.parts=[];G.calt=null;G.fireFx=null;G.emberFx=null;G.iceFx=null;G.holeFx=null;G.gapFx=null;G.slides=[];G.water=null;G.pool=null;G.fire=[];G.hearth=null;G.walls=[];
   for(const b of G.bubbles||[])b.el.remove();G.bubbles=[];G.items=new Map();
   const ST=stageOf(),K=Object.assign({},KIND[kind==='road'&&FOREST.has(G.node)?'forest':kind==='road'&&SNOW.has(G.node)?'pass':kind],SKY[ST.sky]||{},ST.k||{}),w=G.world=new T.Group();G.scene.add(w);
   G.scene.background=new T.Color(K.bg);G.scene.fog=new T.Fog(K.bg,K.fog[0],K.fog[1]);
@@ -2744,7 +2853,18 @@ function sync3D(){
       for(let i=0;i<9;i++){const c=new T.Group();c.position.set((r()-.5)*.7,.05,(r()-.5)*.7);c.rotation.set(r()*.5,r()*6,r()*.5);for(const d of [[0,1,0],[1,-.4,0],[-.5,-.4,.8],[-.5,-.4,-.8]])c.add(limb(V3(0,0,0),V3(d[0]*.085,d[1]*.085,d[2]*.085),.012,.003,ir,5));g.add(c)}
       g.position.set(x-OX,0,y-OZ);G.world.add(g);G.calt.set(k,g)}}
     for(const [k,g] of [...G.calt])if(!cw.has(k)){G.world.remove(g);G.calt.delete(k)}}
-  {G.emberFx=G.emberFx||new Map();const ew=new Set();for(const m of S.embers||[]){const k=m.x+','+m.y;ew.add(k);if(!G.emberFx.has(k)){const g=new T.Group();
+  {// thin ice (dark), cracked ice, new holes, and the gap that must be held
+    if(!G.iceMat){G.iceMat=new T.MeshStandardMaterial({color:'#3a6a8a',transparent:true,opacity:.62,roughness:.08,metalness:.3,depthWrite:false});
+      G.iceCrackMat=new T.MeshStandardMaterial({map:canvasTex(128,(g,N)=>{g.fillStyle='#2a5070';g.fillRect(0,0,N,N);g.strokeStyle='rgba(235,245,255,.95)';g.lineWidth=3;const r=rng(7);for(let i=0;i<7;i++){g.beginPath();let x=N/2,y=N/2;g.moveTo(x,y);for(let k=0;k<4;k++){x+=(r()-.5)*60;y+=(r()-.5)*60;g.lineTo(x,y)}g.stroke()}}),transparent:true,opacity:.85,roughness:.1,depthWrite:false});
+      G.holeMat=new T.MeshStandardMaterial({color:'#0e2433',roughness:.05,metalness:.5});
+      G.gapMat=new T.MeshBasicMaterial({map:canvasTex(64,(g,N)=>{g.fillStyle='rgba(233,201,74,.45)';g.fillRect(0,0,N,N);g.strokeStyle='rgba(44,80,189,.9)';g.lineWidth=6;g.strokeRect(4,4,N-8,N-8)}),transparent:true,depthWrite:false})}
+    G.iceFx=G.iceFx||new Map();const want=S.ice||{};
+    for(const [k,m] of [...G.iceFx])if(!(k in want)||m.userData.st!==want[k]){G.world.remove(m);G.iceFx.delete(k)}
+    for(const k in want){if(G.iceFx.has(k))continue;const [x,y]=k.split(',').map(Number),m=new T.Mesh(new T.PlaneGeometry(.97,.97),want[k]?G.iceCrackMat:G.iceMat);m.rotation.x=-Math.PI/2;m.position.set(x-OX,.007,y-OZ);m.userData.st=want[k];G.world.add(m);G.iceFx.set(k,m)}
+    if(!G.holeFx){G.holeFx=new Set();for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++)if(S.tiles[y][x]==='~')G.holeFx.add(x+','+y)}
+    for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++)if(S.tiles[y][x]==='~'&&!G.holeFx.has(x+','+y)){G.holeFx.add(x+','+y);const m=new T.Mesh(new T.PlaneGeometry(.97,.97),G.holeMat);m.rotation.x=-Math.PI/2;m.position.set(x-OX,.009,y-OZ);G.world.add(m);burstAt(x,y,'#e8f4ff',16,1.4,.06,2,.2)}
+    if(!G.gapFx){G.gapFx=true;for(const k in E.GAP||{}){const [x,y]=k.split(',').map(Number),m=new T.Mesh(new T.PlaneGeometry(.94,.94),G.gapMat);m.rotation.x=-Math.PI/2;m.position.set(x-OX,.011,y-OZ);G.world.add(m)}}}
+  {G.emberFx=G.emberFx||new Map();const ew=new Set();for(const m of (S.embers||[]).concat(S.blaze||[])){const k=m.x+','+m.y;ew.add(k);if(!G.emberFx.has(k)){const g=new T.Group();
       const sc=new T.Mesh(new T.CircleGeometry(.46,14),new T.MeshBasicMaterial({color:0x1a0c06,transparent:true,opacity:.55,depthWrite:false}));sc.rotation.x=-Math.PI/2;sc.position.y=.012;g.add(sc);
       for(let i=0;i<6;i++){const a=i*1.9+m.x,rr=.08+.11*(i%3),h=.18+.16*((i*5)%4)/3,t=keep(cone(.05+.02*(i%2),h,glow(['#ff5a1a','#ff8a2a','#ffc04a'][i%3]),5));t.position.set(Math.cos(a)*rr,h/2+.02,Math.sin(a)*rr);t.castShadow=false;g.add(t);G.flames.push(t)}
       g.position.set(m.x-OX,0,m.y-OZ);G.world.add(g);G.emberFx.set(k,g)}}
@@ -2832,7 +2952,7 @@ function buildUnit(v){
   const ring=new T.Mesh(new T.RingGeometry(.4,.47,40),new T.MeshBasicMaterial({color:0xe7bf68,transparent:true,opacity:.95,depthWrite:false}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.014;ring.visible=false;root.add(ring);
   let look=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type];if(v.vet)look=Object.assign({},look,{sash:'#cfa24a',band:'#cfa24a'});
-  const bk=beastOf(v),fig=bk?(bk==='hound'?buildHound():buildBeast(bk)):buildFigure(look);fig.position.y=.078;fig.scale.setScalar(bk==='dragon'?2.1:bk==='lion'?1.2:bk==='wolf'?1.2:v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
+  const bk=beastOf(v),mtd=!bk&&look&&look.mounted,fig=bk?(bk==='hound'?buildHound():buildBeast(bk)):mtd?buildMounted(look):buildFigure(look);fig.position.y=.078;fig.scale.setScalar(mtd?(v.chief?1.12:1):bk==='wagon'||bk==='family'?1:bk==='dragon'?2.1:bk==='lion'?1.2:bk==='wolf'?1.2:v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
   if(v.type==='boss'){root.children[0].scale.set(1.18,1,1.18);rim.scale.set(1.18,1.18,1)}
   if(bk==='dragon'){root.children[0].scale.set(1.7,1,1.7);rim.scale.set(1.7,1.7,1)}
   const stars=new T.Group();for(let i=0;i<3;i++){const s=new T.Mesh(new T.OctahedronGeometry(.04),glow('#ffd36a'));s.position.set(Math.cos(i*2.1)*.15,0,Math.sin(i*2.1)*.15);stars.add(s)}
@@ -2958,7 +3078,7 @@ function showBark(b){
   e.innerHTML=`<b>${u.name}</b>${text}`;e.style.visibility='hidden';$('#over').appendChild(e);
   G.bubbles.push({id:b.id,el:e,born:performance.now(),dur:2800+text.length*50,last:null});
 }
-function swingOf(id){const v=unit(id);if(!v)return 'thrust';if(v.type==='hound')return 'thrust';if(v.type==='dragon')return 'swing';
+function swingOf(id){const v=unit(id);if(!v)return 'thrust';if(v.type==='hound')return 'thrust';if(v.type==='dragon')return 'swing';if(v.type==='cavalry')return 'chop';
   const lk=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type]||{},w=v.weapon||lk.weapon;
   return ['broad','greatsword','halberd'].includes(w)?'chop':w==='blunder'?'swing':'thrust'}
 function slashFx(a,kind){
@@ -3151,7 +3271,7 @@ function figurine(look,hound){
   if(!G.ok)return '';try{sharedMini()}catch(e){return ''}
   if(!FPcam){FPcam=new T.PerspectiveCamera(30,.8,.1,50);FPcam.position.set(0,.72,2.45);FPcam.lookAt(0,.62,0)}
   MR.holder.clear();MR.holder.rotation.y=-.45;MR.holder.add(miniBase(null,null));
-  const f=hound?(hound===true||hound==='hound'?buildHound():buildBeast(hound)):buildFigure(look);f.position.y=.078;if(hound==='dragon'){f.scale.setScalar(.5);f.position.y=.12}MR.holder.add(f);
+  const f=hound?(hound===true||hound==='hound'?buildHound():buildBeast(hound)):look&&look.mounted?buildMounted(look):buildFigure(look);f.position.y=.078;if(hound==='dragon'){f.scale.setScalar(.5);f.position.y=.12}if(look&&look.mounted&&!hound){f.scale.setScalar(.6);f.rotation.y=.5}MR.holder.add(f);
   MR.r.render(MR.sc,FPcam);const u=MR.c.toDataURL();FCACHE.set(k,u);if(PV&&screen==='create')preview();return u;
 }
 function portrait(look){
@@ -3159,7 +3279,7 @@ function portrait(look){
   if(!G.ok)return '';
   try{sharedMini()}catch(e){return ''}
   if(!PPcam){PPcam=new T.PerspectiveCamera(36,.8,.1,50);PPcam.position.set(0,.95,.8);PPcam.lookAt(0,.88,0)}
-  MR.holder.clear();MR.holder.rotation.y=0;const f=buildFigure(look);f.rotation.y=-.5;MR.holder.add(f);
+  MR.holder.clear();MR.holder.rotation.y=0;const f=look&&look.beast?buildBeast(look.beast):buildFigure(look);if(look&&look.beast){f.scale.setScalar(.75);f.position.y=.35}f.rotation.y=-.5;MR.holder.add(f);
   MR.r.render(MR.sc,PPcam);
   const c=document.createElement('canvas');c.width=c.height=200;c.getContext('2d').drawImage(MR.c,0,MR.c.height*.1,MR.c.width,MR.c.width,0,0,200,200);
   const u=c.toDataURL();PCACHE.set(k,u);if(PV&&screen==='create')preview();return u;
@@ -3569,7 +3689,7 @@ function welcomeScreen(add,go){
   for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
     ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
     ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
-    ['Seven missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes; then a dragon in the Ardennes, a diamond in the Tower of London, and a war over the Alps.']])
+    ['Eight missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes; then a dragon in the Ardennes, a diamond in the Tower of London, a war over the Alps, and the Lion of the North.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
   {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
@@ -3633,7 +3753,7 @@ function show(){
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
     recruitCard(add);
-    add('p','','Seven commissions. The first four tell one story, from 1625 to 1630, and read best from I to IV; then a tall tale of Gaspard’s, a night’s work in London, and the King’s war in Italy. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
+    add('p','','Eight commissions. The first four tell one story, from 1625 to 1630, and read best from I to IV; then a tall tale of Gaspard’s, a night’s work in London, the King’s war in Italy, and a winter ride to the King of Sweden. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
     const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
@@ -3896,7 +4016,7 @@ function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow',
   if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
 // The recruit's service: what they have done, what they are called for it, and what they carry.
 const DEEDS={letter:"carried the Queen's letter to Calais",silver:"brought the King's silver back from Roncevaux",rochelle:'saved the sea wall at La Rochelle',dupes:"stood at the King's door at Versailles"};
-const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','The Legend of the Company'];
+const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','Hero of Two Kingdoms','The Legend of the Company'];
 // ---- Missions V and VI: scenes, travel, maps (2026-12-03) ----
 Object.assign(FOES,{dragonsworn:'Dragon-sworn Knight',crossbow:'Crossbowman',firepriest:'Fire-priest',ashwolf:'Ash Wolf',garin:'Sir Garin the Dragon-sworn',dragon:'The Dragon',watch:'Watchman',cutpurse:'Cutpurse',warder:'Yeoman Warder',lion:'Tower Lion',bess:'Black Bess',blackwood:'Sir Hugh Blackwood',page:'The Royal Page',english:'Trained Band',queen:'The Queen of England'});
 LOOK.queen={dress:true,bare:true,hair:'#2a1c12',tabard:'#2c50bd',cross:'#e9c94a',noCross:true,doublet:'#2c50bd',glove:'#f4f1e8',skin:'#f0d2b8',weapon:'none'};
@@ -4062,6 +4182,140 @@ Object.assign(STAGE,{
  trenches:{sky:'night',tint:'#b8a888',H:['gabion','cannon','gabion'],back:['ramparts','castle'],k:{ground:'#3a3226',point:['#ff9a4a',.8,11]}},
  po:{sky:'night',tint:'#8a98a8',H:['boatup','*'],back:['castle'],k:{bg:'#0e1626'}},
  field:{sky:'autumn',tint:'#e0d0a0',H:['gabion','hay','cannon'],back:['castle','ramparts'],k:{ground:'#6a6a3a'}}
+});
+// ---- Mission VIII: The Lion of the North — looks, horsemen, wagon, lines, scenes, map, stages (2026-12-06) ----
+Object.assign(LOOK,{
+ impguard:{hat:'#3a3028',band:'#b0212e',noPlume:true,tabard:'#c8a878',cross:'#b0212e',noCross:true,sash:'#b0212e',doublet:'#8a6a44',breeches:'#3a3028',stache:'#3a2a1c',hair:'#3a2a1c',weapon:'broad'},
+ impshot:{hat:'#2a2620',band:'#b0212e',plume:'#b0212e',plume2:'#e8e0cc',tabard:'#b8a070',cross:'#b0212e',noCross:true,sash:'#b0212e',bandolier:true,doublet:'#d8ccb0',breeches:'#4a3a2a',beard:'#4a3424',hair:'#4a3424',weapon:'musket'},
+ imppike:{helmet:true,armour:true,plate:'#6a6a72',tabard:'#c8a878',cross:'#b0212e',noCross:true,sash:'#b0212e',doublet:'#8a6a44',breeches:'#3a3028',beard:'#2a1c12',weapon:'pike'},
+ croat:{mounted:true,coat:'#6a4a34',hat:'#3a2a1c',band:'#8a1622',noPlume:true,tabard:'#8a1622',cross:'#e9c94a',noCross:true,cape:'#d8ccb0',sash:'#e9c94a',doublet:'#8a1622',breeches:'#2a3a5a',stache:'#16120e',hair:'#16120e',weapon:'broad'},
+ cuirassier:{mounted:true,coat:'#2a2420',cloth:'#b0212e',helmet:true,armour:true,plate:'#2a2a30',tabard:'#22222a',cross:'#b0212e',noCross:true,sash:'#b0212e',doublet:'#3a3a40',breeches:'#22222a',boot:'#16120e',stache:'#3a2a1c',weapon:'broad'},
+ pappenheim:{mounted:true,coat:'#f0ece0',cloth:'#b0212e',helmet:true,armour:true,plate:'#16161a',tabard:'#16161a',cross:'#e9c94a',cape:'#b0212e',sash:'#e9c94a',doublet:'#22222a',breeches:'#16161a',boot:'#16120e',beard:'#9a6a3a',wide:true,weapon:'broad'},
+ agent:{hat:'#16161a',band:'#3a3a40',noPlume:true,tabard:'#1c1c22',cross:'#f4f1e8',noCross:true,doublet:'#f4f1e8',breeches:'#16161a',boot:'#16161a',stache:'#5a4a3a',goatee:true,hair:'#5a4a3a',weapon:'pistol'},
+ swede:{hat:'#2a2a30',band:'#2c50bd',plume:'#e9c94a',plume2:'#2c50bd',tabard:'#e9c94a',cross:'#2c50bd',noCross:true,sash:'#2c50bd',doublet:'#d8c890',breeches:'#3a3a48',beard:'#c89a5a',hair:'#c89a5a',weapon:'broad'},
+ swedepike:{helmet:true,armour:true,plate:'#8a8e98',tabard:'#2c50bd',cross:'#e9c94a',noCross:true,sash:'#e9c94a',doublet:'#3a4a78',breeches:'#3a3a48',beard:'#b88a4a',weapon:'pike'},
+ gustavus:{hat:'#2a2a30',band:'#e9c94a',plume:'#f4f1e8',plume2:'#2c50bd',tabard:'#c8a060',cross:'#2c50bd',noCross:true,sash:'#2c50bd',doublet:'#e7dfcc',breeches:'#3a3a48',stache:'#c8964a',goatee:true,hair:'#c8964a',wide:true,weapon:'broad'},
+ charnace:{hat:'#16161a',band:'#e9c94a',plume:'#f4f1e8',plume2:'#2c50bd',tabard:'#3a2a4a',cross:'#e9c94a',noCross:true,doublet:'#f4f1e8',breeches:'#22222a',stache:'#2a1c12',goatee:true,hair:'#2a1c12',weapon:'none'},
+ gretewoman:{dress:true,bare:true,hair:'#c89a5a',tabard:'#6a5a48',cross:'#d8d0c0',noCross:true,doublet:'#d8d0c0',glove:'#e8d8c0',skin:'#f0d2b8',weapon:'none'},
+ grete:{beast:'family'},goldwagon:{beast:'wagon'}
+});
+Object.assign(ENEMY_TAG,{impguard:'Imperial',impshot:'Musket',imppike:'Pike',croat:'Croat',cuirassier:'Cuirassier',pappenheim:'Pappenheim',agent:'Stralenberg'});
+Object.assign(FOES,{impguard:'Imperial Soldier',impshot:'Imperial Musketeer',imppike:'Imperial Pikeman',croat:'Croat Horseman',cuirassier:'Cuirassier',pappenheim:'Count Pappenheim',agent:'Doctor Stralenberg',swede:'Swedish Corporal',gustavus:'Gustavus Adolphus, King of Sweden',charnace:'Monsieur de Charnacé',grete:'Frau Grete',gretewoman:'Frau Grete',recruiter:'The Recruiting Sergeant'});
+LOOK.recruiter=Object.assign({},LOOK.impguard,{sash:'#e9c94a',plume:'#b0212e',plume2:'#e9c94a',noPlume:false,beard:'#6a5a48',wide:true});
+// A horse, and a rider seated on it, for the cavalry.
+function buildHorse(c,cloth){
+  const f=new T.Group(),coat=pm(c||'#5a3a24',{roughness:.7}),dk=pm('#1a1410',{roughness:.85}),hoof=pm('#2a2420'),tack=pm('#3a2416');
+  const body=ball(.2,coat,16,12);body.scale.set(.85,.95,1.8);body.position.set(0,.6,0);f.add(body);
+  const ch=ball(.19,coat,14,10);ch.scale.set(.9,1.05,1.05);ch.position.set(0,.63,.24);f.add(ch);
+  const rp=ball(.19,coat,14,10);rp.scale.set(.98,1,1.1);rp.position.set(0,.63,-.26);f.add(rp);
+  for(const s of [-1,1]){const x=s*.085;
+    f.add(limb(V3(x,.58,.27),V3(x,.32,.29),.06,.04,coat,8));const kn=ball(.034,coat,8,6);kn.position.set(x,.32,.29);f.add(kn);
+    f.add(limb(V3(x,.32,.29),V3(x,.06,.28),.034,.03,coat,8));f.add(cyl(.036,.042,.06,hoof,8).at(x,.03,.285));
+    f.add(limb(V3(x,.62,-.27),V3(x,.38,-.35),.09,.052,coat,8));const hk=ball(.036,coat,8,6);hk.position.set(x,.38,-.35);f.add(hk);
+    f.add(limb(V3(x,.38,-.35),V3(x,.06,-.3),.036,.03,coat,8));f.add(cyl(.036,.042,.06,hoof,8).at(x,.03,-.3))}
+  f.add(limb(V3(0,.66,.32),V3(0,.93,.47),.1,.062,coat,10));
+  const hd=new T.Group();hd.position.set(0,.96,.5);hd.rotation.x=.95;f.add(hd);
+  const sk=ball(.068,coat,12,8);sk.scale.set(.85,.9,1.1);hd.add(sk);
+  hd.add(limb(V3(0,0,.03),V3(0,-.01,.21),.056,.04,coat,10));const mz=ball(.042,dk,8,6);mz.scale.set(1,.85,.9);mz.position.set(0,-.01,.21);hd.add(mz);
+  for(const s of [-1,1]){const e=cone(.016,.07,coat,5);e.position.set(s*.032,.07,-.03);e.rotation.set(-.4,0,-s*.15);hd.add(e);const ey=ball(.012,dk,6,5);ey.position.set(s*.052,.02,.03);hd.add(ey)}
+  for(let i=0;i<6;i++){const t=i/5,m=box(.03,.07,.06,dk);m.position.set(0,.7+.26*t+.05,.33+.15*t-.03);m.rotation.x=-.6;f.add(m)}
+  f.add(limb(V3(0,.68,-.42),V3(0,.42,-.52),.04,.022,dk,6));const tl=ball(.03,dk,6,5);tl.position.set(0,.4,-.53);tl.scale.y=1.8;f.add(tl);
+  f.add(box(.38,.02,.46,pm(cloth||'#2a4a8a')).at(0,.77,-.02));f.add(box(.28,.06,.3,tack).at(0,.8,-.02));
+  f.add(box(.24,.06,.04,tack).at(0,.85,.12));f.add(box(.24,.07,.04,tack).at(0,.85,-.16));
+  for(const s of [-1,1]){f.add(limb(V3(s*.05,.88,.48),V3(s*.11,.8,.15),.004,.004,tack,4));f.add(limb(V3(s*.15,.78,-.02),V3(s*.16,.42,.02),.005,.005,tack,4));f.add(mesh(new T.TorusGeometry(.025,.006,4,8),metal('#8a8e98')).at(s*.16,.4,.02))}
+  return f;
+}
+function buildMounted(look){
+  const g=new T.Group(),h=buildHorse(look.coat,look.cloth);g.add(h);
+  const W=(look.wide?1.16:1)*.86,rider=buildFigure(Object.assign({},look,{noLegs:true}));rider.position.set(0,.33,-.04);g.add(rider);
+  const br=pm(look.breeches||'#3b3444'),bt=pm(look.boot||'#2b1e15',{roughness:.4});
+  for(const s of [-1,1]){const hip=V3(s*.065*W,.83,-.04),kn=V3(s*.19,.78,.1),an=V3(s*.18,.5,.06);g.add(limb(hip,kn,.05,.04,br,8));const k=ball(.042,bt,8,6);k.position.copy(kn);g.add(k);g.add(limb(kn,an,.045,.032,bt,8));
+    const ft=ball(.034,bt,8,6);ft.scale.set(1,.7,1.8);ft.position.set(an.x,an.y-.01,an.z+.03);g.add(ft)}
+  g.scale.setScalar(.86);return g;
+}
+function buildWagon(){
+  const g=new T.Group(),wd=mat('#6a4a2a'),dk=mat('#3a2616'),ir=metal('#3a3a40'),br=metal('#cfa24a');
+  g.add(box(.56,.06,.84,wd).at(0,.34,0));for(const s of [-1,1])g.add(box(.04,.16,.84,dk).at(s*.28,.44,0));g.add(box(.56,.16,.04,dk).at(0,.44,.42));g.add(box(.56,.16,.04,dk).at(0,.44,-.42));
+  for(const [x,z] of [[-.31,.27],[.31,.27],[-.31,-.27],[.31,-.27]]){const w=mesh(new T.TorusGeometry(.17,.025,6,18),dk);w.rotation.y=Math.PI/2;w.position.set(x,.18,z);g.add(w);
+    for(let i=0;i<4;i++){const sp=box(.016,.32,.016,wd);sp.position.set(x,.18,z);sp.rotation.x=i*Math.PI/4;g.add(sp)}g.add(cyl(.04,.04,.06,ir,8).at(x,.18,z).rotateZ(Math.PI/2))}
+  for(const [z,ry] of [[.18,.08],[-.16,-.12]]){const c=new T.Group();c.position.set(0,.37,z);c.rotation.y=ry;g.add(c);c.add(box(.34,.2,.24,mat('#4a2a14')).at(0,.1,0));
+    const lid=mesh(new T.CylinderGeometry(.12,.12,.34,12,1,false,0,Math.PI),mat('#4a2a14'));lid.rotation.z=Math.PI/2;lid.position.y=.2;c.add(lid);for(const x of [-.12,0,.12])c.add(box(.022,.21,.25,ir).at(x,.105,0));c.add(box(.05,.05,.02,br).at(0,.18,.125))}
+  for(let i=0;i<4;i++){const a=mesh(new T.TorusGeometry(.28,.012,4,12,Math.PI),wd);a.position.set(0,.46,-.36+i*.24);g.add(a)}
+  {const cg=new T.CylinderGeometry(.28,.28,.44,16,1,true,0,Math.PI);cg.rotateZ(Math.PI/2);cg.rotateY(Math.PI/2);const cv=mesh(cg,pm('#e0d6bc',{side:T.DoubleSide}));cv.position.set(0,.46,-.16);g.add(cv)}
+  g.add(limb(V3(-.12,.34,.42),V3(-.14,.3,.8),.018,.014,wd,5));g.add(limb(V3(.12,.34,.42),V3(.14,.3,.8),.018,.014,wd,5));
+  const fl=box(.003,.14,.2,pm('#2c50bd'));fl.position.set(.27,.75,-.38);g.add(fl);g.add(limb(V3(.27,.44,-.38),V3(.27,.82,-.38),.008,.008,dk,4));
+  g.scale.setScalar(.82);return g;
+}
+function buildFamily(){
+  const g=new T.Group(),m=buildFigure(LOOK.gretewoman);g.add(m);
+  for(const [x,z,s,c,hair] of [[-.24,.12,.5,'#5a7a9a','#c89a5a'],[.22,.16,.44,'#8a4a4a','#8a5a2a'],[.05,.3,.36,'#6a8a5a','#c8a06a']]){const k=buildFigure({bare:true,hair,tabard:c,cross:'#d8d0c0',noCross:true,doublet:'#e8e0d0',breeches:'#4a4038',weapon:'none',skin:'#f0d2b8'});k.scale.setScalar(s);k.position.set(x,0,z);k.rotation.y=-x*1.2;g.add(k)}
+  return g;
+}
+{const ob=buildBeast;buildBeast=function(kind){return kind==='wagon'?buildWagon():kind==='family'?buildFamily():ob(kind)}}
+WHO.A=WHO.A||'#9fb8e8';
+Object.assign(LINES,{
+ impguard:{taunt:["For the Emperor and the Holy League!","Heretics' friends. Even better.","Hand over the wagon.","The Emperor sends his regards.","Into line, you lot!","Kaiser und Reich!"],hit:["Got you!","For the Emperor!","Take that, Frenchman!"],hurt:["Ach!","Sergeant!","Mein Gott!"],fall:["Tell my mother... Bavaria...","Should have stayed... at the plough...","Not like this..."]},
+ impshot:{taunt:["Rest it on the fork, lads.","The tall one. Always the tall one.","Steady, wait for it."],aim:["Give fire!","Feuer!","Now!","Steady..."],hit:["One down!","For Tilly!"],hurt:["My arm!","Reload, reload!"],fall:["Damp match...","Tilly... forgive..."]},
+ imppike:{taunt:["Hold the square!","Push of pike!","Come onto the points."],hit:["Spitted!","Push!","Keep him off!"],hurt:["Close up!","Gah!"],fall:["The square... breaks..."]},
+ croat:{taunt:["Hey-hey! The wagon!","Ride them down!","A purse for every hat!","Fast, fast!"],hit:["Ha!","Sabre!","Too slow, Frenchman!"],hurt:["Ai!","Back, back!"],fall:["My horse... my horse...","Ride on... without me..."]},
+ cuirassier:{taunt:["Close up, knee to knee.","Ride them down.","Walk... trot... now!","For Pappenheim!"],fire:["CHARGE!","Ride them down!","Knee to knee, forward!","Through them!"],hit:["Down you go!","Steel and horse!"],hurt:["My horse!","Rally! Rally!"],fall:["Fallen... under the horse...","Pappenheim... onward..."]},
+ pappenheim:{taunt:["Pappenheim. You will have heard of me.","I have charged seven times today, and I am not tired.","Out of my way, little Frenchmen.","The Emperor's horse does not stop for anyone."],fire:["Pappenheimers! With me!","CHARGE!","Through them, through them!"],hit:["Again!","Feel that, did you?","Black horse, black armour, black day for you."],hurt:["Another scar. I collect them.","Well struck, curse you.","Hold, hold!"],phase:["Cuirassiers! To me!","Horse! More horse!"],fall:["Not today... another field..."]},
+ agent:{taunt:["The treaty, if you please. It is of no use to you.","I am a scholar. I dislike violence. I am, however, good at it.","Vienna is a long way. I travel light."],flee:["Another time, messieurs.","Vienna will hear of you.","Auf Wiedersehen."],hit:["Forgive me.","A small correction.","Precisely."],hurt:["How very crude.","My spectacles!","Hm."],fall:["Vienna... will not... forget..."]},
+ swede:{hit:["For the King!","Gott mit uns!","Forward, Sweden!"],hurt:["I'm hit! Hold the line!","A scratch!","Close up!"],fall:["For the King...","Tell them in Uppsala...","Hold... the line..."]},
+ swedepike:{hit:["Push!","Gott mit uns!","Hold!"],hurt:["Close up!","Points level!"],fall:["Hold... the line..."]}
+});
+Object.assign(SCRIPTS,{
+ mainz:{intro:[['narr','The Rhine at Mainz, January 1631. The river is high and grey, and the ferry-landing is full of the Emperor\'s men.'],['charnace','Remember, messieurs: we are wine merchants. The wagon is full of wine.'],['G','It is full of gold. I sat on it.'],['impguard','Customs of the Holy Roman Empire. Open the wagon.'],['L','It is wine.'],['impguard','Then you will not mind if we drink it.']],
+  outro:[['charnace','Excellent. I had hoped for discretion and got a battle. I shall write to the Cardinal that the wine was very well defended.'],['L','Two ways east: the Spessart, with Croats in it, or the posting road through Fulda.'],['G','Which has an inn?'],['L','Fulda.'],['G','Then the Croats can wait.']]},
+ spessart:{intro:[['narr','The Spessart. Oak and snow, and hoofprints going both ways.'],['croat','Hey-hey! A wagon, brothers! A fat French wagon!'],['Y','How do they know it is French?'],['L','Our boots. And Gaspard\'s singing.'],['I','Ring the wagon. They want the gold, not us.']],
+  outro:[['narr','The Croats ride off into the trees with nothing, which they are not used to.'],['charnace','The Swedish army is in Pomerania, on the Oder. Two weeks, if the road holds.'],['G','And if it does not?'],['charnace','Then three, and we shall be very cold.']]},
+ fulda:{intro:[['narr','The Golden Lamb at Fulda, snowed in. A roaring fire, and an Imperial recruiting sergeant warming his hands at it.'],['recruiter','A fine big fellow. Have you ever thought of serving the Emperor, my friend? The pay is regular, more or less.'],['G','I serve the King of France.'],['recruiter','Then you will not mind if my lads take a look at his wagon.'],['L','There it is again. Nobody in Germany can leave a wagon alone.']],
+  outro:[['narr','Dawn. The snow has stopped, and the recruiting party has decided, on reflection, to recruit elsewhere.'],['recruiter','No hard feelings, Frenchman. If you ever want work, the Emperor is always hiring.'],['G','I have seen his hiring. No.'],['charnace','The Oder, messieurs. We go north and east until the rivers freeze.']]},
+ oder:{intro:[['narr','The Oder in January, frozen from bank to bank. On the far side, a smudge of smoke: the Swedish camp at Bärwalde.'],['L','Pale ice is thick. Dark ice is thin. The wagon weighs a ton and a half.'],['G','So we take the pale road.'],['L','There is no pale road. There are pale bits.'],['croat','There! The French wagon, on the river!'],['I','Find the pale bits. Quickly.']],
+  outro:[['narr','The wagon rolls up the far bank, and a line of Swedes in blue and yellow lowers its muskets.'],['swede','French? With money? The King will be very happy to see you.'],['charnace','The King of Sweden is always happy to see money. It is one of his finest qualities.'],['G','Behind us, the ice is going out. I heard it.'],['L','The ice was not going out, Gaspard. That was your stomach.']]},
+ barwalde:{intro:[['narr','The castle at Bärwalde, the twenty-third of January. Treaty signed this morning, sealed, and celebrated with beer.'],['charnace','It is gone. The second copy. The Swedish secretary, Stralenberg, has gone with it.'],['agent','Not gone yet, monsieur. Merely leaving. Vienna would so like to read it.'],['swede','Musketeers! We are with you!'],['I','Then let us go and ask Doctor Stralenberg for it back.']],
+  outro:[['narr','The treaty case comes back with a pistol-ball through one corner, which the Swedes say makes it lucky.'],['gustavus','So. France pays, Sweden fights, and the Emperor reads nothing. You have done well, musketeers.'],['I','Your Majesty.'],['gustavus','Stay with my army a little. Your Cardinal will want to know what he is buying.'],['G','Does your army eat well, sire?'],['gustavus','When it wins.']]},
+ magdeburg:{intro:[['narr','Magdeburg, the twentieth of May, 1631. The Swedes were too slow; Tilly\'s men stormed the walls at dawn, and now the city is burning.'],['I','We cannot save the city. Somebody, then. Anybody.'],['gretewoman','Please! The children! The river gate!'],['Y','This way, madame. Stay behind me.'],['croat','Leave them, Frenchman! There is better loot than that!']],
+  outro:[['narr','The river gate. A boat, and a ferryman who will take anyone. Behind you the cathedral bells are ringing in the heat, by themselves.'],['gretewoman','I do not know who you are. I will tell them about you, all the same.'],['Y','Tell them it was the King of France\'s musketeers.'],['narr','They take the boat across the Elbe. Behind them, Magdeburg burns for three days. Every army in Germany hears of it, and nothing about this war will be the same again.'],['I','The King of Sweden will not forgive this.'],['L','Nor will anyone.']]},
+ werben:{intro:[['narr','Werben, on the Elbe, high summer. The Swedish camp is all earth walls, guns and patience.'],['gustavus','Tilly has come to dig me out. Let him dig. Musketeers, the gap by the wagon road. Nobody comes through it.'],['L','That is a very wide gap.'],['gustavus','That is why I am giving it to Frenchmen. You are famous for gaps.'],['cuirassier','Pappenheimers, at a walk! Forward!']],
+  outro:[['narr','Twice Tilly\'s men come up to the walls; twice they go back, leaving their dead in the ditch.'],['gustavus','Six thousand, he has lost, and I two hundred. Now he must fight me in the open, and I want him to.'],['G','He seems a very cross old man.'],['gustavus','He is seventy-two and has never lost a battle. He is about to.']]},
+ breitenfeld:{intro:[['narr','Breitenfeld, north of Leipzig, the seventeenth of September, 1631. Dust, sun, and two armies a mile wide.'],['L','The Saxons have gone. The whole left wing. Just... gone.'],['gustavus','Then Horn must wheel the second line to fill it, and that takes time. Musketeers! Give me time!'],['pappenheim','Pappenheim. Seven charges today, and you are the eighth.'],['choice']],
+  outro:[['narr','Horn\'s second line comes round like a door swinging shut, and Tilly\'s great squares, caught between the Swedes and their own dust, begin to break.'],['narr','By sunset the old general has been carried from the field, wounded, and the Imperial army has lost two-thirds of its men. For the first time in thirteen years of war, the Emperor\'s army has been beaten in the open.'],['gustavus','Musketeers! Come here. Your Cardinal paid for my army. You, he lent me for nothing. Tell him I know which was the better bargain.'],['G','Is there supper?'],['gustavus','In Leipzig. The Saxons have very kindly left it for us.'],['I','All for one.'],['Y','And one for all.']]}
+});
+Object.assign(PROLOGUE,{
+ north:['Germany, winter 1631',["For thirteen years the Emperor's armies have marched up and down Germany, and for thirteen years nobody has beaten them. Now the King of Sweden has landed on the Baltic coast with an army that drills, sings hymns, and moves faster than anyone believes possible. They call him the Lion of the North.","The Cardinal does not love Protestants. He loves the Emperor even less. So France will pay Sweden to fight, a fortune every year, by a treaty that Monsieur de Charnacé is riding east to sign. The first of the gold rides with him, in a wagon marked as wine.","It is six hundred miles to the Swedish camp, in January, through the Emperor's country. Monsieur de Charnacé has asked for an escort that can fight and keep a secret. He has been given the King's Musketeers, who can at least fight."]]
+});
+Object.assign(JOURNEY,{
+ spessart:['Into the forest',["East of the Main the road goes into the Spessart, and the Spessart closes over it. Oak, beech, snow on every branch, and that particular silence of a forest where the birds have learned to keep quiet.","Monsieur de Charnacé rides inside the wagon now, with his hand on a pistol and his eyes on a book. Lucien rides in front. Gaspard rides behind and sings, until Isabeau asks him to stop.","At a ford, the snow is churned with hoofprints. Fresh. Lots of them. Lucien gets down and looks at them for a long time, and then gets back up and loosens both pistols."]],
+ fulda:['The posting road',["The posting road goes north-east by Fulda, an old abbey town with a prince-bishop, a great deal of snow and, at the Golden Lamb, a very good fire.","Unfortunately the snow arrives at the same time as you do, and so does an Imperial recruiting party: a sergeant, a drummer, eight men and a list. The sergeant is the size of a door. He looks at Gaspard the way Gaspard looks at a roast.","The landlord sets out supper for everybody, in the hope that it will help."]],
+ oder:['East to the Oder',["Brandenburg in January: flat, white, and full of soldiers who belong to somebody else. The roads are watched, and every bridge on the Oder has an Imperial picket on it.","“Then we do not use a bridge,” says Monsieur de Charnacé. “The river has been frozen for a month. The Swedes cross it every day.” Lucien points out that the Swedes are not pulling a ton and a half of gold. Charnacé says that is exactly why they need it.","At the river bank, a fisherman with a pole shows you how to tell the good ice from the bad. Then he takes your money and leaves very quickly."]],
+ barwalde:['The Swedish camp',["Bärwalde is a little town in the Neumark with a castle, a church, and now the King of Sweden's headquarters, which means soldiers, waggons, mud and hymn-singing at all hours.","The King himself receives the gold. He is big, fair, short-sighted, and laughs a great deal, and he counts the money twice. Then Monsieur de Charnacé and the Swedish generals sign the treaty: France will pay, every year, and Sweden will fight.","That evening there is beer, and toasts, and singing. In the middle of the singing a quiet secretary who has done nothing all day picks up a leather case and walks out of the room."]],
+ magdeburg:['Too late',["All spring the King of Sweden marched to relieve Magdeburg, the great Protestant city on the Elbe that Tilly was besieging, and all spring the Elector of Brandenburg and the Elector of Saxony found reasons to block his road.","You ride ahead of the army with a message for the city: hold on, help is coming. You are a day too late. At dawn on the twentieth of May, Tilly's men storm the walls. By noon the city is on fire from end to end.","You get in by the river gate, against a crowd running the other way. Nobody knows how the fire started. It does not matter any more."]],
+ werben:['The summer camp',["After Magdeburg, the King of Sweden stops asking German princes for permission. His army swings north to the Elbe at Werben and digs a camp: earth walls, ditches, batteries, the river at its back.","Old Count Tilly comes after him with an army twice the size. He has been a general for forty years and has never lost a battle, and he does not mean to start with a Swedish king who reads too many books.","At dawn the Imperial army forms up in front of the camp. Pappenheim's black cuirassiers are on the left, walking their horses, and they are looking at the gap where the wagon road goes in."]],
+ breitenfeld:['The open field',["Tilly takes Leipzig, and at last the Elector of Saxony gives up being neutral and joins the King of Sweden. Two armies march to meet Tilly on the plain at Breitenfeld: the Swedes, lean and drilled; the Saxons, new, splendid and nervous.","It is hot. The wind blows the dust into Swedish faces. At noon the guns open, and for two hours both armies stand and take it. Then Pappenheim, who cannot bear to wait, charges.","On the Swedish left, the Saxons take one look at what is coming and run, all of them, carts, cannon and the Elector with them. Where they stood there is suddenly nothing at all but four musketeers and some Swedes, and a cloud of dust with Tilly's army inside it."]]
+});
+Object.assign(ADVUI,{
+ north:{move:'The Imperials move',reply:'The Imperials reply',routeEy:'the road east',routeP:'Two roads on, and the Emperor\'s men watching both.',
+  lostEy:'The gold is lost',lostP:'The Emperor keeps his grip on Germany, and the Cardinal has paid for a war that will not happen.',
+  wonEy:'Leipzig · the day after Breitenfeld',wonH:'The Lion\'s thanks',wonP:'The gold reached the King of Sweden, the treaty held, and at Breitenfeld the Emperor\'s army was beaten in the open field for the first time in the war. The King of Sweden gives each of you a gift from his own hand.',
+  thread:'Eight commissions now. Gaspard has started telling the one about the Swedish king who could not see his own boots and still beat Tilly.',
+  prizes:[{t:'A Swedish Field Sign',s:'Present at Breitenfeld',c1:'#e9c94a',c2:'#2c50bd'},{t:'A Coin of the Treaty',s:'Paymaster of Sweden',c1:'#cfa24a',c2:'#2c50bd'},{t:'The Lion\'s Own Glove',s:'Friend of the Lion of the North',c1:'#c8a060',c2:'#e9c94a'}]}
+});
+MAPS.north={pos:{mainz:[28,192,'Mainz','r'],spessart:[60,150,'Spessart','l'],fulda:[104,168,'Fulda','r'],oder:[254,72,'The Oder','l'],barwalde:[264,30,'Bärwalde','l'],magdeburg:[150,96,'Magdeburg','l'],werben:[160,48,'Werben','l'],breitenfeld:[196,152,'Breitenfeld','r']},
+  deco:()=>mRiver('M18 225C24 196 14 170 22 140S12 90 18 60','Rhine',8,120,-80)+mRiver('M196 225C190 190 176 150 164 120S150 70 160 40S172 10 168 0','Elbe',140,70,-70)+mRiver('M286 225C280 180 272 130 270 90S262 40 280 0','Oder',276,150,-82)+
+   mTown(198,176,'Leipzig','r')+mTrees(56,118,8,3,36)+mTrees(100,196,6,12,30)+mTrees(222,110,6,7,30)+mHills(118,128,3,19)+mHills(80,90,3,4)+mMarsh(214,40,5,6)+
+   `<g transform="translate(240 196)"><text x="0" y="0" font-size="16" text-anchor="middle" fill="${REDINK}" font-family="IM Fell DW Pica, Georgia, serif">♛</text></g>`+mCompass(276,212-10)+mCartouche(6,6,108,'The Road to the Lion','Anno 1631')};
+DEEDS.north='carried France’s gold to the King of Sweden and held the gap at Breitenfeld';
+['oder','spessart','fulda','barwalde'].forEach(n=>SNOW.add(n));SNOW.delete('fulda');SNOW.delete('barwalde');
+Object.assign(STAGE,{
+ mainz:{sky:'overcast',tint:'#b8c0c8',H:['cask','*','sacks'],back:['city','church'],k:{bg:'#8a94a0'}},
+ spessart:{sky:'overcast',H:['deadtree','*','*'],back:[]},
+ fulda:{sky:'red',wall:'#d8ccb4',timber:'#3a2412',H:['cask','shelf','*']},
+ oder:{sky:'cold',tint:'#eef4fa',T:'sledge',H:['menhir','*'],back:['church','windmill'],k:{bg:'#a8b8c8',hemi:['#e8f0fa','#5a6070',.6],sun:['#f0f4ff',.9,[-4,9,3]],point:null}},
+ barwalde:{sky:'gold',tint:'#d8c8a8',stone:'#9a8a72',H:['pillar','statue','*'],back:['castle','church']},
+ magdeburg:{sky:'ember',tint:'#a89080',stone:'#6a5a4e',H:['stall','well','*'],back:['city','church'],k:{bg:'#4a2014'}},
+ werben:{sky:'noon',tint:'#e0d0a0',T:'gabion',H:['gabion','cannon','*'],back:['ramparts','church'],k:{ground:'#6a6a3a',fog:[22,46]}},
+ breitenfeld:{sky:'autumn',tint:'#e8d8a8',H:['hay','cannon','*'],back:['windmill','city'],k:{ground:'#7a6a3a',bg:'#c8a870',fog:[26,52]}}
 });
 const doneList=()=>Object.keys(E.ADVENTURES).filter(k=>((meta().done)||{})[k]);
 const recruitTitle=()=>TITLES[Math.min(TITLES.length-1,doneList().length)];
