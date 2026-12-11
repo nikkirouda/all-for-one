@@ -1,6 +1,6 @@
 // All for One: offline play. Keeps the game page, its icons and its lettering on the device.
 // Scope is this folder only. The version below is stamped by the build; a new build replaces the old copy.
-const VERSION='8a8a86cde87b',CACHE='afo-'+VERSION;
+const VERSION='e6fd2d91925e',CACHE='afo-'+VERSION;
 const SHELL=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
