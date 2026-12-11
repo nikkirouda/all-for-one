@@ -595,6 +595,7 @@ const RIVALS=['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'];
 const CHAPTERS=5;
 function parleyOptions(run){return run.parleyDone===run.node?[]:(NODES[run.node].parley||[]).map((o,i)=>({i,text:o.text,cost:o.cost||0,ok:run.panache>=(o.cost||0),reply:o.reply}))}
 function parley(run,i){const o=(NODES[run.node].parley||[])[i];if(!o||run.panache<(o.cost||0))return null;run.panache-=(o.cost||0);const e=o.eff||{};
+  if(e.flag)(run.flags=run.flags||{})[e.flag]=true;
   if(e.panache)run.panache+=e.panache;if(e.heal)for(const h of Object.values(run.heroes))h.hp=Math.min(h.maxhp,h.hp+e.heal);
   run.mods=Object.assign({},e);run.parleyDone=run.node;return o.reply}
 const HERO={
@@ -861,6 +862,111 @@ Object.assign(ADVENTURES,{
 });
 KEEPSAKES.north={id:'cloak',name:'A Swedish Riding Cloak',text:'Your own musketeer begins every mission with a heavy cloak.'};
 const keeps=(run,id)=>(run.keeps||[]).includes(id);
+// ---- Mission IX: The Duke of Languedoc, 1632 ----
+Object.assign(NODES,{
+ beaucaire:{title:'The Bridge of Boats',place:'Beaucaire, on the Rhône',kind:'docks',prop:'crate',edge:'Rhône',next:['pezenas','garrigue'],
+  pitch:'Languedoc has risen for its Duke. Cross the Rhône into it, with the King\'s letter in your coat.',
+  intro:"July, 1632. The bridge of boats at Beaucaire, and on it the town levies of Languedoc: weavers, coopers and vine-dressers with borrowed pikes, called out by the Duke they love. They do not want to be here. One hard-faced officer in a red sash is the reason they stay.",
+  map:["4.z..!.4","..#.....",".4...4..","~~.T..~~","~~....~~","..K.....",".#..*...","........","..IGLY.."]},
+ pezenas:{goal:{type:'duel',text:'Maître Rascas, the Duke\'s master-at-arms, has called you out. Clear a way to him and choose Challenge beside him. The duel is fought sword to sword, first to three touches, and nothing else will bring him down.'},
+  title:'The Duke\'s Hall',place:'Pézenas',kind:'tavern',prop:'table',next:['beziers','orb'],
+  pitch:'Ride openly to Pézenas, where the Duke keeps his court, and deliver the King\'s letter to his face.',boon:{heal:2,text:'The Duke\'s own surgeon dresses your scratches: everyone mends a little.'},
+  intro:"The great hall at Pézenas, hung with a hundred years of Montmorency banners. The Duke reads the King's letter standing, folds it, and says he is sorry: he has given his word to Monsieur, the King's brother. His gentlemen take it less calmly. His master-at-arms, a grey man with a face like a closed door, draws on a glove.",
+  map:["&..%..&.","........",".T....T.","...K....","4......4","..T..*..","........","..IGLY.."]},
+ garrigue:{goal:{type:'capture',text:'Take the Spanish paymaster alive. Bring him down with steel, at arm\'s length: a shot, a grenade or a powder keg that would kill him loses everything he knows.'},
+  title:'The Spanish Paymaster',place:'The garrigue above Lunel',kind:'road',prop:'cart',next:['beziers','orb'],
+  pitch:'Rebellions run on money. This one\'s is coming up from the coast on mule-back, with a Spanish gentleman who knows who is paying whom.',boon:{panache:1,text:'A shepherd counts the mules for you: +1 Panache.'},
+  intro:"Thyme, white rock and a noise of cicadas. A mule train is coming up the track from the sea, with a neat dark man riding at the head of it who keeps one hand on a ledger. He is no soldier, and he is worth more than a regiment. Lucien wants him talking, not dead.",
+  map:["z..@..!.z","..#...#..",".4.....4.","....T....","#...K...#","..4...4..","....*....",".........","..IGLY..."]},
+ beziers:{goal:{type:'escort',who:"The King's Commissioner",look:'commissioner',text:"Bring the King's commissioner to a green square at the far gate. He cannot fight."},
+  title:'The Hôtel de Ville',place:'Béziers',kind:'court',prop:'barrow',next:['fresquel','gaston'],
+  pitch:'The Duke has locked up the King\'s commissioners. Fetch one out, so that the King hears what is being done in his name.',boon:{heal:3,text:'A baker who thinks the Duke is a fool feeds you: everyone mends a little.'},
+  intro:"Béziers, in the blue hour before dawn. The King's commissioner has been a prisoner in the town hall for three weeks, and has spent them writing down everything he heard. He comes out blinking, with ink on his cuffs, into a courtyard full of town levies who have just been woken.",
+  map:["..E..E..",".4.!..4.","#......#","..T..z..",".&..K...","#....T.#","..4..*..",".IGLY...","...C...."]},
+ orb:{goal:{type:'hold',turns:5,spawn:'4',text:'Hold the ford for five turns while the royal vanguard comes up. The levies have no heart for it: bring down their officer and the men near him will run.'},
+  title:'The Ford on the Orb',place:'The river Orb',kind:'docks',prop:'crate',edge:'river',next:['fresquel','gaston'],
+  pitch:'Marshal Schomberg is marching into Languedoc. Hold the river crossing open for him.',boon:{panache:1,text:'Schomberg\'s scouts bring wine: +1 Panache.'},
+  intro:"A slow green river, a gravel ford, and the rebels coming down to it in a long untidy column. There are a great many of them. Most would rather be at home getting the harvest in, and one or two men in red sashes are making sure they are not.",
+  map:["~.4.z.~","~..!..~","~.....~",".4.T.4.","~..K..~","~.....~","..T....","~..*..~","~IGLY.~"]},
+ fresquel:{title:'The Bridge on the Fresquel',place:'Near Castelnaudary',kind:'road',prop:'cart',edge:'river',next:['castelnaudary'],
+  pitch:'The two armies are a day apart. Take the bridge between them with the French Guards, before the rebels break it.',boon:{heal:2,text:'The Guards share their bread: everyone mends a little.'},
+  intro:"The last day of August. A stone bridge over the little river Fresquel, the Duke's gentlemen holding the far end of it, and Marshal Schomberg's drums an hour behind you. A file of the French Guards has come up to help. The rebels have powder under the arch.",
+  map:["z..!.!..z",".4.....4.","~~~...~~~","~~~.T.~~~","~~~...~~~",".&..K..&.",".........",".J..*..J.","..IGLY...","........."]},
+ gaston:{goal:{type:'grab',text:'Seize Monsieur\'s strongbox and carry it to a green square behind you. The fight ends the moment it gets there. It is heavy: whoever carries it moves slowly.'},
+  title:'Monsieur\'s Camp',place:'The rebel camp',kind:'court',prop:'chest',next:['castelnaudary'],
+  pitch:'The King\'s brother keeps his Spanish letters in a strongbox by his bed. The King would like to read them.',boon:{panache:1,text:'A deserter draws you the camp: +1 Panache.'},
+  intro:"The camp of Gaston, Duke of Orléans, heir to the throne and the cause of all this. He is at supper. His tent is the large one with the lilies on it, his strongbox is inside, and his guards are the only men in this army who are being paid on time.",
+  map:["...z$z..&","...#.#...","#...!...#","..T...T..",".4..K..4.","#.......#","...T.*...","E.......E","E..IGLY.E"]},
+ castelnaudary:{goal:{type:'duel',text:'Take the Duke alive. First get him off his horse: break his charge by standing en garde in its path, or hem him in with two of yours beside him. Then stand beside him and choose Challenge: first to three touches. His levies run when their officers fall; his gentlemen do not.'},
+  title:'The Field of Castelnaudary',place:'Castelnaudary, 1 September 1632',kind:'road',prop:'cart',edge:'ditch',boss:true,
+  pitch:"Schomberg's army and the Duke's, across a ditch. Everyone knows how it will end except, apparently, the Duke.",
+  parley:[{text:'Isabeau: “Offer him the King\'s pardon under a white flag, in front of both armies.”',eff:{panache:3,flag:'mercy'},reply:[['montmorency','Tell His Majesty I thank him. I have given my word to his brother, and a Montmorency has only the one.'],['narr','+3 Panache. Both armies saw you ask.']]},{text:'Gaspard: “Go in beside the Guards and break his line before he can charge.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','With the musketeers! Forward!'],['narr','The Guards go in at a run; two of the rebels are down before the fight is joined.']]},{text:'Lucien: “His levies want to go home. Let it be known the King will not punish them.”',eff:{ambush:true,flag:'guile'},reply:[['levy','No hanging? Truly? ...Jacques, did you hear?'],['narr','Word runs down the rebel line. The enemy starts the fight dazed.']]}],
+  intro:"The first of September, 1632. Marshal Schomberg has the King's army drawn up behind a ditch and has no intention of leaving it. Across the field, Monsieur is hesitating, as he always does. And the Duke of Montmorency, thirty-seven years old, Marshal of France, the most admired man in the kingdom, has stopped waiting for him. He is going to charge the King's army with whoever will follow.",
+  map:["..z..&?&..z..",".4..!...!..4.","....4...4....","~~~.~~~~~.~~~",".............","..T...K...T..",".............",".J..J...J..J.","....IGLY.....","............."]}
+});
+Object.assign(ENEMY,{
+ '4':{type:'guard',look:'levy',levy:true,name:'Languedoc Levy',role:'Called-out townsman',maxhp:6,mv:2,dmg:2,info:'A townsman called out by the Duke. He fights while his officer stands. When an officer falls, the levies near him run; badly hurt, a levy throws down his arms.'},
+ z:{type:'marksman',look:'levyshot',levy:true,name:'Rebel Arquebusier',role:'Arquebus',maxhp:5,mv:2,dmg:3,info:'Shoots down a straight line, then reloads. A levy: he runs when a nearby officer falls.'},
+ '!':{type:'halberdier',look:'rebelofficer',officer:true,name:'Rebel Officer',role:'Red sash and half-pike',maxhp:9,mv:2,dmg:3,info:'He is what keeps the levies in the field. Bring him down and every levy within three squares runs.'},
+ '&':{type:'duelista',look:'cavalier',name:'Gentleman of Languedoc',role:'Sword and buckler',maxhp:8,mv:3,dmg:2,info:'One of the Duke\'s own gentlemen. He will not run. His buckler turns the first shot or knife each turn.'},
+ '@':{type:'guard',look:'paymaster',capture:true,name:'Don Esteban Ruiz',role:'Paymaster to the rebellion',maxhp:10,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'},
+ '%':{type:'guard',look:'rascas',duel:true,name:'Maître Rascas',role:'The Duke\'s master-at-arms',maxhp:12,mv:2,dmg:3,info:'Nothing touches him in a brawl. Stand beside him and choose Challenge to fight him sword to sword.'},
+ '?':{type:'cavalry',look:'montmorency',duel:true,name:'The Duc de Montmorency',role:'Marshal of France, in rebellion',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him first: break his charge en garde, or get two of yours beside him. Then choose Challenge.'}
+});
+Object.assign(ADVENTURES,{
+ languedoc:{title:'The Duke of Languedoc',part:'IX',year:'1632',scale:1.5,extra:0,grunt:'4',start:'beaucaire',pitch:'The most admired man in France has risen against the King. You are sent south to stop a rebellion without killing the rebel: bring the Duc de Montmorency back alive.',foes:'The levies of Languedoc and their officers, the Duke\'s gentlemen, a Spanish paymaster, Maître Rascas and the Duc de Montmorency.'}
+});
+KEEPSAKES.languedoc={id:'foil',name:"Maître Rascas's Foil",text:'In a duel you read a feint more often.'};
+// ---- The duel: sword to sword, first to three touches ----
+const DUELP={squire:{cue:.6,noise:.16},musketeer:{cue:.4,noise:.26},captain:{cue:.25,noise:.34}};
+const DUELLISTS={
+ rascas:{hint:'Maître Rascas never attacks twice running. When his waiting game draws nothing, he feints.',w:D=>{const w={high:2,low:2,feint:3,guard:4,rest:1};if(D.last==='high'||D.last==='low'){w.high=0;w.low=0}if(D.last==='guard'&&!D.lastScore)w.feint*=3;return w}},
+ montmorency:{hint:'The Duke presses. When he scores he comes again, high. Touched, he never waits. Two attacks running leave him winded.',w:D=>{const w={high:4,low:3,feint:2,guard:1,rest:1};if(D.lastScore==='him')w.high*=3;if(D.lastScore==='you'){w.guard=0;w.feint*=2}if(D.streak>=2)w.rest*=7;return w}},
+ any:{hint:'Watch his point and his feet.',w:D=>({high:3,low:3,feint:2,guard:2,rest:1})}
+};
+function duelNext(){
+  const D=S.duel,f=S.units.find(u=>u.id===D.foe),h=S.units.find(u=>u.id===D.hero),P=DUELLISTS[f.look]||DUELLISTS.any,dp=DUELP[S.run.diff||'musketeer']||DUELP.musketeer,w=P.w(D);
+  let tot=0;for(const k in w)tot+=w[k];let r=Math.random()*tot,intent='high';for(const k in w){r-=w[k];if(r<0){intent=k;break}}
+  let tell=intent==='feint'?(Math.random()<.5?'high':'low'):intent==='rest'?'tired':intent;
+  const cueP=Math.min(.95,dp.cue+(h&&h.duel?.15:0)+(keeps(S.run,'foil')?.15:0));
+  D.cue=intent==='feint'&&Math.random()<cueP;
+  if(Math.random()<dp.noise){const o=['high','low','guard','tired'].filter(t=>t!==tell);tell=o[Math.floor(Math.random()*o.length)];D.cue=false}
+  D.intent=intent;D.tell=tell;D.read=false;D.n++;
+}
+const DUELTEXT={
+ parried:['You take his blade and answer over it. A touch!','Parry, riposte: your point is on his chest before he recovers.','You turn it and hit him on the sleeve. A touch!'],
+ wrongline:['Wrong line. His point finds you.','You parry air; he does not miss.','He comes in under your guard.'],
+ stop:['You lunge into his attack, and his point arrives first.','Two blades, one target: yours. He was already coming.'],
+ feinted:['A feint! Your parry goes to the wrong place and his point comes round it.','He shows you one line and hits the other.'],
+ through:['You go straight through his feint. A touch!','While he is busy deceiving you, you simply hit him.'],
+ waited:['He was waiting for exactly that: parry, riposte.','You lunge onto a closed door, and the door hits back.'],
+ drawn:['Your feint draws his parry, and you come in behind it. A touch!','He parries a blade that is not there. Yours is elsewhere. A touch!'],
+ open:['He is winded and wide open. A touch!','He is a half-second slow, and that is enough. A touch!'],
+ nothing:['Blades tick together and part. Nothing in it.','You circle. Neither of you likes what you see.','A pause, both points level.'],
+ missed:['He was only catching his breath. A chance gone.','He was open, and you were busy guarding.'],
+ back:['You give ground, out of distance.','You step back and let it go by.']
+};
+const dpick=a=>a[Math.floor(Math.random()*a.length)];
+function duelMove(m){
+  const D=S.duel;if(!D||D.done)return null;const f=S.units.find(u=>u.id===D.foe),h=S.units.find(u=>u.id===D.hero),I=D.intent;let who=null,key='nothing';
+  if(m==='back'){if(D.ground>=2)return null;D.ground++;key='back'}
+  else{D.ground=Math.max(0,D.ground-1);
+    if(I==='high'||I==='low'){if((m==='phigh'&&I==='high')||(m==='plow'&&I==='low')){who='you';key='parried'}else if(m==='lunge'){who='him';key='stop'}else{who='him';key='wrongline'}}
+    else if(I==='feint'){if(m==='phigh'||m==='plow'){who='him';key='feinted'}else if(m==='lunge'){who='you';key='through'}}
+    else if(I==='guard'){if(m==='lunge'){who='him';key='waited'}else if(m==='feint'){who='you';key='drawn'}}
+    else if(I==='rest'){if(m==='lunge'||m==='feint'){who='you';key='open'}else key='missed'}}
+  if(who==='you')D.you++;if(who==='him')D.him++;
+  D.streak=(I==='high'||I==='low')?(D.streak|0)+1:0;D.last=I;D.lastScore=who;
+  const text=dpick(DUELTEXT[key]),res={text,who,intent:I,move:m,you:D.you,him:D.him,done:false,won:false};
+  say(`The duel: ${text}`);
+  if(D.you>=3||D.him>=3){res.done=true;res.won=D.you>=3;S.duel=null;
+    if(res.won){f.alive=false;f.taken=true;f.hp=0;say(`${f.name} lowers his point. “Enough. I am your prisoner.”`);fx(f.x,f.y,'Yields','gold');panache(4,'the duel is won',f.x,f.y);checkEnd()}
+    else{say(`${h.name} is beaten back, bleeding. ${f.name} salutes and waits.`);const d=h.duel?3:4;h.hp=Math.max(0,h.hp-d);fx(h.x,h.y,'-'+d,'dmg');if(h.hp<=0){h.alive=false;say(`${h.name} is down!`);checkEnd()}}}
+  else duelNext();
+  return res;
+}
+function duelRead(){const D=S.duel;if(!D||D.read||S.run.panache<2)return false;S.run.panache-=2;D.read=true;return true}
+
 let KEEPTAX=.02; // each keepsake held makes the enemy this much tougher, so the odds stay where they were
 function newRun(custom,adv,diff,kept){
   adv=ADVENTURES[adv]?adv:'letter';
@@ -940,7 +1046,7 @@ function startFight(run){
   {let k=0;for(const u of S.units)if(u.side==='enemy'&&['guard','pikeman','cutthroat'].includes(u.type))u.raider=(k++)%(S.run.diff==='squire'?4:2)===0}
   S.seed=1+Math.floor(Math.random()*1e6);S.low={};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(S.tiles[y][x]==='#'){const v=rngE(S.seed+x*131+y*17+13)();if((f.kind==='docks'&&v>=.3&&v<.55)||(f.kind==='road'&&v>=.55&&v<.75))S.low[x+','+y]=1}
-  const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound','dragon','cavalry'].includes(u.type));
+  const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound','dragon','cavalry'].includes(u.type)&&!u.duel&&!u.capture&&!u.officer);
   if(ch>=2&&grunts.length){const v=grunts.reduce((a,b)=>b.maxhp>a.maxhp?b:a);v.vet=true;v.name='Veteran '+v.name;v.maxhp+=3;v.hp=v.maxhp}
   const md=run.mods||{};run.mods=null;
   const minor=()=>S.units.filter(u=>u.side==='enemy'&&u.alive&&!['rival','spy','boss','widow','don'].includes(u.type));
@@ -960,6 +1066,10 @@ function startFight(run){
 
 function hit(t,n,cause,by){
   if(!t.alive||n<=0)return false;
+  if(t.duel&&t.side==='enemy'){say(`${t.name} turns it aside. He will answer only a challenge.`);fx(t.x,t.y,'Challenge him','note');return false}
+  if(t.capture&&t.hp-n<=0){
+    if(['keg','bomb','fire','pistol','musket','knife','charge','cold','caltrops'].includes(cause)){t.hp=0;t.alive=false;fx(t.x,t.y,'Killed','dmg');say(`${t.name} is dead.`);S.result='lost';S.why=`${t.name} is dead, and everything he knew died with him.`;return true}
+    t.hp=0;t.alive=false;t.taken=true;fx(t.x,t.y,'Taken alive','gold');say(`${t.name} throws down his sword. “Quarter!” He is taken alive.`);panache(3,'taken alive',t.x,t.y);checkEnd();return true}
   if(t.type==='boss'||t.type==='dragon'||t.chief)n=Math.max(1,n-1);
   if(t.type==='duelista'&&t.buckler&&['pistol','musket','knife'].includes(cause)){t.buckler=false;say(`${t.name} turns the shot on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
   t.hp-=n;fx(t.x,t.y,'-'+n,'dmg');
@@ -976,6 +1086,7 @@ function hit(t,n,cause,by){
       if(t.chief){t.fled=true;say(`${t.name}, bleeding, is carried from the field by his troopers.`);bark(t,'fall');panache(4,'Pappenheim is driven off',t.x,t.y)}
       else if(t.type==='spy'&&!['mill','lodge'].includes(S.run.node)){t.fled=true;say(`${t.name} breaks away and flees.`);bark(t,'flee')}
       else{say(`${t.name} falls.`);bark(t,'fall',.45)}bark(by&&by.side==='hero'?by:null,'kill',.6);
+      if(t.officer){const run=enemies().filter(e=>e.levy&&dist(e,t)<=3);if(run.length){for(const e of run){e.alive=false;e.fled=true;fx(e.x,e.y,'Runs','note')}say(run.length>1?`Their officer is down, and ${run.length} levies throw away their pikes and run.`:'Their officer is down, and a levy runs for home.');panache(1,'the levies break',t.x,t.y)}}
       if(t.type==='rival'){S.run.rivalSlain=(S.run.rivalSlain|0)+1;S.run.rivalFled=false;panache(2,'the rival is beaten',t.x,t.y)}
       if(t.type==='spy')panache(2,t.fled?'the spymistress is routed':'the spymistress is taken',t.x,t.y);
       if(t.type==='boss')panache(4,'the Captain falls',t.x,t.y);
@@ -997,6 +1108,7 @@ function hit(t,n,cause,by){
     let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'9',x,y,1);fx(x,y,'Reinforcements','note');n2++}}}
   if(t.type==='boss'&&!t.phase2&&t.hp<=t.maxhp/2){t.phase2=true;t.mv=3;bark(t,'phase');say(`${t.name} roars for his men.`);
     let n2=0;for(let y=0;y<2&&n2<1;y++)for(let x=0;x<W&&n2<1;x++){if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(t.spawn||'g',x,y,1);fx(x,y,'Reinforcements','note');n2++}}}
+  if(t.levy&&t.alive&&t.hp<=2&&by&&by.side==='hero'){t.alive=false;t.fled=true;say(`${t.name} throws down his arms and runs.`);fx(t.x,t.y,'Gives up','note');checkEnd();return true}
   bark(t,'hurt',t.side==='hero'?.22:t.type==='boss'?.35:.12);if(by&&by!==t)bark(by,'hit',.14);
   return false;
 }
@@ -1118,7 +1230,7 @@ function heroSword(u,e,d){
 function shoveOutcome(u,e){
   const dx=e.x-u.x,dy=e.y-u.y,nx=e.x+dx,ny=e.y+dy,t=tileAt(nx,ny);
   if(t==='#'||t==='T')return {kind:'wall',dmg:1+u.slam};
-  if(t==='~')return ['rival','spy','boss','don','widow'].includes(e.type)?{kind:'brink',dmg:1+u.slam}:{kind:'over',dmg:e.hp};
+  if(t==='~')return ['rival','spy','boss','don','widow'].includes(e.type)||e.duel||e.capture||e.chief?{kind:'brink',dmg:1+u.slam}:{kind:'over',dmg:e.hp};
   if(t==='K')return {kind:'keg',dmg:4,nx,ny};
   const o=unitAt(nx,ny);if(o)return {kind:'unit',dmg:1+u.slam,other:o};
   return {kind:'move',dmg:1,nx,ny};
@@ -1148,7 +1260,7 @@ const ACTIONS={
   targets:u=>adjEnemies(u).map(e=>{const o=shoveOutcome(u,e);return {x:e.x,y:e.y,label:o.kind==='keg'?'Boom':o.kind==='over'?'Over':o.kind==='move'?'':'Slam'}}),
   exec:(u,t)=>{const e=unitAt(t.x,t.y),o=shoveOutcome(u,e);anim('melee',u,e);
    if(o.kind==='wall'){say(`${u.name} slams ${e.name} into the ${tileAt(e.x+(e.x-u.x),e.y+(e.y-u.y))==='T'?S.fight.prop:(S.fight.wall||'wall')}.`);hit(e,o.dmg,'slam',u)}
-   else if(o.kind==='over'){say(`${u.name} sends ${e.name} over the edgeinto the ${S.fight.edge||'water'}.`);fx(e.x,e.y,'Over!','gold');hit(e,o.dmg,'slam',u)}
+   else if(o.kind==='over'){say(`${u.name} sends ${e.name} over the edge into the ${S.fight.edge||'water'}.`);fx(e.x,e.y,'Over!','gold');hit(e,o.dmg,'slam',u)}
    else if(o.kind==='brink'){say(`${e.name} teeters on the brink and claws back, bruised.`);hit(e,o.dmg,'slam',u)}
    else if(o.kind==='unit'){say(`${u.name} hurls ${e.name} into ${o.other.name}.`);hit(e,o.dmg,'slam',u);hit(o.other,1,'slam',u)}
    else if(o.kind==='keg'){say(`${u.name} shoves ${e.name} onto a powder keg.`);hit(e,1,'slam',u);explode(o.nx,o.ny,u)}
@@ -1215,6 +1327,9 @@ const ACTIONS={
  spare:{name:'Spare pistol',desc:()=>`A loaded pistol, picked up off the floor. One heavy shot at anything in clear sight; long shots miss more often. One use.`,
   targets:u=>shots(u,'enemy',7).filter(o=>o.v).map(o=>({x:o.x,y:o.y,label:range(o.n)})),
   exec:(u,t)=>{useItem(u,'spare');anim('shot',u,t);const n=reachShot(u,t);if(!shotHits(n)){say(`${u.name} fires the spare pistol and misses.`);fx(t.x,t.y,'Miss','note');return}const e=unitAt(t.x,t.y);say(`${u.name} fires the spare pistol at ${e.name}.`);hit(e,5,'pistol',u)}},
+ challenge:{name:'Challenge',desc:()=>'Call him out, sword to sword, first to three touches. Read how he stands and choose your answer. Win, and he is your prisoner; lose, and you are cut and thrown back.',
+  targets:u=>enemies().filter(e=>e.duel&&dist(e,u)===1&&!(e.type==='cavalry'&&!e.unhorsed)).map(e=>({x:e.x,y:e.y,label:'Duel'})),
+  exec:(u,t)=>{const e=unitAt(t.x,t.y);S.duel={hero:u.id,foe:e.id,you:0,him:0,ground:0,n:0,streak:0,last:null,lastScore:null};e.aim=null;say(`${u.name} salutes ${e.name}. “Monsieur. Sword to sword.”`);fx(e.x,e.y,'En garde!','gold');duelNext()}},
  fuse:{name:'Light the fuse',desc:()=>'Set a slow match to the powder keg beside you. It goes up when your turn ends, scorching everyone next to it: light it, then use your move to get clear.',
   targets:u=>{const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=u.x+dx,y=u.y+dy;if((dx||dy)&&tileAt(x,y)==='K'&&!(S.loose||[]).some(b=>b.c[0]===x&&b.c[1]===y))out.push({x,y,label:'Fuse'})}return out},
   exec:(u,t)=>{(S.loose=S.loose||[]).push({c:[t.x,t.y],name:'fuse',dmg:0,fuse:true});say(`${u.name} lights the fuse. Run!`);fx(t.x,t.y,'Lit!','boom')}},
@@ -1228,7 +1343,7 @@ const ACTIONS={
 };
 const KIT={duelist:['lunge','guard','kick'],bruiser:['strike','shove','kick'],schemer:['pistol','stab','swap','kick']};
 function actionsFor(u){
-  return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
+  return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
     const a=ACTIONS[id],targets=a.targets?a.targets(u):null;
     return {id,name:a.name,desc:a.desc(u),targets,enabled:!u.acted&&(targets===null||targets.length>0)};
@@ -1245,6 +1360,7 @@ function checkEnd(){
   if(!mus.length){S.result='lost';return}
   if(g.type==='escort'&&cr&&!cr.alive){S.result='lost';S.why=g.lost||`${cr.name} has fallen.`;return}
   if(g.type==='escort'&&cr&&cr.alive&&onExit(cr)){S.result='won';say(`${cr.name} is through!`);return}
+  if((g.type==='duel'||g.type==='capture')&&S.units.some(u=>u.taken)){S.result='won';return}
   if(g.type==='reach'){const c=mus.find(onExit);if(c){S.result='won';say(`${c.name} is over the top!`);return}}
   if(g.type==='blast'&&!S.tiles.some(r=>r.includes('K'))){S.result='won';say('The last magazine goes up. Time to be elsewhere!');return}
   if(g.type==='grab'){const c=heroes().find(h=>(h.items||[]).includes('chest')&&onExit(h));if(c){S.result='won';say(`${c.name} carries the chest to safety.`);return}}
@@ -1289,6 +1405,7 @@ function aimDir(e){
 }
 function enemyAct(e){
   if(e.type==='ally'){allyAct(e);return}
+  if(S.duel&&S.duel.foe===e.id)return;
   if(e.type==='cavalry'&&e.alive&&!S.result&&!(e.stunned>0)&&!e.blind){cavalryAct(e);return}
   if(S.fight.goal&&S.fight.goal.breach&&e.raider&&e.alive&&!(e.stunned>0)&&['guard','pikeman','cutthroat'].includes(e.type)&&!heroes().some(h=>adj(h,e))){
     // some of them do not want a fight: they want to get through
@@ -1411,13 +1528,14 @@ function iceCheck(){
 // Fire spreading through a burning town, a few squares every turn.
 function spreadBlaze(n){const B=S.blaze||[];for(let i=0;i<n;i++){const c=[];for(const b of B)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=b.x+dx,y=b.y+dy;if(tileAt(x,y)==='.'&&!B.some(q=>q.x===x&&q.y===y)&&!onExit({x,y})&&!c.some(q=>q.x===x&&q.y===y))c.push({x,y})}
   if(!c.length)return;const p=c[Math.floor(Math.random()*c.length)];B.push(p)}if(n)say('The fire spreads.')}
+function unhorse(e,why){if(!e.duel||e.unhorsed)return;e.unhorsed=true;e.type='guard';e.look=e.look+'foot';e.aim=null;e.stunned=1;fx(e.x,e.y,'Unhorsed','gold');say(`${why} ${e.name} is on foot, sword in hand. Now he can be challenged.`)}
 // A cavalry charge: down the line marked last turn, over everyone in it, unless someone en garde, or a pike, breaks it.
 function charge(e){
   const cells=laneCells(e);e.aim=null;say(`${e.name} charges!`);bark(e,'fire',.7);let last=null;
   for(const [x,y] of cells){const u=unitAt(x,y);
     if(u&&u!==e){
       if(u.side==='hero'&&(u.guard||u.pike)){u.guard=false;say(`${u.name} stands firm and breaks the charge!`);fx(x,y,'Charge broken','gold');if(!NPC(u))panache(2,'broke the charge',x,y);
-        anim('melee',u,e);if(last){e.x=last[0];e.y=last[1]}hit(e,3,'pike',u);if(e.alive)e.stunned=1;return}
+        anim('melee',u,e);if(last){e.x=last[0];e.y=last[1]}hit(e,3,'pike',u);if(e.alive)e.stunned=1;unhorse(e,'His horse goes down under him.');return}
       anim('melee',e,u);fx(x,y,'Ridden down','note');hit(u,e.dmg+1,'charge',e);if(S.result)return}
     else if(!u)last=[x,y]}
   if(last){e.x=last[0];e.y=last[1]}
@@ -1444,6 +1562,7 @@ function allyAct(a){
 function beginPlayerPhase(){
   S.phase='player';S.turn++;S.heroic=false;
   const g=S.fight.goal||{};
+  for(const e of enemies())if(e.duel&&e.type==='cavalry'&&!e.unhorsed&&heroes().filter(h=>adj(h,e)).length>=2)unhorse(e,'Hemmed in on both sides, he is pulled from the saddle.');
   if(g.breach&&!S.result){const b=enemies().find(e=>S.gap[e.x+','+e.y]);if(b){S.result='lost';S.why=`${b.name} is through the gap, and the line is broken.`;return}}
   if(g.spread&&!S.result)spreadBlaze(g.spread);
   if(g.type==='reach'&&S.turn>g.turns){S.result='lost';S.why='The horn sounds from the cliff top. The garrison is waiting, and the climb is lost.';return}
@@ -1515,7 +1634,7 @@ function importState(d){
   S.units=S.units.map(u=>u.heroKey?run.heroes[u.heroKey]:u);
   return S;
 }
-return {get GAP(){return S&&S.gap},NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
+return {duelMove,duelRead,DUELLISTS,get GAP(){return S&&S.gap},NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
   endPlayerTurn,enemyAct,beginPlayerPhase,lanes,inFormation,finishFight,offers,applyUpgrade,exportState,importState,unitAt,tileAt};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
@@ -2042,8 +2161,8 @@ function buildFigure(o){
     for(const [px,py] of [[0,.775],[0,.555],[-.068,.695],[.068,.695]]){const fl=ball(.013,trim,8,6);fl.position.set(px,py,z+s*.004);f.add(fl)}
     const sk=box(.022,FEM?.22:.12,.008,trim);sk.position.set(0,FEM?.33:.42,s*(FEM?.17:.138)*W);sk.rotation.x=-s*(FEM?.34:.3);f.add(sk);
   }
-  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8',casale:'#3a6ea8',north:'#e9c94a'};
-    o.honours.slice(0,8).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
+  if(o.honours&&o.honours.length&&!o.dress){const HC={letter:'#9fd8ff',silver:'#d8dce4',rochelle:'#e9c94a',dupes:'#d8303c',dragon:'#3f8a4f',tower:'#f4f1e8',casale:'#3a6ea8',north:'#e9c94a',languedoc:'#7a1a2a',corbie:'#5a8a4a'};
+    o.honours.slice(0,10).forEach((id,i)=>{const x=(.04+.026*(i%2))*W,y=.772-.028*Math.floor(i/2),z=FEM?fsz(x,y,1)+.003:Math.sqrt(Math.max(1e-6,.0158-(x/W)**2))*.78*W+.004;
       const rs=ball(.0115,pm(HC[id]||'#e9c94a',{roughness:.3}),10,8);rs.scale.z=.45;rs.position.set(x,y,z);f.add(rs);const ct=ball(.0045,brass,6,5);ct.position.set(x,y,z+.005);f.add(ct);
       f.add(box(.008,.02,.003,pm(HC[id]||'#e9c94a')).translateX(x).translateY(y-.016).translateZ(z-.001))})}
   if(o.armour){
@@ -2824,8 +2943,9 @@ function sync3D(){
   {const nb=$('#next');if(nb&&G.ok)nb.hidden=!playing;}
   for(const v of S.units){
     let o=G.units.get(v.id);
-    if(!v.alive){if(o&&o.dying<0){o.dying=0;if(v.fled){const hs=S.units.filter(h=>h.side==='hero'&&h.alive);let dx=0,dz=0;for(const h of hs){dx+=v.x-h.x;dz+=v.y-h.y}if(Math.abs(dx)+Math.abs(dz)<.01){dx=0;dz=-1}const L=Math.hypot(dx,dz);o.flee={x:dx/L,z:dz/L};o.face=Math.atan2(dx,dz)}const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}}continue}
-    if(!o||o.dying>=0){o=buildUnit(v);o.root.position.set((v.x-OX),0,(v.y-OZ));o.cx=v.x;o.cy=v.y;G.world.add(o.root);G.units.set(v.id,o)}
+    if(!v.alive){if(o&&o.dying<0){o.dying=0;if(v.taken){o.flee={x:0,z:1};o.face=0}else if(v.fled){const hs=S.units.filter(h=>h.side==='hero'&&h.alive);let dx=0,dz=0;for(const h of hs){dx+=v.x-h.x;dz+=v.y-h.y}if(Math.abs(dx)+Math.abs(dz)<.01){dx=0;dz=-1}const L=Math.hypot(dx,dz);o.flee={x:dx/L,z:dz/L};o.face=Math.atan2(dx,dz)}const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}}continue}
+    if(o&&o.dying<0&&o.lookKey!==undefined&&o.lookKey!==v.look){G.world.remove(o.root);const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}G.units.delete(v.id);o=null}
+    if(!o||o.dying>=0){o=buildUnit(v);o.lookKey=v.look;o.root.position.set((v.x-OX),0,(v.y-OZ));o.cx=v.x;o.cy=v.y;G.world.add(o.root);G.units.set(v.id,o)}
     if(o.cx!==v.x||o.cy!==v.y){o.from=o.root.position.clone();o.from.y=0;o.to=new T.Vector3((v.x-OX),0,(v.y-OZ));o.t=0;o.cx=v.x;o.cy=v.y}
     if(v.hp<o.hp)o.shake=1;o.hp=v.hp;
     const foes=S.units.filter(u=>u.alive&&u.side!==v.side);
@@ -3361,6 +3481,7 @@ const ICON={
 };
 
 function render(){
+  duelScreen();
   if(!S)return;
   $('#pan').textContent=run.panache;
   $('#place').textContent=`${ROMAN[run.fight]||''}. ${S.fight.title}`;
@@ -3586,7 +3707,7 @@ SCRIPTS.pass.outro.splice(1,0,['L','Don Rodrigo\'s strongbox. A receipt for fort
 let TQ=null,pickDiff='musketeer';try{const v=localStorage.getItem('afo-diff');if(['squire','musketeer','captain'].includes(v))pickDiff=v}catch(e){}
 const fillR=t=>String(t).replace(/\{R\}/g,E.royalName(run)).replace(/\{r\}/g,run.royal||'princess');
 function talk(lines,next){
-  const L=(lines||[]).filter(([k])=>k!=='Y'||run.heroes.Y).filter(([k])=>k!=='rival?'||run.rivalFled).filter(([k])=>k!=='choice'||E.parleyOptions(run).length).map(([k,t])=>[k==='rival?'?'rival':k,fillR((t||'').replace(/\{Y\}/g,run.heroes.Y?run.heroes.Y.name:'the recruit'))]);
+  const L=(lines||[]).filter(([k])=>k!=='Y'||run.heroes.Y).filter(([k])=>k!=='rival?'||run.rivalFled).filter(([k])=>{const m=k.match(/\?(!?)(\w+)$/);return !m||(!!(run.flags||{})[m[2]])===(m[1]!=='!')}).map(([k,t])=>[k.replace(/\?!?\w+$/,''),t]).filter(([k])=>k!=='choice'||E.parleyOptions(run).length).map(([k,t])=>[k==='rival?'?'rival':k,fillR((t||'').replace(/\{Y\}/g,run.heroes.Y?run.heroes.Y.name:'the recruit'))]);
   if(!L.length){next();return}
   TQ={lines:L,i:0,next,saveAs:talk.saveAs||null};talk.saveAs=null;screen='talk';show();
 }
@@ -3689,7 +3810,7 @@ function welcomeScreen(add,go){
   for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
     ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
     ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
-    ['Eight missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes; then a dragon in the Ardennes, a diamond in the Tower of London, a war over the Alps, and the Lion of the North.']])
+    ['Nine missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes; then a dragon, a diamond in the Tower of London, a war over the Alps, the Lion of the North, and a duel with the last Montmorency.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
   {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
@@ -3753,7 +3874,7 @@ function show(){
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
     recruitCard(add);
-    add('p','','Eight commissions. The first four tell one story, from 1625 to 1630, and read best from I to IV; then a tall tale of Gaspard’s, a night’s work in London, the King’s war in Italy, and a winter ride to the King of Sweden. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
+    add('p','','The first four commissions tell one story, from 1625 to 1630, and read best from I to IV. After them come a tall tale of Gaspard’s, a night’s work in London, the King’s war in Italy, a winter ride to the King of Sweden, and the rebellion of the Duke of Languedoc. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
     const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
@@ -4016,7 +4137,7 @@ function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow',
   if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
 // The recruit's service: what they have done, what they are called for it, and what they carry.
 const DEEDS={letter:"carried the Queen's letter to Calais",silver:"brought the King's silver back from Roncevaux",rochelle:'saved the sea wall at La Rochelle',dupes:"stood at the King's door at Versailles"};
-const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','Hero of Two Kingdoms','The Legend of the Company'];
+const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','Hero of Two Kingdoms','Marshal’s Right Hand','The Legend of the Company'];
 // ---- Missions V and VI: scenes, travel, maps (2026-12-03) ----
 Object.assign(FOES,{dragonsworn:'Dragon-sworn Knight',crossbow:'Crossbowman',firepriest:'Fire-priest',ashwolf:'Ash Wolf',garin:'Sir Garin the Dragon-sworn',dragon:'The Dragon',watch:'Watchman',cutpurse:'Cutpurse',warder:'Yeoman Warder',lion:'Tower Lion',bess:'Black Bess',blackwood:'Sir Hugh Blackwood',page:'The Royal Page',english:'Trained Band',queen:'The Queen of England'});
 LOOK.queen={dress:true,bare:true,hair:'#2a1c12',tabard:'#2c50bd',cross:'#e9c94a',noCross:true,doublet:'#2c50bd',glove:'#f4f1e8',skin:'#f0d2b8',weapon:'none'};
@@ -4317,6 +4438,154 @@ Object.assign(STAGE,{
  werben:{sky:'noon',tint:'#e0d0a0',T:'gabion',H:['gabion','cannon','*'],back:['ramparts','church'],k:{ground:'#6a6a3a',fog:[22,46]}},
  breitenfeld:{sky:'autumn',tint:'#e8d8a8',H:['hay','cannon','*'],back:['windmill','city'],k:{ground:'#7a6a3a',bg:'#c8a870',fog:[26,52]}}
 });
+// ---- Mission IX: The Duke of Languedoc — looks, lines, scenes, map, stages, and the first-person duel (2026-12-11) ----
+Object.assign(LOOK,{
+ levy:{hat:'#6a5a44',band:'#3a2a1c',noPlume:true,tabard:'#8a7a5a',cross:'#c8402f',noCross:true,doublet:'#b8a888',breeches:'#4a4238',stache:'#4a3424',hair:'#4a3424',weapon:'broad'},
+ levyshot:{hat:'#5a4a38',band:'#c8402f',noPlume:true,tabard:'#7a6a4a',cross:'#c8402f',noCross:true,bandolier:true,doublet:'#c8b898',breeches:'#3a342c',beard:'#3a2a1c',hair:'#3a2a1c',weapon:'musket'},
+ rebelofficer:{hat:'#2a2620',band:'#c8402f',plume:'#c8402f',plume2:'#f4f1e8',tabard:'#3a3a48',cross:'#c8402f',noCross:true,sash:'#c8402f',doublet:'#d8d0c0',breeches:'#2a2a34',stache:'#2a1c12',goatee:true,hair:'#2a1c12',weapon:'halberd'},
+ cavalier:{hat:'#2a2a3a',band:'#e9c94a',plume:'#c8402f',plume2:'#e9c94a',tabard:'#7a1a2a',cross:'#e9c94a',noCross:true,sash:'#e9c94a',cape:'#3a1a22',doublet:'#e7dfcc',breeches:'#2a2a3a',stache:'#3a2a1c',goatee:true,hair:'#3a2a1c',weapon:'rapier',offhand:true},
+ paymaster:{hat:'#16161a',band:'#c8402f',noPlume:true,tabard:'#22222a',cross:'#c8402f',noCross:true,sash:'#e0b040',doublet:'#f4f1e8',breeches:'#16161a',boot:'#16161a',stache:'#16120e',goatee:true,hair:'#16120e',weapon:'rapier'},
+ rascas:{bare:true,hair:'#9a968a',tabard:'#4a4a52',cross:'#e9c94a',noCross:true,sash:'#16161a',doublet:'#d8d0c0',breeches:'#2a2a30',glove:'#16161a',stache:'#9a968a',goatee:true,weapon:'rapier'},
+ montmorency:{mounted:true,coat:'#c8c4b8',cloth:'#7a1a2a',helmet:true,armour:true,plate:'#c8ccd4',tabard:'#7a1a2a',cross:'#e9c94a',cape:'#e9c94a',sash:'#f4f1e8',doublet:'#e7dfcc',breeches:'#3a1a22',stache:'#3a2a1c',goatee:true,hair:'#3a2a1c',wide:true,weapon:'broad'},
+ commissioner:{hat:'#16161a',band:'#3a3a40',noPlume:true,tabard:'#2a2a34',cross:'#f4f1e8',noCross:true,doublet:'#f4f1e8',breeches:'#16161a',beard:'#8a8478',hair:'#8a8478',weapon:'none'},
+ schomberg:{hat:'#2a2a30',band:'#e9c94a',plume:'#f4f1e8',plume2:'#2c50bd',armour:true,plate:'#8a8e98',tabard:'#2a4a8a',cross:'#e9c94a',noCross:true,sash:'#f4f1e8',doublet:'#e7dfcc',breeches:'#2a2a3a',beard:'#a8a498',hair:'#a8a498',wide:true,weapon:'none'}
+});
+LOOK.montmorencyfoot=Object.assign({},LOOK.montmorency,{mounted:false,bare:true,helmet:false,weapon:'rapier'});
+Object.assign(ENEMY_TAG,{levy:'Levy',levyshot:'Arquebus',rebelofficer:'Officer',cavalier:'Gentleman',paymaster:'Paymaster',rascas:'Rascas',montmorency:'The Duke',montmorencyfoot:'The Duke'});
+Object.assign(FOES,{levy:'Languedoc Levy',levyshot:'Rebel Arquebusier',rebelofficer:'Rebel Officer',cavalier:'Gentleman of Languedoc',paymaster:'Don Esteban Ruiz',rascas:'Maître Rascas',montmorency:'The Duc de Montmorency',montmorencyfoot:'The Duc de Montmorency',commissioner:"The King's Commissioner",schomberg:'Marshal Schomberg'});
+Object.assign(LINES,{
+ levy:{taunt:["For the Duke! ...I suppose.","We don't want trouble, monsieur.","The officer says stand, so we stand.","My vines want picking, and here I am.","Languedoc! Languedoc!","Keep together, lads."],hit:["Sorry!","For Monseigneur!","I got one!"],hurt:["I'm a cooper, not a soldier!","Mother of God!","That's enough for me!"],fall:["Tell my wife... the harvest...","I never wanted...","For the Duke..."]},
+ levyshot:{taunt:["Is it loaded? I think it's loaded.","Stand back, I've a gun.","The officer says shoot the blue ones."],aim:["Steady, steady...","Close one eye. Which eye?","Now!"],hit:["I hit one! I hit one!"],hurt:["Ow! Not fair!","I want to go home."],fall:["Should have stayed... in Nîmes..."]},
+ rebelofficer:{taunt:["Stand, you dogs! Stand for your Duke!","The first man who runs, I shoot.","Languedoc does not kneel to a cardinal.","Hold the line or hang for it!"],hit:["That is how it is done!","For Montmorency!","Back, King's man!"],hurt:["Stand fast, damn you!","A scratch. Hold!"],fall:["Don't... let them... run..."]},
+ cavalier:{taunt:["For Montmorency, and no quarter asked!","My family has followed his for three hundred years.","A musketeer! Better sport than Schomberg's clerks.","The Duke's word is my word."],hit:["Touché!","For the Duke!","Languedoc steel!"],hurt:["Well struck.","It is nothing.","Again, monsieur!"],fall:["I kept... my word...","Tell the Duke... I stood..."]},
+ paymaster:{taunt:["I am a man of business, señores. This is most irregular.","Touch the ledger and I shall be very cross.","His Catholic Majesty's accounts are not for French eyes."],hit:["Forgive me.","A deduction."],hurt:["¡Dios! My sleeve!","This will go in my report.","Careful! I am worth more whole."],fall:["Quarter!"]},
+ rascas:{taunt:["Forty years with a foil in my hand. Come, then.","The Duke learned from me. You will learn too.","Keep your friends off me, and I shall keep mine off you."],hit:["Slow.","Your elbow is out.","Again. Properly, this time."],hurt:["Hm. Not bad.","Somebody taught you."],fall:["Well fenced..."]},
+ montmorency:{taunt:["Montmorency! To me, who loves me!","I have given my word, messieurs. Stand aside.","Tell the King I am sorry for it. And stand aside.","A ditch and a marshal. I have jumped worse."],fire:["Montmorency! Charge!","Follow me who will!","Over the ditch!"],hit:["For my word's sake.","Forgive me, monsieur.","Stand aside, I say!"],hurt:["It is nothing.","Another. I have stopped counting."],fall:["Then it is finished."]},
+ montmorencyfoot:{taunt:["On foot, then. It makes no difference.","Come, monsieur. One of us must end this."],hit:["Forgive me.","Stand aside!"],hurt:["It is nothing."],fall:["Then it is finished."]}
+});
+Object.assign(SCRIPTS,{
+ beaucaire:{intro:[['narr','Beaucaire, on the Rhône, in the heat of July. Across the bridge of boats lies Languedoc, and Languedoc has risen.'],['L','The King\'s letter offers him a full pardon if he lays down his arms. I have read it. It is even sincere.'],['G','You read the King\'s letter?'],['L','I read everybody\'s letters.'],['rebelofficer','No King\'s men cross this bridge! Stand to, you weavers, stand to!'],['levy','Must we, Captain? They look as if they know how.']],
+  outro:[['narr','The levies are half way home already, running along the towpath with their pikes left in a heap.'],['I','They do not hate the King. They love their Duke. That is harder to fight.'],['L','Two roads. We may ride openly to his court at Pézenas and hand him the letter. Or we may go up into the hills and stop the Spanish money that pays for all this.'],['G','Which has dinner?'],['L','The Duke keeps the best table in France.']]},
+ pezenas:{intro:[['narr','The great hall at Pézenas. The Duc de Montmorency reads the King\'s letter standing, by a window.'],['montmorencyfoot','It is a generous letter. Tell His Majesty I thank him for it. But I have given my word to Monsieur, his brother, and I cannot take it back because the wind has changed.'],['I','Monseigneur, Monsieur will not keep his word to you.'],['montmorencyfoot','Very likely not. That is his affair. Mine is to keep mine.'],['rascas','Monseigneur is too courteous. These people came into your house to call you a traitor. With your leave, I shall answer for you.']],
+  outro:[['rascas','Forty years, and a stranger\'s blade on my chest in my own hall. Take my foil, monsieur. You have earned it.'],['montmorencyfoot','Let them go. They came with a letter and they fought fair. Messieurs, the next time we meet I shall be on a horse and less at leisure.'],['Y','He let us go.'],['L','Of course he did. That is the whole trouble with him.']]},
+ garrigue:{intro:[['narr','The garrigue above Lunel. Thyme, white rock, and a mule train coming up from the sea.'],['L','The neat one with the ledger. Don Esteban Ruiz, paymaster. He knows every name Spain has bought in France.'],['G','So we hit him.'],['L','So we hit him gently, Gaspard. Alive. A dead paymaster tells us nothing, and I want the names.'],['paymaster','Bandits! Señor Captain, earn your pay!']],
+  outro:[['paymaster','Quarter, quarter! I am a book-keeper! I shall tell you anything; I shall tell you things you did not ask.'],['L','Begin with who promised the Duke six thousand Spanish foot.'],['paymaster','Promised, yes. Sent, no. Madrid promises a great deal.'],['I','Then he is alone, and does not know it.'],['L','He knows it. He is going on anyway.']]},
+ beziers:{intro:[['narr','Béziers, before dawn. The town hall, and a prisoner with ink on his cuffs.'],['commissioner','At last. I have forty pages of notes and nobody to give them to. Is that the way out? It seems to be full of soldiers.'],['G','It is the way out. Stay behind the large musketeer. That is me.'],['rebelofficer','The prisoner! Stop them! Stand to, Béziers!']],
+  outro:[['commissioner','Forty pages, safe. The King will know which towns rose gladly and which were driven to it. It will matter, afterwards.'],['I','Will it help the Duke?'],['commissioner','No, madame. Nothing will help the Duke. But it may save a great many weavers.']]},
+ orb:{intro:[['narr','The ford on the Orb. Marshal Schomberg\'s vanguard is an hour behind you, and the rebel column is here now.'],['L','Seven hundred, perhaps. Six hundred and ninety of them wish they were elsewhere.'],['I','Then find the other ten.'],['rebelofficer','Into the water! Take the ford! I\'ll hang the first man who hangs back!']],
+  outro:[['narr','Drums on the road behind you, and then the King\'s cavalry, splashing through the ford at a trot.'],['schomberg','Schomberg. You held a river against an army with four swords?'],['G','Most of the army went home, Marshal.'],['schomberg','They generally do, if one lets them. It is the ones who do not that I must fight.']]},
+ fresquel:{intro:[['narr','The bridge on the Fresquel, at sunset. Tomorrow\'s battlefield is on the other side of it.'],['gardes','Musketeers! They have powder under the arch. If that goes, the Marshal fights with a river at his back.'],['cavalier','Hold, gentlemen! The Duke wants this bridge down by dark.'],['I','Then we want it up.']],
+  outro:[['narr','The bridge stands. Schomberg\'s army files over it by torchlight and forms up behind a ditch.'],['schomberg','I shall stand behind that ditch and let him come to me. He will, you know. He cannot help it.'],['I','Marshal, he must be taken alive. The King\'s letter says so.'],['schomberg','Then you take him. I have never met the man who could.']]},
+ gaston:{intro:[['narr','The rebel camp, after dark. The large tent with the lilies on it belongs to the heir to the throne.'],['L','Monsieur is at supper. Monsieur is always at supper. His letters from Spain are in the box by his bed.'],['G','And his guards?'],['L','Awake, alas. They are the only men in this army being paid.'],['cavalier','Who goes there? Thieves in the Prince\'s tent!']],
+  outro:[['L','Listen to this. Monsieur wrote to Madrid a fortnight ago, asking what terms he might have if he abandoned the Duke.'],['I','Before the battle. Before anything.'],['L','He is going to stand on a hill tomorrow and watch. I would wager my hat.'],['Y','Should we not tell the Duke?'],['I','We should. He will not believe us. And if he did, he would charge all the same.']]},
+ castelnaudary:{intro:[['narr','Castelnaudary, the first of September, 1632. Two armies and a ditch.'],['schomberg','There. The white horse. He has not above fifty gentlemen with him, and he is going to charge eight thousand men.'],['G','Why?'],['schomberg','Because he said he would.'],['narr','Your own three are arguing about how to take him. They do not agree.'],['choice']],
+  outro:[['narr','The Duke of Montmorency gives up his sword on the field of Castelnaudary, bleeding from more wounds than the surgeons care to count.'],['montmorencyfoot','You fence well, monsieur. I am glad it was a sword, and not a ditch full of pikes.'],['narr','On his hill, Monsieur the King\'s brother watches it all and does not come down. Within the month he has made his peace, as he always does.'],['narr?mercy','Isabeau rides to the King herself, with the white flag still in her saddle-holster. She is heard, very politely.'],['narr?guile','The levies go home unpunished, as Lucien promised. It is the one promise of that summer that is kept.'],['narr?storm','The Guards drink Gaspard\'s health that night, and the Duke\'s, in the same breath.'],['narr','Half of France begs for the Duke\'s life: the Queen, the Pope\'s nuncio, old soldiers, the crowd in the street. The King will not be moved. On the thirtieth of October, at Toulouse, the last Duke of Montmorency dies as bravely as he lived.'],['G','We brought him back alive. We did what we were sent to do.'],['I','Yes. Remember that those are not always the same thing as doing right.'],['Y','All for one?'],['I','Always. And one for all.']]}
+});
+Object.assign(PROLOGUE,{
+ languedoc:['Languedoc, summer 1632',["Henri, Duc de Montmorency, is thirty-seven. He is a Marshal of France, the governor of Languedoc, the head of the oldest noble house in the kingdom, handsome, generous, brave to the point of folly, and loved by everybody who has ever met him, including the King.","He has also just raised his province in rebellion. The King's brother Gaston, who is called Monsieur, has ridden in from exile with a few thousand hired horsemen and a promise of Spanish help, and asked the Duke for his word. The Duke gave it. He is not a man who asks what a promise will cost.","The Cardinal wants him stopped. The King wants him alive. Four musketeers are sent south with a letter of pardon in Lucien's coat, and an order none of them much likes."]]
+});
+Object.assign(JOURNEY,{
+ pezenas:['The Duke\'s country',["Languedoc in July is the colour of bread. You ride through vineyards and olive groves, and in every village somebody asks, quite pleasantly, whether you are for the Duke.","Nobody stops you. A Montmorency has governed here for a hundred years, and the Duke's safe-conduct is a nod from a man on a mule. At Pézenas the gates are open and there are flowers on the fountain.","The Duke receives you at once, in his riding clothes, and apologises for the dust. Gaspard has to be reminded twice that he is here to deliver an ultimatum."]],
+ garrigue:['Into the hills',["Lucien has had a letter from a man in Narbonne who sells fish to Spanish officers. The rebellion's money is coming by sea, to a beach near Lunel, and going up into the hills by mule.","You leave the road and climb into the garrigue: white stone, grey bushes, and a smell like a kitchen. Gaspard picks thyme as he rides and puts it in his hat.","From a ridge at noon you see them: twelve mules, an escort of rebels who would rather be asleep, and at the head a small neat man under a parasol, writing as he rides."]],
+ beziers:['A prisoner at Béziers',["When Languedoc rose, the King's commissioners were at Béziers counting taxes. The Duke had them locked in the town hall, courteously, with their own cook.","One of them has been smuggling out notes baked into loaves. The last loaf said only: I know who was forced. Come soon.","You come by night, over a wall that Gaspard is fairly sure will hold him. It does not. Fortunately the noise is taken for a cart."]],
+ orb:['The Marshal is coming',["Marshal Schomberg has crossed into Languedoc with the King's army: seven thousand foot, a thousand horse, and no hurry at all. He wants the ford on the Orb kept open until he arrives.","You reach it at noon. It is a pretty place: poplars, a gravel bar, kingfishers. Lucien counts the dust on the far road and stops being pleased.","They are townsmen, mostly, in their own coats, carrying whatever was on the wall at home. Here and there among them walks a man in a red sash, with a half-pike, looking at their backs."]],
+ fresquel:['The last evening',["The two armies have found each other at last, near a small town called Castelnaudary where they make a famous dish of beans. Gaspard has asked about it at every house.","Between them runs the Fresquel, a river you could throw a hat across, with one stone bridge. Schomberg needs it standing. The Duke has sent some of his own gentlemen to see that it does not.","A file of the French Guards comes up the road to join you, led by a sergeant you last saw on a barricade in the Alps. “You again,” he says. “Good. It goes better when you are there.”"]],
+ gaston:['A prince at supper',["The rebel camp is two camps. In one, the Duke's gentlemen sharpen swords and write to their wives. In the other, Monsieur's hired cavalry play cards and complain about their pay.","Lucien walks through the second one in a borrowed cloak as if he owned it. Nobody stops a man who looks bored.","Monsieur's tent is of blue silk, sewn with gold lilies. From inside comes a clatter of silver and a high voice explaining, at length, what he would do if he were King."]],
+ castelnaudary:['The first of September',["Schomberg has put his army behind a ditch on the slope above the Fresquel, with his musketeers lying down in the vines. He has two men to the Duke's one in the line that matters, and he means to do nothing whatever until he is attacked.","Across the field, the rebel army is still coming up. Monsieur wants to wait for the guns. Monsieur always wants to wait for something.","Then a single trumpet sounds, and a man in gilt armour on a pale horse rides out in front of the rebel line, turns in his saddle to say something to the gentlemen behind him, and puts his horse straight at the ditch."]]
+});
+Object.assign(ADVUI,{
+ languedoc:{move:'The rebels move',reply:'The rebels reply',routeEy:'the road through Languedoc',routeP:'Two ways on. The Duke is ahead of you on both.',
+  lostEy:'The Duke rides on',lostP:'The rebellion spreads, and the King\'s pardon is still in Lucien\'s coat, unread.',
+  wonEy:'Toulouse · the thirtieth of October, 1632',wonH:'The last Montmorency',wonP:'You took the Duke alive, as you were ordered. The rebellion ended in an afternoon, and Languedoc was spared a war. What the King did with his prisoner was not yours to decide.',
+  thread:'Lucien still has the King\'s letter of pardon. He never did find the right moment to burn it.',
+  prizes:[{t:'A Sprig of Thyme',s:'Rode through Languedoc',c1:'#7a8a4a',c2:'#c8b890'},{t:'The Marshal\'s Commendation',s:'Schomberg\'s Right Hand',c1:'#8a8e98',c2:'#2a4a8a'},{t:'A Montmorency Glove',s:'The Duke\'s Last Opponent',c1:'#e9c94a',c2:'#7a1a2a'}]}
+});
+MAPS.languedoc={pos:{beaucaire:[272,74,'Beaucaire','l'],garrigue:[224,40,'The garrigue','t'],pezenas:[214,116,'Pézenas','b'],orb:[158,54,'The Orb','t'],beziers:[160,132,'Béziers','b'],gaston:[100,62,'Monsieur’s camp','t'],fresquel:[96,134,'The Fresquel','b'],castelnaudary:[40,98,'Castelnaudary','t']},
+  deco:()=>mSea('M0 225H300V176C262 166 226 186 186 178S110 168 70 184S20 196 0 190Z','Mer Méditerranée',120,212,0,10)+mRiver('M290 0C284 30 292 60 284 90S288 140 280 176','Rhône',292,40,86)+mRiver('M150 0C160 30 150 50 158 54S166 110 176 176','Orb',170,90,80)+
+   mTown(18,140,'Toulouse','r')+mTown(246,150,'Montpellier','l')+mHills(60,24,4,5)+mHills(250,16,3,9)+mPeaks(190,14,3,21)+mVines(120,96,2)+mVines(232,84,2)+mTrees(40,50,5,7,26)+
+   mCompass(22,22)+mCartouche(96,4,116,'The Rebellion of Languedoc','Anno 1632')};
+DEEDS.languedoc='took the Duke of Montmorency alive at Castelnaudary';
+Object.assign(STAGE,{
+ beaucaire:{sky:'noon',tint:'#e8dcc0',H:['sacks','*','cask'],back:['castle','city']},
+ pezenas:{sky:'gold',wall:'#c8b890',timber:'#5a2a1a',tint:'#e8d8b8',T:'desk',H:['pillar','shelf','statue']},
+ garrigue:{sky:'autumn',tint:'#e8d8a8',H:['menhir','stalag','*'],back:['mountains'],k:{ground:'#8a7a4a',bg:'#d8b878'}},
+ beziers:{sky:'dawn',tint:'#d8c8b0',stone:'#b8a080',H:['stall','well','statue'],back:['church','city']},
+ orb:{sky:'noon',tint:'#d8dcc8',H:['*','boatup'],back:['church','windmill']},
+ fresquel:{sky:'dusk',tint:'#d8b890',H:['hay','*','trellis'],back:['windmill','church']},
+ gaston:{sky:'night',tint:'#a8a8c8',stone:'#3a4a7a',H:['cask','sacks','palis'],back:['ramparts'],k:{point:['#ffd080',.9,10]}},
+ castelnaudary:{sky:'autumn',tint:'#e0cc98',H:['hay','trellis','*'],back:['windmill','city'],k:{ground:'#7a6a3a',fog:[26,52]}}
+});
+// ---- The duel, in first person ----
+{const st=document.createElement('style');st.textContent=`
+#duelv{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,#4a3a2c 0,#1c1410 60%,#0c0806 100%);color:#f4ecd8;font-family:'IM Fell DW Pica',Georgia,serif;overflow:hidden}
+#duelv .dtop{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px;font-size:15px;letter-spacing:.04em}
+#duelv .dtop b{font-variant:small-caps;font-size:17px}
+#duelv .pips i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid #e9c94a;margin:0 2px;vertical-align:middle}
+#duelv .pips i.on{background:#e9c94a}#duelv .him .pips i{border-color:#d8303c}#duelv .him .pips i.on{background:#d8303c}
+#duelv .dstage{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+#duelv .foe{height:100%;max-width:100%;object-fit:contain;transform-origin:50% 85%;transition:transform .22s ease-out,filter .2s}
+#duelv .foe.attack{transform:scale(1.32) translateY(4%)}#duelv .foe.recoil{transform:scale(.9) translateY(-2%) rotate(-3deg);filter:brightness(1.6)}
+#duelv .blade{position:absolute;left:50%;bottom:-30%;width:46%;max-width:240px;z-index:1;transform-origin:50% 100%;transform:translateX(-10%) rotate(14deg);transition:transform .16s ease-out;pointer-events:none}
+#duelv .blade.lunge{transform:translateX(-46%) rotate(-2deg) scale(1.12) translateY(-24%)}#duelv .blade.phigh{transform:translateX(-50%) rotate(-38deg) translateY(-16%)}
+#duelv .blade.plow{transform:translateX(-30%) rotate(52deg) translateY(4%)}#duelv .blade.feint{transform:translateX(-70%) rotate(-12deg) translateY(-10%)}#duelv .blade.back{transform:translateX(-10%) rotate(20deg) translateY(14%) scale(.9)}
+#duelv .flash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}#duelv .flash.red{background:radial-gradient(ellipse at center,transparent 30%,rgba(216,30,44,.75) 100%);opacity:1}#duelv .flash.gold{background:radial-gradient(ellipse at center,rgba(255,236,170,.55) 0,transparent 60%);opacity:1}
+#duelv .tell{position:absolute;top:6px;left:12px;right:12px;text-align:center;font-size:18px;line-height:1.25;text-shadow:0 1px 6px #000,0 0 2px #000}
+#duelv .tell small{display:block;font-size:15px;color:#ffd98a;font-style:italic;margin-top:2px}
+#duelv .dres{position:relative;z-index:2;min-height:44px;background:linear-gradient(transparent,#140e0a 40%);padding:6px 16px;text-align:center;font-size:16px;line-height:1.25}
+#duelv .dres.you{color:#ffe08a}#duelv .dres.him{color:#ff9a9a}
+#duelv .dhint{padding:0 16px 6px;text-align:center;font-size:13px;font-style:italic;color:#c8b890}
+#duelv .dbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:4px 10px calc(10px + env(safe-area-inset-bottom))}
+#duelv .dbtns button{grid-column:span 2;padding:12px 4px;border-radius:8px;border:1px solid #6a5a3a;background:#2a2018;color:#f4ecd8;font:inherit;font-size:16px}
+#duelv .dbtns button.wide{grid-column:span 3}#duelv .dbtns button:disabled{opacity:.4}
+#duelv .dbtns button.go{background:#cfa24a;color:#1a120a;border-color:#e9c94a;font-weight:bold}
+#duelv .dbtns button span{display:block;font-size:11.5px;opacity:.8;font-family:system-ui,sans-serif}
+`;document.head.appendChild(st)}
+const DUELTELL={high:'His point lifts toward your face.',low:'His shoulder drops, and his point sinks.',guard:'He sits back on his heels and waits.',tired:'He is blowing hard, and his point wavers.'};
+const DUELMEANT={high:'a cut at the head',low:'a thrust low',feint:'a feint',guard:'waiting to parry',rest:'catching his breath'};
+const DCACHE=new Map();let DR=null,DBUSY=false,DLAST=null;
+function duelImg(lookKey,pose){
+  const k=lookKey+':'+pose;if(DCACHE.has(k))return DCACHE.get(k);if(!G.ok)return '';
+  try{if(!DR){DR=miniRenderer(420,520);DR.cam.fov=34;DR.cam.aspect=420/520;DR.cam.updateProjectionMatrix()}}catch(e){return ''}
+  DR.cam.position.set(0,1.02,1.95);DR.cam.lookAt(0,.7,0);DR.holder.clear();DR.holder.rotation.set(0,0,0);
+  const lk=Object.assign({},LOOK[lookKey]||LOOK.guard,{mounted:false}),f=buildFigure(lk),g=new T.Group();g.add(f);
+  if(pose==='high'){g.rotation.x=.17;g.position.set(0,.07,.16)}else if(pose==='low'){g.scale.set(1,.9,1);g.rotation.x=.3;g.position.z=.1}
+  else if(pose==='guard'){g.rotation.x=-.15;g.position.z=-.2}else if(pose==='tired'){g.rotation.x=.33;g.rotation.z=.1;g.position.y=-.03}
+  DR.holder.add(g);DR.r.render(DR.sc,DR.cam);const u=DR.c.toDataURL();DCACHE.set(k,u);return u;
+}
+function duelScreen(){
+  let v=$('#duelv');const D=S&&S.duel;if(DBUSY)return;
+  if(!D){if(v)v.remove();return}
+  const f=S.units.find(u=>u.id===D.foe),h=S.units.find(u=>u.id===D.hero),lk=typeof f.look==='string'?f.look:f.type;
+  if(!v){v=el('div','');v.id='duelv';v.setAttribute('role','dialog');v.setAttribute('aria-label','Duel');document.body.appendChild(v);DLAST=null}
+  const pips=(n,c)=>`<span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+  const P=E.DUELLISTS[lk]||E.DUELLISTS.any,pose=D.tell;
+  v.innerHTML=`<div class="dtop"><div><b>${h.name}</b> ${pips(D.you)}</div><div class="him">${pips(D.him)} <b>${ENEMY_TAG[lk]||f.name}</b></div></div>`+
+   `<div class="dstage"><img class="foe" alt="" src="${duelImg(lk,pose)}"><div class="tell">${D.read?`You see it plainly: ${DUELMEANT[D.intent]}.`:DUELTELL[D.tell]}${!D.read&&D.cue?'<small>…but his weight stays on his back foot.</small>':''}</div>`+
+   `<svg class="blade" viewBox="0 0 100 300" aria-hidden="true"><path d="M48 0L52 0L55 226L45 226Z" fill="#dfe4ec" stroke="#8a8e98" stroke-width=".6"/><path d="M50 0L50 226" stroke="#f8fafc" stroke-width=".8"/><ellipse cx="50" cy="232" rx="30" ry="9" fill="none" stroke="#cfa24a" stroke-width="5"/><path d="M22 232q-6 30 26 44M78 232q6 30 -26 44" fill="none" stroke="#cfa24a" stroke-width="3"/><rect x="44" y="238" width="12" height="54" rx="4" fill="#3a2416"/><circle cx="50" cy="294" r="8" fill="#cfa24a"/></svg><div class="flash"></div></div>`+
+   `<div class="dres ${DLAST?DLAST.who||'':''}">${DLAST?DLAST.text+(DLAST.who||DLAST.move==='back'?'':'')+` <span style="opacity:.75">(He meant ${DUELMEANT[DLAST.intent]}.)</span>`:`First to three touches. Read him, then answer.`}</div>`+
+   `<div class="dhint">Lucien, from the side: “${P.hint}”</div><div class="dbtns"></div>`;
+  const bt=v.querySelector('.dbtns');
+  for(const [m,n,sub,cls] of [['lunge','Lunge','beats a feint, or a tired man',''],['phigh','Parry high','beats a cut at the head',''],['plow','Parry low','beats a thrust low',''],['feint','Feint','beats a man who waits','wide'],['back','Give ground','safe; twice at most','wide']]){
+    const b=el('button',cls,`${n}<span>${sub}</span>`);b.type='button';b.disabled=DBUSY||(m==='back'&&D.ground>=2);b.addEventListener('click',()=>duelPlay(m));bt.appendChild(b)}
+  const rb=el('button','wide go',`Read him<span>2 Panache · you have ${run.panache}</span>`);rb.type='button';rb.style.gridColumn='span 6';rb.disabled=DBUSY||D.read||run.panache<2;rb.addEventListener('click',()=>{if(E.duelRead()){SFX.play('click');duelScreen()}});bt.appendChild(rb);
+}
+async function duelPlay(m){
+  if(DBUSY||!S.duel)return;DBUSY=true;const v=$('#duelv'),blade=v.querySelector('.blade'),foe=v.querySelector('.foe'),fl=v.querySelector('.flash');
+  for(const b of v.querySelectorAll('button'))b.disabled=true;
+  const fid=S.duel.foe,r=E.duelMove(m);if(!r){DBUSY=false;duelScreen();return}
+  blade.classList.add(m);SFX.play(m==='back'?'step':'whoosh');
+  if(r.intent==='high'||r.intent==='low'||r.intent==='feint'||(r.intent==='guard'&&r.who==='him'))foe.classList.add('attack');
+  await new Promise(q=>setTimeout(q,240));
+  if(r.who==='you'){foe.classList.remove('attack');foe.classList.add('recoil');fl.classList.add('gold');SFX.play('hit')}
+  else if(r.who==='him'){fl.classList.add('red');SFX.play('hit');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+  else SFX.play('clash');
+  const dr=v.querySelector('.dres');dr.className='dres '+(r.who||'');dr.innerHTML=r.text+` <span style="opacity:.75">(He meant ${DUELMEANT[r.intent]}.)</span>`;
+  v.querySelector('.dtop').innerHTML=(()=>{const pips=n=>`<span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;const f=S.units.find(u=>u.id===fid),lk=typeof f.look==='string'?f.look:f.type,h=unit(S.duel?S.duel.hero:sel)||{name:''};return `<div><b>${v.querySelector('.dtop b').textContent}</b> ${pips(r.you)}</div><div class="him">${pips(r.him)} <b>${ENEMY_TAG[lk]||f.name}</b></div>`})();
+  await new Promise(q=>setTimeout(q,r.done?1500:950));
+  DLAST=r;DBUSY=false;
+  if(r.done){const dv=$('#duelv');if(dv)dv.remove();DLAST=null;render();if(S.result)conclude()}
+  else duelScreen();
+}
 const doneList=()=>Object.keys(E.ADVENTURES).filter(k=>((meta().done)||{})[k]);
 const recruitTitle=()=>TITLES[Math.min(TITLES.length-1,doneList().length)];
 const keptIds=()=>doneList().map(k=>E.KEEPSAKES[k].id);
