@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; media-src data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#110f14">
-<meta name="description" content="A turn-based musketeer adventure in four missions, France 1625 to 1630. Plays in the browser; saves on your device.">
+<meta name="description" content="A turn-based musketeer adventure in ten missions, France 1625 to 1636. Plays in the browser; saves on your device.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -861,6 +861,7 @@ Object.assign(ADVENTURES,{
  north:{title:'The Lion of the North',part:'VIII',year:'1631',scale:1.55,extra:0,grunt:'0',start:'mainz',pitch:'France will pay the King of Sweden to fight the Emperor, and somebody has to carry the money. Take the gold across Germany in winter, then stand with the Lion of the North at Breitenfeld.',foes:'Imperial soldiers, musketeers and pikes, Croat light horse, cuirassiers, the Emperor\'s agent and Count Pappenheim.'}
 });
 KEEPSAKES.north={id:'cloak',name:'A Swedish Riding Cloak',text:'Your own musketeer begins every mission with a heavy cloak.'};
+const DUELS=false; // the first-person duel: off in the live game until it is better
 const keeps=(run,id)=>(run.keeps||[]).includes(id);
 // ---- Mission IX: The Duke of Languedoc, 1632 ----
 Object.assign(NODES,{
@@ -868,7 +869,7 @@ Object.assign(NODES,{
   pitch:'Languedoc has risen for its Duke. Cross the Rhône into it, with the King\'s letter in your coat.',
   intro:"July, 1632. The bridge of boats at Beaucaire, and on it the town levies of Languedoc: weavers, coopers and vine-dressers with borrowed pikes, called out by the Duke they love. They do not want to be here. One hard-faced officer in a red sash is the reason they stay.",
   map:["4.z..!.4","..#.....",".4...4..","~~.T..~~","~~....~~","..K.....",".#..*...","........","..IGLY.."]},
- pezenas:{goal:{type:'duel',text:'Maître Rascas, the Duke\'s master-at-arms, has called you out. Clear a way to him and choose Challenge beside him. The duel is fought sword to sword, first to three touches, and nothing else will bring him down.'},
+ pezenas:{goal:{type:'duel',text:'Maître Rascas, the Duke\'s master-at-arms, has called you out. Clear a way to him and choose Challenge beside him. The duel is fought sword to sword, first to three touches, and nothing else will bring him down.',plain:'Maître Rascas, the Duke\'s master-at-arms, has called you out. He is a hard man to hit and hits hard. The fight ends the moment he yields.'},
   title:'The Duke\'s Hall',place:'Pézenas',kind:'tavern',prop:'table',next:['beziers','orb'],
   pitch:'Ride openly to Pézenas, where the Duke keeps his court, and deliver the King\'s letter to his face.',boon:{heal:2,text:'The Duke\'s own surgeon dresses your scratches: everyone mends a little.'},
   intro:"The great hall at Pézenas, hung with a hundred years of Montmorency banners. The Duke reads the King's letter standing, folds it, and says he is sorry: he has given his word to Monsieur, the King's brother. His gentlemen take it less calmly. His master-at-arms, a grey man with a face like a closed door, draws on a glove.",
@@ -897,7 +898,7 @@ Object.assign(NODES,{
   pitch:'The King\'s brother keeps his Spanish letters in a strongbox by his bed. The King would like to read them.',boon:{panache:1,text:'A deserter draws you the camp: +1 Panache.'},
   intro:"The camp of Gaston, Duke of Orléans, heir to the throne and the cause of all this. He is at supper. His tent is the large one with the lilies on it, his strongbox is inside, and his guards are the only men in this army who are being paid on time.",
   map:["...z$z..&","...#.#...","#...!...#","..T...T..",".4..K..4.","#.......#","...T.*...","E.......E","E..IGLY.E"]},
- castelnaudary:{goal:{type:'duel',text:'Take the Duke alive. First get him off his horse: break his charge by standing en garde in its path, or hem him in with two of yours beside him. Then stand beside him and choose Challenge: first to three touches. His levies run when their officers fall; his gentlemen do not.'},
+ castelnaudary:{goal:{type:'duel',text:'Take the Duke alive. First get him off his horse: break his charge by standing en garde in its path, or hem him in with two of yours beside him. Then stand beside him and choose Challenge: first to three touches. His levies run when their officers fall; his gentlemen do not.',plain:'Take the Duke alive. He charges down a line marked in red: step out of it, or stand en garde in it and break the charge. Bring him down and he yields, and the battle ends. His levies run when their officers fall; his gentlemen do not.'},
   title:'The Field of Castelnaudary',place:'Castelnaudary, 1 September 1632',kind:'road',prop:'cart',edge:'ditch',boss:true,
   pitch:"Schomberg's army and the Duke's, across a ditch. Everyone knows how it will end except, apparently, the Duke.",
   parley:[{text:'Isabeau: “Offer him the King\'s pardon under a white flag, in front of both armies.”',eff:{panache:3,flag:'mercy'},reply:[['montmorency','Tell His Majesty I thank him. I have given my word to his brother, and a Montmorency has only the one.'],['narr','+3 Panache. Both armies saw you ask.']]},{text:'Gaspard: “Go in beside the Guards and break his line before he can charge.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','With the musketeers! Forward!'],['narr','The Guards go in at a run; two of the rebels are down before the fight is joined.']]},{text:'Lucien: “His levies want to go home. Let it be known the King will not punish them.”',eff:{ambush:true,flag:'guile'},reply:[['levy','No hanging? Truly? ...Jacques, did you hear?'],['narr','Word runs down the rebel line. The enemy starts the fight dazed.']]}],
@@ -910,14 +911,15 @@ Object.assign(ENEMY,{
  '!':{type:'halberdier',look:'rebelofficer',officer:true,name:'Rebel Officer',role:'Red sash and half-pike',maxhp:9,mv:2,dmg:3,info:'He is what keeps the levies in the field. Bring him down and every levy within three squares runs.'},
  '&':{type:'duelista',look:'cavalier',name:'Gentleman of Languedoc',role:'Sword and buckler',maxhp:8,mv:3,dmg:2,info:'One of the Duke\'s own gentlemen. He will not run. His buckler turns the first shot or knife each turn.'},
  '@':{type:'guard',look:'paymaster',capture:true,name:'Don Esteban Ruiz',role:'Paymaster to the rebellion',maxhp:10,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'},
- '%':{type:'guard',look:'rascas',duel:true,name:'Maître Rascas',role:'The Duke\'s master-at-arms',maxhp:12,mv:2,dmg:3,info:'Nothing touches him in a brawl. Stand beside him and choose Challenge to fight him sword to sword.'},
- '?':{type:'cavalry',look:'montmorency',duel:true,name:'The Duc de Montmorency',role:'Marshal of France, in rebellion',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him first: break his charge en garde, or get two of yours beside him. Then choose Challenge.'}
+ '%':{type:'guard',look:'rascas',duel:true,name:'Maître Rascas',role:'The Duke\'s master-at-arms',maxhp:12,mv:2,dmg:3,info:'Nothing touches him in a brawl. Stand beside him and choose Challenge to fight him sword to sword.',plain:'The best blade in Languedoc after his master. Beaten, he yields, and the fight is over.'},
+ '?':{type:'cavalry',look:'montmorency',duel:true,name:'The Duc de Montmorency',role:'Marshal of France, in rebellion',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him first: break his charge en garde, or get two of yours beside him. Then choose Challenge.',plain:'He charges down a line marked in red and rides over everyone in it. Step aside, or stand en garde in the line to break the charge and hurt him. Beaten, he yields.'}
 });
 Object.assign(ADVENTURES,{
  languedoc:{title:'The Duke of Languedoc',part:'IX',year:'1632',scale:1.5,extra:0,grunt:'4',start:'beaucaire',pitch:'The most admired man in France has risen against the King. You are sent south to stop a rebellion without killing the rebel: bring the Duc de Montmorency back alive.',foes:'The levies of Languedoc and their officers, the Duke\'s gentlemen, a Spanish paymaster, Maître Rascas and the Duc de Montmorency.'}
 });
-KEEPSAKES.languedoc={id:'foil',name:"Maître Rascas's Foil",text:'In a duel you read a feint more often.'};
+KEEPSAKES.languedoc={id:'foil',name:"Maître Rascas's Foil",text:DUELS?'In a duel you read a feint more often.':'Your own musketeer begins every mission with a pot of pepper.'};
 // ---- The duel: sword to sword, first to three touches ----
+// The first-person duel is switched off in the live game. With it off, duel opponents fight on the board and yield when beaten.
 const DUELP={squire:{cue:.6,noise:.16},musketeer:{cue:.4,noise:.26},captain:{cue:.25,noise:.34}};
 const DUELLISTS={
  rascas:{hint:'Maître Rascas never attacks twice running. When his waiting game draws nothing, he feints.',w:D=>{const w={high:2,low:2,feint:3,guard:4,rest:1};if(D.last==='high'||D.last==='low'){w.high=0;w.low=0}if(D.last==='guard'&&!D.lastScore)w.feint*=3;return w}},
@@ -960,7 +962,7 @@ Object.assign(NODES,{
   pitch:'The man who rebuilt Corbie\'s walls is riding back into it tonight with a wagon of powder. Lucien wants a word with him.',boon:{panache:1,text:'A village boy counts the escort for you: +1 Panache.'},
   intro:"Dusk on a muddy road, and a powder convoy creeping towards Corbie with its lanterns shaded. Riding beside the first wagon is a thin man with a roll of drawings under his arm, who looks up at every hedge.",
   map:["a..<..p.a","..#...#..",".d.....d.","....T....","#...K...#","..p......","....*....",".........","..IGLY..."]},
- corbie:{goal:{type:'duel',text:'Werth is covering the Spanish retreat from the breach. Get him off his horse: break his charge en garde or with a pike, or hem him in with two of yours. Then stand beside him and choose Challenge. You also have a cannon.'},
+ corbie:{goal:{type:'duel',text:'Werth is covering the Spanish retreat from the breach. Get him off his horse: break his charge en garde or with a pike, or hem him in with two of yours. Then stand beside him and choose Challenge. You also have a cannon.',plain:'Werth is covering the Spanish retreat from the breach. He charges down a line marked in red: step out of it, or stand en garde in it and break the charge. Beat him and the breach is yours. You also have a cannon.'},
   title:'The Breach at Corbie',place:'Corbie, 14 November 1636',kind:'road',prop:'cart',boss:true,
   pitch:"The town is ready to fall. One man and his cavalry mean to make it expensive.",
   parley:[{text:'Isabeau: “Offer the garrison the honours of war, and let them march out.”',eff:{panache:3,flag:'mercy'},reply:[['werth','Honours of war? From a musketeer? Ha! I like you. I shall try not to kill you.'],['narr','+3 Panache.']]},{text:'Gaspard: “Fire the gun into the breach first. Then go in.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','Stand clear! FIRE!'],['narr','The breach vanishes in smoke; two of the defenders do not come out of it.']]},{text:'Lucien: “Show the engineer\'s drawings on a pike. Let them see we know the weak wall.”',eff:{ambush:true,flag:'guile'},reply:[['pikeman','¡Madre de Dios! They have the plans!'],['narr','The Spanish line wavers. The enemy starts the fight dazed.']]}],
@@ -969,7 +971,7 @@ Object.assign(NODES,{
 });
 Object.assign(ENEMY,{
  '{':{type:'cavalry',look:'werth',slippery:true,name:'Jan van Werth',role:'General of Imperial horse',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red. Hurt him badly and he laughs and rides away: you will meet him again.'},
- '}':{type:'cavalry',look:'werth',duel:true,duelFlee:true,name:'Jan van Werth',role:'General of Imperial horse',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him: break his charge en garde or with a pike, or get two of yours beside him. Then choose Challenge.'},
+ '}':{type:'cavalry',look:'werth',duel:true,duelFlee:true,name:'Jan van Werth',role:'General of Imperial horse',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him: break his charge en garde or with a pike, or get two of yours beside him. Then choose Challenge.',plain:'He charges down a line marked in red and rides over everyone in it. Step aside, or stand en garde in the line to break the charge and hurt him. Beaten, he rides off for good.'},
  '<':{type:'guard',look:'spengineer',capture:true,name:'Maestro Ortega',role:'The engineer of Corbie',maxhp:9,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'}
 });
 Object.assign(ADVENTURES,{
@@ -1031,6 +1033,7 @@ function newRun(custom,adv,diff,kept){
   if(keeps(run,'ribbon'))run.panache=1;
   if(heroes.Y&&keeps(run,'scale')){heroes.Y.maxhp+=2;heroes.Y.hp+=2}
   if(heroes.Y&&keeps(run,'key'))heroes.Y.items=['rope'];
+  if(heroes.Y&&keeps(run,'foil')&&!DUELS)heroes.Y.items=(heroes.Y.items||[]).concat('pepper');
   if(heroes.Y&&keeps(run,'spurs'))heroes.Y.mv+=1;
   if(heroes.Y&&keeps(run,'cloak'))heroes.Y.items=(heroes.Y.items||[]).concat('cloak');
   if(heroes.Y&&keeps(run,'flask'))heroes.Y.items=(heroes.Y.items||[]).concat('grenade');
@@ -1099,6 +1102,7 @@ function startFight(run){
     S.tiles.push(line);
   });
   {let k=0;for(const u of S.units)if(u.side==='enemy'&&['guard','pikeman','cutthroat'].includes(u.type))u.raider=(k++)%(S.run.diff==='squire'?4:2)===0}
+  if(!DUELS){for(const u of S.units)if(u.duel&&u.side==='enemy'){u.duel=false;u.yields=true;u.armoured=true;u.maxhp=Math.round(u.maxhp*1.25);u.hp=u.maxhp;if(u.plain)u.info=u.plain+' His guard blunts every blow by one.'}if(f.goal&&f.goal.plain)f.goal=Object.assign({},f.goal,{text:f.goal.plain})}
   if(f.goal&&f.goal.stealth){let k=0;for(const u of S.units)if(u.side==='enemy')u.face=(k++)%4}
   S.seed=1+Math.floor(Math.random()*1e6);S.low={};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(S.tiles[y][x]==='#'){const v=rngE(S.seed+x*131+y*17+13)();if((f.kind==='docks'&&v>=.3&&v<.55)||(f.kind==='road'&&v>=.55&&v<.75))S.low[x+','+y]=1}
@@ -1126,10 +1130,11 @@ function hit(t,n,cause,by){
   if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm&&t.side==='enemy'&&by&&by.side==='hero'){
     if(['pistol','musket','keg','bomb','knife','cannon'].includes(cause))alarm('The noise wakes the camp.');else{n*=3;if(t.hp-n>0)alarm(`${t.name} cries out.`);else{fx(t.x,t.y,'Silenced','gold');panache(1,'a sentry silenced',t.x,t.y)}}}
   if(t.slippery&&t.hp-n<=t.maxhp/2){t.hp=Math.max(1,t.hp-n);t.alive=false;t.fled=true;fx(t.x,t.y,'Rides off','note');say(`${t.name} laughs, wheels his horse, and is gone. “Another day, musketeers!”`);bark(t,'flee');S.run.werth=(S.run.werth|0)+1;panache(3,'Werth is driven off',t.x,t.y);checkEnd();return true}
+  if(t.yields&&t.hp-n<=0){t.hp=0;t.alive=false;t.taken=true;if(t.duelFlee){t.fled=true;say(`${t.name} looks at his broken sword, laughs, salutes with the stump, and is over the wall and away.`)}else say(`${t.name} lowers his point. “Enough. I am your prisoner.”`);fx(t.x,t.y,'Yields','gold');panache(4,'he yields',t.x,t.y);checkEnd();return true}
   if(t.capture&&t.hp-n<=0){
     if(['keg','bomb','fire','pistol','musket','knife','charge','cold','caltrops','cannon'].includes(cause)){t.hp=0;t.alive=false;fx(t.x,t.y,'Killed','dmg');say(`${t.name} is dead.`);S.result='lost';S.why=`${t.name} is dead, and everything he knew died with him.`;return true}
     t.hp=0;t.alive=false;t.taken=true;fx(t.x,t.y,'Taken alive','gold');say(`${t.name} throws down his sword. “Quarter!” He is taken alive.`);panache(3,'taken alive',t.x,t.y);checkEnd();return true}
-  if(t.type==='boss'||t.type==='dragon'||t.chief)n=Math.max(1,n-1);
+  if(t.type==='boss'||t.type==='dragon'||t.chief||t.armoured)n=Math.max(1,n-1);
   if(t.type==='duelista'&&t.buckler&&['pistol','musket','knife'].includes(cause)){t.buckler=false;say(`${t.name} turns the shot on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
   t.hp-=n;fx(t.x,t.y,'-'+n,'dmg');
   if(t.type==='rival'&&S.fight.rivalFlees&&t.hp>0&&t.hp<=6){
@@ -3907,7 +3912,7 @@ function welcomeScreen(add,go){
   for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
     ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
     ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
-    ['Ten missions to ride,','from the Queen\u2019s letter of 1625 to the Spanish invasion of 1636, by way of a dragon, the Tower of London, the Alps, the Lion of the North, and a duel with the last Montmorency.']])
+    ['Ten missions to ride,','from the Queen\u2019s letter of 1625 to the Spanish invasion of 1636, by way of a dragon, the Tower of London, the Alps, the Lion of the North, and the last charge of the Duke of Montmorency.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
   {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
@@ -4656,7 +4661,7 @@ function duelHand(){
   if(DHAND)return DHAND;if(!G.ok)return '';let R;try{R=miniRenderer(460,640)}catch(e){return ''}
   const lea=pm('#9a7044',{roughness:.65}),lea2=pm('#4e3418',{roughness:.8}),seam=pm('#3a2614',{roughness:.8}),gold=metal('#cfa24a'),sl=pm('#e7dfcc',{roughness:.85}),blu=pm('#2c50bd',{roughness:.7});
   const g=new T.Group(),sw=weapon('rapier');sw.scale.setScalar(1.15);sw.rotation.y=SWROT;g.add(sw);
-  // The hand as its owner sees it (Captain's photograph, 2026-12-11): blade away along +y, thumb side up (+z), back of the hand to the right (+x).
+  // The hand as its owner sees it: blade away along +y, thumb side up (+z), back of the hand to the right (+x).
   // The back of the hand and the thumb lying along the top of the grip face the eye; the fingers curl away underneath and come up on the far side.
   const back=ball(.041,lea,18,14);back.scale.set(.7,1.4,1.2);back.position.set(.034,-.008,-.004);g.add(back);
   const heel=ball(.03,lea,14,10);heel.scale.set(.8,1.1,1.1);heel.position.set(.028,-.04,.002);g.add(heel);
