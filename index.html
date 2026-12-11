@@ -70,6 +70,7 @@ h1{font-family:var(--display);font-weight:400;font-size:27px;letter-spacing:.05e
 .hb .pl{position:absolute;left:0;top:1px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px}
 .hb b{font-family:var(--ui);font-weight:700;font-size:10.5px;line-height:1;letter-spacing:.02em;color:#fff;background:var(--who,#5a1218);padding:2px 5px 2px;border-radius:7px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.7)}
 .hb.enemy b{background:rgba(70,10,16,.9);color:#ffd0cb;font-weight:500}
+.hb.down b{background:rgba(20,18,24,.92);color:#ffd98a;border:1px solid #cfa24a}
 .hb span{display:block;width:36px;height:5px;background:rgba(8,8,12,.88);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.7);overflow:hidden}
 .hb i{display:block;height:100%;border-radius:3px;background:linear-gradient(#a6f5b9,#3aa45e);transition:width .3s}
 .hb.enemy i{background:linear-gradient(#ffa79c,#c32f38)}
@@ -220,7 +221,7 @@ h1{font-family:var(--display);font-weight:400;font-size:27px;letter-spacing:.05e
 .trail{font-size:14px;color:var(--dim);margin:0 0 10px}
 #main,#side{display:flex;flex-direction:column;gap:10px;min-width:0}
 #ticker{display:none}
-@media (max-width:899px){.hb:not(.named) b{display:none}.hb span{width:24px;height:4px}.hb .pl{top:0}.hb.named{z-index:2}}
+@media (max-width:899px){.hb:not(.named):not(.down) b{display:none}.hb span{width:24px;height:4px}.hb .pl{top:0}.hb.named{z-index:2}}
 #tip{position:absolute;left:50%;top:34px;transform:translateX(-50%);width:min(92%,420px);z-index:6;background:linear-gradient(#262230,#1c1923);border:1px solid var(--gilt-dk);border-left:3px solid var(--gilt);border-radius:6px;padding:9px 12px 10px;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:bub .25s ease-out}
 #tip[hidden]{display:none}
 #tip b{display:block;font-family:var(--display);font-weight:400;font-size:17px;color:var(--gilt);margin-bottom:2px}
@@ -3053,8 +3054,12 @@ function sync3D(){
   {const nb=$('#next');if(nb&&G.ok)nb.hidden=!playing;}
   for(const v of S.units){
     let o=G.units.get(v.id);
-    if(!v.alive){if(o&&o.dying<0){o.dying=0;if(v.taken){o.flee={x:0,z:1};o.face=0}else if(v.fled){const hs=S.units.filter(h=>h.side==='hero'&&h.alive);let dx=0,dz=0;for(const h of hs){dx+=v.x-h.x;dz+=v.y-h.y}if(Math.abs(dx)+Math.abs(dz)<.01){dx=0;dz=-1}const L=Math.hypot(dx,dz);o.flee={x:dx/L,z:dz/L};o.face=Math.atan2(dx,dz)}const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}}continue}
+    if(!v.alive){if(o&&o.dying<0){o.dying=0;if(v.taken){o.flee={x:0,z:1};o.face=0}else if(v.fled){const hs=S.units.filter(h=>h.side==='hero'&&h.alive);let dx=0,dz=0;for(const h of hs){dx+=v.x-h.x;dz+=v.y-h.y}if(Math.abs(dx)+Math.abs(dz)<.01){dx=0;dz=-1}const L=Math.hypot(dx,dz);o.flee={x:dx/L,z:dz/L};o.face=Math.atan2(dx,dz)}const hb=G.hbs.get(v.id);
+      // a fallen musketeer stays where he fell, marked, so that a comrade with smelling salts can find him
+      if(v.side==='hero'&&!NPC(v)&&!v.taken&&!v.fled){o.down=true;if(hb){hb.className='hb hero down';hb.innerHTML=`<div class="pl"><b>${v.name} · down</b></div>`}}
+      else if(hb){hb.remove();G.hbs.delete(v.id)}}continue}
     if(o&&o.dying<0&&o.lookKey!==undefined&&o.lookKey!==v.look){G.world.remove(o.root);const hb=G.hbs.get(v.id);if(hb){hb.remove();G.hbs.delete(v.id)}G.units.delete(v.id);o=null}
+    if(o&&o.dying>=0&&o.down){G.world.remove(o.root);const hb0=G.hbs.get(v.id);if(hb0){hb0.remove();G.hbs.delete(v.id)}}
     if(!o||o.dying>=0){o=buildUnit(v);o.lookKey=v.look;o.root.position.set((v.x-OX),0,(v.y-OZ));o.cx=v.x;o.cy=v.y;G.world.add(o.root);G.units.set(v.id,o)}
     if(o.cx!==v.x||o.cy!==v.y){o.from=o.root.position.clone();o.from.y=0;o.to=new T.Vector3((v.x-OX),0,(v.y-OZ));o.t=0;o.cx=v.x;o.cy=v.y}
     if(v.hp<o.hp)o.shake=1;o.hp=v.hp;
@@ -3408,8 +3413,9 @@ function loop(now){
       const k=Math.max(0,1-Math.max(0,o.dying-1.15)/.3);o.root.scale.setScalar(Math.max(.001,k));
       if(o.dying>1.45){G.world.remove(o.root);if(G.units.get(id)===o)G.units.delete(id)}}
     else if(o.dying>=0){o.dying+=dt;const k=Math.min(1,o.dying/.5);o.fig.rotation.x=-k*k*Math.PI/2;o.fig.position.y=.078+k*.1;
-      if(o.dying>.9)o.root.position.y=-(o.dying-.9)*.8;
-      if(o.dying>1.6){G.world.remove(o.root);if(G.units.get(id)===o)G.units.delete(id)}}
+      if(o.down){if(o.dying>.6&&!o.dimmed){o.dimmed=true;o.rimM&&o.rimM.color.set('#4a4a52')}}
+      else{if(o.dying>.9)o.root.position.y=-(o.dying-.9)*.8;
+      if(o.dying>1.6){G.world.remove(o.root);if(G.units.get(id)===o)G.units.delete(id)}}}
   }
   if(G.foeMark){const fo=G.actor&&G.units.get(G.actor),ring=G.foeMark.userData.ring;G.foeMark.visible=ring.visible=!!(fo&&fo.dying<0);
     if(fo){const ps=fo.root.position;G.foeMark.position.set(ps.x,ps.y+1.62+Math.sin(time*5)*.07,ps.z);G.foeMark.rotation.y=time*2;ring.position.set(ps.x,.02,ps.z);ring.material.opacity=.45+.3*Math.sin(time*6)}}
