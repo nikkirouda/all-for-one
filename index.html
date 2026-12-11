@@ -4622,7 +4622,7 @@ Object.assign(STAGE,{
 #duelv .dstage{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 #duelv .foe{height:100%;max-width:100%;object-fit:contain;transform-origin:50% 85%;transition:transform .22s ease-out,filter .2s}
 #duelv .foe.attack{transform:scale(1.32) translateY(4%)}#duelv .foe.recoil{transform:scale(.9) translateY(-2%) rotate(-3deg);filter:brightness(1.6)}
-#duelv .blade{position:absolute;left:50%;bottom:-30%;width:46%;max-width:240px;z-index:1;transform-origin:50% 100%;transform:translateX(-10%) rotate(14deg);transition:transform .16s ease-out;pointer-events:none}
+#duelv .blade{position:absolute;left:50%;bottom:-22%;width:40%;max-width:210px;z-index:1;transform-origin:50% 100%;transform:translateX(-10%) rotate(14deg);transition:transform .16s ease-out;pointer-events:none}
 #duelv .blade.lunge{transform:translateX(-46%) rotate(-2deg) scale(1.12) translateY(-24%)}#duelv .blade.phigh{transform:translateX(-50%) rotate(-38deg) translateY(-16%)}
 #duelv .blade.plow{transform:translateX(-30%) rotate(52deg) translateY(4%)}#duelv .blade.feint{transform:translateX(-70%) rotate(-12deg) translateY(-10%)}#duelv .blade.back{transform:translateX(-10%) rotate(20deg) translateY(14%) scale(.9)}
 #duelv .flash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}#duelv .flash.red{background:radial-gradient(ellipse at center,transparent 30%,rgba(216,30,44,.75) 100%);opacity:1}#duelv .flash.gold{background:radial-gradient(ellipse at center,rgba(255,236,170,.55) 0,transparent 60%);opacity:1}
@@ -4658,7 +4658,14 @@ function duelScreen(){
   const P=E.DUELLISTS[lk]||E.DUELLISTS.any,pose=D.tell;
   v.innerHTML=`<div class="dtop"><div><b>${h.name}</b> ${pips(D.you)}</div><div class="him">${pips(D.him)} <b>${ENEMY_TAG[lk]||f.name}</b></div></div>`+
    `<div class="dstage"><img class="foe" alt="" src="${duelImg(lk,pose)}"><div class="tell">${D.read?`You see it plainly: ${DUELMEANT[D.intent]}.`:DUELTELL[D.tell]}${!D.read&&D.cue?'<small>…but his weight stays on his back foot.</small>':''}</div>`+
-   `<svg class="blade" viewBox="0 0 100 300" aria-hidden="true"><path d="M48 0L52 0L55 226L45 226Z" fill="#dfe4ec" stroke="#8a8e98" stroke-width=".6"/><path d="M50 0L50 226" stroke="#f8fafc" stroke-width=".8"/><ellipse cx="50" cy="232" rx="30" ry="9" fill="none" stroke="#cfa24a" stroke-width="5"/><path d="M22 232q-6 30 26 44M78 232q6 30 -26 44" fill="none" stroke="#cfa24a" stroke-width="3"/><rect x="44" y="238" width="12" height="54" rx="4" fill="#3a2416"/><circle cx="50" cy="294" r="8" fill="#cfa24a"/></svg><div class="flash"></div></div>`+
+   `<svg class="blade" viewBox="0 0 100 400" aria-hidden="true"><path d="M48 0L52 0L55 226L45 226Z" fill="#dfe4ec" stroke="#8a8e98" stroke-width=".6"/><path d="M50 0L50 226" stroke="#f8fafc" stroke-width=".8"/>`+
+   `<path d="M22 232q-6 30 26 44" fill="none" stroke="#cfa24a" stroke-width="3"/><rect x="44" y="238" width="12" height="54" rx="4" fill="#3a2416"/><circle cx="50" cy="296" r="8" fill="#cfa24a"/>`+
+   `<path d="M30 400L33 338Q50 330 67 338L70 400Z" fill="#e7dfcc" stroke="#b8ae96" stroke-width="1"/>`+
+   `<path d="M24 346Q50 330 76 346L72 322Q50 312 28 322Z" fill="#7a5a36" stroke="#3a2614" stroke-width="1.2"/><path d="M27 340Q50 326 73 340" fill="none" stroke="#cfa24a" stroke-width="1.4"/>`+
+   `<path d="M31 322Q29 290 33 262Q36 248 48 246L60 247Q70 250 71 264Q73 292 69 322Q50 314 31 322Z" fill="#8d6c45" stroke="#3a2614" stroke-width="1.3"/>`+
+   `<path d="M33 262Q50 254 70 262M32 276Q50 268 71 276M32 290Q50 282 71 290" fill="none" stroke="#5a4226" stroke-width="1.1"/>`+
+   `<path d="M60 247Q76 240 78 256Q79 270 68 276Q62 268 60 258Z" fill="#9a7850" stroke="#3a2614" stroke-width="1.2"/>`+
+   `<ellipse cx="50" cy="232" rx="30" ry="9" fill="none" stroke="#cfa24a" stroke-width="5"/><path d="M78 232q6 30 -26 44" fill="none" stroke="#cfa24a" stroke-width="3"/></svg><div class="flash"></div></div>`+
    `<div class="dres ${DLAST?DLAST.who||'':''}">${DLAST?DLAST.text+(DLAST.who||DLAST.move==='back'?'':'')+` <span style="opacity:.75">(He meant ${DUELMEANT[DLAST.intent]}.)</span>`:`First to three touches. Read him, then answer.`}</div>`+
    `<div class="dhint">Lucien, from the side: “${P.hint}”</div><div class="dbtns"></div>`;
   const bt=v.querySelector('.dbtns');
