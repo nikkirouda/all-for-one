@@ -70,6 +70,7 @@ h1{font-family:var(--display);font-weight:400;font-size:27px;letter-spacing:.05e
 .hb .pl{position:absolute;left:0;top:1px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px}
 .hb b{font-family:var(--ui);font-weight:700;font-size:10.5px;line-height:1;letter-spacing:.02em;color:#fff;background:var(--who,#5a1218);padding:2px 5px 2px;border-radius:7px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.7)}
 .hb.enemy b{background:rgba(70,10,16,.9);color:#ffd0cb;font-weight:500}
+.tag.hov{z-index:5;max-width:220px;white-space:normal;text-align:center;padding:5px 9px;pointer-events:none}.tag.hov b{display:block;font-size:13px}.tag.hov span{display:block;font-weight:400;font-size:11.5px;color:#e8dcc0;margin-top:2px}
 .hb.down b{background:rgba(20,18,24,.92);color:#ffd98a;border:1px solid #cfa24a}
 .hb span{display:block;width:36px;height:5px;background:rgba(8,8,12,.88);border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.7);overflow:hidden}
 .hb i{display:block;height:100%;border-radius:3px;background:linear-gradient(#a6f5b9,#3aa45e);transition:width .3s}
@@ -1261,8 +1262,7 @@ function moveHero(u,x,y){try{return moveHero0(u,x,y)}finally{detect();checkEnd()
 function moveHero0(u,x,y){u.prev={x:u.x,y:u.y,item:null,afterAct:!!u.acted,run:!!u.run};u.run=false;u.x=x;u.y=y;u.moved=true;
   const it=(S.items||[]).find(i=>i.x===x&&i.y===y);u.items=u.items||[];
   if(it&&NPC(u))return;
-  if(it&&u.items.length>=2&&it.kind!=='chest'){fx(x,y,'Hands full','note');say(`${u.name}'s hands are full.`)}
-  if(it&&(u.items.length<2||it.kind==='chest')){S.items.splice(S.items.indexOf(it),1);u.items.push(it.kind);u.prev.item=it;say(`${u.name} picks up ${ITEMS[it.kind].a}.`);fx(x,y,ITEMS[it.kind].name,'gold');bark(u,'loot',.8)}}
+  if(it){S.items.splice(S.items.indexOf(it),1);u.items.push(it.kind);u.prev.item=it;say(`${u.name} picks up ${ITEMS[it.kind].a}.`);fx(x,y,ITEMS[it.kind].name,'gold');bark(u,'loot',.8)}}
 function canUndo(u){return !!(u&&u.prev&&(!u.acted||u.prev.afterAct)&&tileAt(u.prev.x,u.prev.y)==='.'&&!unitAt(u.prev.x,u.prev.y))}
 function undoMove(u){if(canUndo(u)){if(u.prev.item){S.items.push(u.prev.item);const i=u.items.lastIndexOf(u.prev.item.kind);if(i>=0)u.items.splice(i,1)}u.x=u.prev.x;u.y=u.prev.y;u.run=!!u.prev.run;u.prev=null;u.moved=false}}
 const ITEMS={
@@ -1430,7 +1430,7 @@ function actionsFor(u){
   return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[]),...(!NPC(u)&&u.ride?['ridedown']:[]),...(!NPC(u)&&S.gun&&!S.gun.spiked&&dist(u,S.gun)===1?[S.gun.loaded?'fire':'load']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
     const a=ACTIONS[id],targets=a.targets?a.targets(u):null;
-    const free=FREE.has(id);return {id,name:a.name,desc:a.desc(u),targets,free,enabled:(free?id!=='brandy'||u.hp<u.maxhp:!u.acted)&&(targets===null||targets.length>0)};
+    const free=FREE.has(id),cnt=(u.items||[]).filter(k=>k===id).length;return {id,count:cnt,name:a.name+(cnt>1?' ×'+cnt:''),desc:a.desc(u),targets,free,enabled:(free?id!=='brandy'||u.hp<u.maxhp:!u.acted)&&(targets===null||targets.length>0)};
   });
 }
 function doAction(u,id,t){
@@ -1711,7 +1711,7 @@ const SHOP=[
  {id:'scouts',name:'Scouts on the Road',cost:3,text:'Local boys watch ahead: the enemy starts the next fight dazed.',apply:r=>{r.ambush=true}},
  {id:'coats',once:true,name:'Buff Coats',cost:6,text:'Thick leather coats for the whole company: everyone is harder to put down.',apply:r=>{for(const h of Object.values(r.heroes)){h.maxhp+=2;h.hp+=2}}},
  {id:'steel',once:true,name:'Toledo Steel',cost:7,text:'Fresh blades and barrels from a Spanish smith: every sword and pistol hits harder.',apply:r=>{for(const h of Object.values(r.heroes))for(const k of ['lunge','strike','pistol','stab'])if(h[k]!=null)h[k]++}},
- {id:'kit',once:true,name:'A Spare Pistol Each',cost:4,text:'A loaded pistol tucked in every belt, for the moment it matters.',apply:r=>{for(const h of Object.values(r.heroes)){h.items=h.items||[];if(h.items.length<2)h.items.push('spare')}}},
+ {id:'kit',once:true,name:'A Spare Pistol Each',cost:4,text:'A loaded pistol tucked in every belt, for the moment it matters.',apply:r=>{for(const h of Object.values(r.heroes)){h.items=h.items||[];h.items.push('spare')}}},
  {id:'wine',name:'A Round for the House',cost:1,text:'The innkeeper remembers you kindly: everyone mends a little.',apply:r=>{for(const h of Object.values(r.heroes))h.hp=Math.min(h.maxhp,h.hp+2)}}
 ];
 function trains(run){return Object.values(run.heroes).map(h=>({id:'train-'+h.key,name:`Train ${h.name}`,cost:4+2*(h.rank|0),text:`Drill with the masters: ${h.name} grows tougher and strikes harder. Rank ${(h.rank|0)+1}.`,
@@ -3468,16 +3468,30 @@ function pointer(cv){
   cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pts.size===2){const m=mid();two={x:m.x,y:m.y,d:m.d,z:G.zoomT||0};if(down)down.moved=true;return}
     down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,th:G.thetaT,ti:G.tiltT,moved:false,id:e.pointerId,pan:e.button===2||e.shiftKey}});
-  cv.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!down)hoverItem(e);else hoverItem(null);if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(two&&pts.size>=2){const m=mid();panBy(m.x-two.x,m.y-two.y);two.x=m.x;two.y=m.y;if(two.d>20)setZoom(two.z+(m.d/two.d-1)*1.4);return}
     if(!down||down.id!==e.pointerId)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)>10||Math.abs(dy)>10)down.moved=true;
     if(down.moved){if(down.pan)panBy(e.clientX-down.lx,e.clientY-down.ly);else{G.thetaT=down.th-dx*.011;G.tiltT=Math.max(-.7,Math.min(.8,down.ti-dy*.004))}}
     down.lx=e.clientX;down.ly=e.clientY});
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)two=null;if(!down||down.id!==e.pointerId){if(down)down.moved=true;return}const d=down;down=null;if(d.moved||e.type==='pointercancel')return;pick(e)};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',e=>{pts.delete(e.pointerId);if(pts.size<2)two=null;down=null});
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',e=>{hoverItem(null);pts.delete(e.pointerId);if(pts.size<2)two=null;down=null});
   cv.addEventListener('wheel',e=>{e.preventDefault();setZoom((G.zoomT||0)-e.deltaY*.0015)},{passive:false});
 }
+// Pointing at something on the floor names it.
+let HOV=null,HOVEL=null;
+function hoverItem(e){
+  let it=null;
+  if(e&&S&&G.world&&G.floor&&screen==='play'){const rc=$('#gl').getBoundingClientRect();G.ray.setFromCamera(new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),G.cam);
+    const f=G.ray.intersectObject(G.floor)[0];if(f){const x=Math.floor(f.point.x+E.W/2),y=Math.floor(f.point.z+E.H/2);it=(S.items||[]).find(i=>i.x===x&&i.y===y)||null}}
+  const k=it?it.x+','+it.y+it.kind:null;if(k===HOV)return;HOV=k;
+  if(HOVEL){HOVEL.remove();HOVEL=null}
+  if(!it)return;
+  const nm=(E.ITEMS[it.kind]||{}).name||it.kind,d=(ITEMTIP[it.kind]||'').split('. ')[0];
+  HOVEL=document.createElement('div');HOVEL.className='tag hov';HOVEL.innerHTML=`<b>${nm}</b>${d?`<span>${d.replace(/\.$/,'')}.</span>`:''}`;$('#over').appendChild(HOVEL);
+  const [px,py]=project((it.x-OX),.5,(it.y-OZ));HOVEL.style.transform=`translate(-50%,-100%) translate(${px}px,${py}px)`;
+}
 function pick(e){
+  hoverItem(null);
   if(!S||!G.world)return;
   const rc=$('#gl').getBoundingClientRect();
   G.ray.setFromCamera(new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1),G.cam);
@@ -3641,7 +3655,7 @@ function render(){
   }else if(u){
     const chips=[];
     if(u.guard)chips.push('<span class="chip good">En garde</span>');
-    if((u.items||[]).length)chips.push(`<span class="chip good">Carrying: ${u.items.map(k=>E.ITEMS[k].name).join(', ')}</span>`);
+    if((u.items||[]).length)chips.push(`<span class="chip good">Carrying: ${[...new Set(u.items)].map(k=>E.ITEMS[k].name+(u.items.filter(q=>q===k).length>1?' ×'+u.items.filter(q=>q===k).length:'')).join(', ')}</span>`);
     if(u.kit?u.kit.includes('pistol'):u.type==='schemer')chips.push(`<span class="chip ${u.shots?'':'warn'}">${u.shots?'Pistol loaded':'Pistol empty'}</span>`);
     const others=idle.filter(v=>v!==u).map(v=>v.name);
     const done=spent(u)?(stuck(u)?'Nothing is in reach from here; Undo move tries another square. ':'')+(others.length?`Done. ${names(others)} can still act: tap ${others.length>1?'one of them':others[0]}.`:'Done. Everyone has acted: end the turn.'):null;
@@ -3712,7 +3726,7 @@ function tipsFor(){
   for(const e of S.units)if(e.side==='enemy'&&e.alive){const k=(typeof e.look==='string'?e.look:e.type);tip('foe-'+k,'New foe: '+e.name.replace(/^Veteran /,''),e.info+' Tap any enemy to read this again.')}
   if(S.tiles.some(r=>r.includes('~'))){const gz=S.fight.edge==='gorge';tip('edge-'+(gz?'gorge':'water'),gz?'The gorge':'Open water',(gz?'The dark squares are a sheer drop.':'The blue squares are open water.')+' No one can cross them, but shots fly straight over. Shove an ordinary man off the edge and he is gone for good; officers only teeter.')}
   if(S.units.some(e=>e.vet&&e.alive))tip('veteran','A veteran leads them','The one in the gold sash is tougher than the rest, and worth extra Panache.');
-  for(const it of S.items||[])tip('floor-items','Items on the floor','Glinting objects are items. Walk onto one to pick it up (two each), then use it from the action bar. Tap one to see what it is.');
+  for(const it of S.items||[])tip('floor-items','Items on the floor','Glinting objects are items. Walk onto one to pick it up, then use it from the action bar. A musketeer can carry as many as he finds. Tap one to see what it is.');
   for(const h of squad())for(const k of h.items||[])tip('item-'+k,(E.ITEMS[k]||{}).name||k,(ITEMTIP[k]||'')+(k==='chest'?'':' One use: you will find it among '+h.name+'\'s actions.'));
   if(run.panache>0)tip('panache','Panache','You earn it with flair: ripostes, improvised finishes, tricking the enemy. Spend it here on a Heroic moment (act again) or Recover (mend 4 wounds, once a fight each), or between chapters at the road house.');
 }
