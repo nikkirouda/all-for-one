@@ -601,7 +601,7 @@ function parley(run,i){const o=(NODES[run.node].parley||[])[i];if(!o||run.panach
 const HERO={
  I:{key:'I',type:'duelist',name:'Isabeau',role:'The Duelist',maxhp:11,mv:3,lunge:3,duel:1,riposte:3},
  G:{key:'G',type:'bruiser',name:'Gaspard',role:'The Bruiser',maxhp:14,mv:2,strike:3,slam:3},
- L:{key:'L',type:'schemer',name:'Lucien',role:'The Schemer',maxhp:9,mv:3,pistol:4,stab:2,maxShots:1,swapRange:3}
+ L:{key:'L',type:'schemer',name:'Lucien',role:'The Schemer',maxhp:9,mv:3,pistol:6,stab:2,maxShots:1,swapRange:3}
 };
 const ENEMY={
  g:{type:'guard',name:"Cardinal's Guard",role:'Swordsman',maxhp:7,mv:2,dmg:2,
@@ -724,7 +724,7 @@ function makeRecruit(c){
   // En garde needs a blade or a polearm to turn the blow; a brace of pistols cannot parry.
   const skills=[...new Set((c.skills||[]).filter(k=>SKILL.includes(k)&&!(k==='guard'&&weapon==='pistols')))].slice(0,2);
   return {side:'hero',id:'hY',key:'Y',type:'custom',name:String(c.name||'The Recruit'),role:String(c.title||'The Recruit'),maxhp:7+3*V,mv:2+A,
-    lunge:3+P,duel:1,strike:3+P,pistol:4+P,stab:2,maxShots:1,swapRange:3,riposte:3,slam:3,physick:1,weapon,look:c.look||null,
+    lunge:3+P,duel:1,strike:3+P,pistol:6+P,stab:2,maxShots:1,swapRange:3,riposte:3,slam:3,physick:1,weapon,look:c.look||null,
     kit:[WEAPON[weapon],...skills,'kick'],bg:BACKGROUNDS[c.bg]?c.bg:'soldier'};
 }
 function applyBackground(y,run){const b=y.bg;
@@ -740,7 +740,7 @@ const KEEPSAKES={
  letter:{id:'ribbon',name:"The Queen's Ribbon",text:'Begin every mission with 1 Panache.'},
  silver:{id:'purse',name:'A Treasury Purse',text:'Your first purchase at each road house costs 1 Panache less.'},
  rochelle:{id:'napkin',name:'The Napkin of Saint-Gervais',text:'After every battle the company mends 1 more health.'},
- dupes:{id:'ring',name:"The Cardinal's Ring",text:'Once a mission, send the road house away for fresh stock.'},
+ dupes:{id:'ring',name:"The Cardinal's Ring",text:'Once a mission, show it at a road house: the back room is opened and everything the house has is on offer.'},
  dragon:{id:'scale',name:"A Dragon's Scale",text:'Your own musketeer has 2 more health.'},
  tower:{id:'key',name:"A Warder's Key",text:'Your own musketeer begins every mission with a coil of rope.'}
 };
@@ -1706,6 +1706,8 @@ const allShop=run=>SHOP.concat(trains(run));
 // Each road-house visit stocks four things: one way to heal, one musketeer to train, two others.
 function stock(run){
   if(run.stock)return run.stock;
+  if(run.stockAll){// the Cardinal's Ring: the back room is opened and everything the house has is on offer
+    return run.stock=['surgeon','wine',...Object.values(run.heroes).map(h=>'train-'+h.key),...['master','scouts','coats','steel','kit'].filter(id=>!(run.owned||[]).includes(id)&&!(id==='scouts'&&run.ambush))]}
   const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const hs=Object.values(run.heroes),hurt=hs.reduce((a,h)=>a+Math.max(0,h.maxhp-h.hp),0);
   const low=Math.min(...hs.map(h=>h.rank|0)),tr=shuf(hs.filter(h=>(h.rank|0)===low))[0];
@@ -1713,10 +1715,10 @@ function stock(run){
   return run.stock=[hurt>=8?'surgeon':'wine',...(tr?['train-'+tr.key]:[]),...rest];
 }
 const price=(run,o)=>Math.max(1,o.cost-(keeps(run,'purse')&&!(run.bought||[]).length?1:0));
-function restock(run){if(!keeps(run,'ring')||run.rerolled)return false;run.rerolled=true;const old=run.stock||[];run.stock=null;for(let k=0;k<6;k++){run.stock=null;if(stock(run).join()!==old.join())break}return true}
+function restock(run){if(!keeps(run,'ring')||run.rerolled)return false;run.rerolled=true;run.stockAll=true;run.stock=null;stock(run);return true}
 function shop(run){const st=stock(run);return allShop(run).filter(o=>st.includes(o.id)).sort((a,b)=>st.indexOf(a.id)-st.indexOf(b.id)).map(o=>({id:o.id,name:o.name,cost:price(run,o),full:o.cost,text:o.text,bought:(run.bought||[]).includes(o.id)||(o.once&&(run.owned||[]).includes(o.id)),ok:run.panache>=price(run,o)&&!(run.bought||[]).includes(o.id)&&!(o.once&&(run.owned||[]).includes(o.id))&&!(o.id==='scouts'&&run.ambush)}))}
 function buy(run,id){const o=allShop(run).find(o=>o.id===id);if(!o||run.panache<price(run,o)||(run.bought||[]).includes(id))return false;if(o.once&&(run.owned||[]).includes(id))return false;run.panache-=price(run,o);run.bought=(run.bought||[]).concat(id);if(o.once)run.owned=(run.owned||[]).concat(id);o.apply(run);return true}
-function leaveShop(run){run.bought=[];run.stock=null}
+function leaveShop(run){run.bought=[];run.stock=null;run.stockAll=false}
 function applyUpgrade(run,id){const u=UPGRADES.find(u=>u.id===id);if(u){u.apply(run);run.taken.push(id)}}
 function exportState(){
   if(!S)return null;
@@ -4005,7 +4007,7 @@ function show(){
     healthRow(add);
     for(const o of E.shop(run)){const b=add('button','choice small'+(o.bought?' on done':''),`<b>${o.name}<span class="price">${o.bought?'Bought':(o.cost<o.full?`<s>${o.full}</s> `:'')+o.cost+' Panache'}</span></b><span>${o.text}</span>`);b.type='button';b.disabled=!o.ok;
       b.addEventListener('click',()=>{if(!gained(o.name,()=>E.buy(run,o.id)))return;if(o.id==='master'){offer=E.offers(run);summary.extra=true;screen='upgrade2'}show()})}
-    if((run.keeps||[]).includes('ring')&&!run.rerolled){const rr=add('button','choice small','<b>The Cardinal\'s Ring<span class="price">Once a mission</span></b><span>Show the ring: the house clears its shelves and lays out fresh stock.</span>');rr.type='button';rr.addEventListener('click',()=>{E.restock(run);show()})}
+    if((run.keeps||[]).includes('ring')&&!run.rerolled){const rr=add('button','choice small','<b>The Cardinal\'s Ring<span class="price">Once a mission</span></b><span>Show the ring: the back room is opened, and everything the house has is on offer, with training for every musketeer.</span>');rr.type='button';rr.addEventListener('click',()=>{E.restock(run);show()})}
     go('Ride on',()=>{GAIN=null;E.leaveShop(run);const opts=E.routeOptions(run);if(opts.length>1)screen='route';else{gained(E.NODES[opts[0].id].boon?'On the road':'',()=>E.chooseRoute(run,opts[0].id));screen='journey'}show()});
   }else if(screen==='upgrade2'){
     add('div','eyebrow','The fencing master');add('h2','','A second reward');add('p','','On top of your prize for the battle: choose one more.');
