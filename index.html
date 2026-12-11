@@ -584,12 +584,12 @@ Object.assign(NODES,{
   map:["y...F...y.","..#....#..","e...$....e","...T..T...","#...K....#","..........",".....*....",".#......#.","E..IGLY..E"]}
 });
 const ADVENTURES={
- letter:{title:"The Queen's Letter",part:'I',year:'1625',scale:1.1,start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
- silver:{title:'The Spanish Silver',part:'II',year:'1626',scale:1.25,extra:1,grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
- rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',scale:1.12,extra:1,grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
- dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.12,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."},
- dragon:{title:'The Dragon of Valdombre',part:'V',year:'A tale',scale:1.15,extra:0,grunt:'k',start:'hamlet',pitch:'Gaspard swears every word of this is true. A dragon has taken the mountain above Valdombre, and a royal hostage with it. Climb the mountain, slay the beast, and bring the prisoner home.',foes:'Dragon-sworn knights, crossbowmen, fire-priests, ash wolves, Sir Garin the Dragon-sworn, and the dragon.'},
- tower:{title:'The Tower of London',part:'VI',year:'1631',scale:1.07,extra:0,grunt:'t',start:'dover',pitch:'The Queen of England, born a princess of France, wants her dowry jewel back before it is sold to Spain. It is in the Jewel House of the Tower of London. Go and get it.',foes:'The Watch, cutpurses, the trained bands, Yeoman Warders, the Tower lions, Black Bess of Southwark and Sir Hugh Blackwood.'}
+ letter:{title:"The Queen's Letter",part:'I',year:'1625',scale:1.32,start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
+ silver:{title:'The Spanish Silver',part:'II',year:'1626',scale:1.56,extra:1,grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
+ rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',scale:1.46,extra:1,grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
+ dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.25,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."},
+ dragon:{title:'The Dragon of Valdombre',part:'V',year:'A tale',scale:1.24,extra:0,grunt:'k',start:'hamlet',pitch:'Gaspard swears every word of this is true. A dragon has taken the mountain above Valdombre, and a royal hostage with it. Climb the mountain, slay the beast, and bring the prisoner home.',foes:'Dragon-sworn knights, crossbowmen, fire-priests, ash wolves, Sir Garin the Dragon-sworn, and the dragon.'},
+ tower:{title:'The Tower of London',part:'VI',year:'1631',scale:1.28,extra:0,grunt:'t',start:'dover',pitch:'The Queen of England, born a princess of France, wants her dowry jewel back before it is sold to Spain. It is in the Jewel House of the Tower of London. Go and get it.',foes:'The Watch, cutpurses, the trained bands, Yeoman Warders, the Tower lions, Black Bess of Southwark and Sir Hugh Blackwood.'}
 };
 const RIVALS=['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'];
 const CHAPTERS=5;
@@ -617,7 +617,7 @@ const ENEMY={
  S:{type:'spy',name:'Madame de Sorel',role:'The Spymistress',maxhp:13,mv:3,dmg:3,
     info:"The Cardinal's spymistress. Throws knives down a straight line and slips away from anyone who closes on her."},
  d:{type:'duelista',name:'Spanish Duelist',role:'Sword and buckler',maxhp:8,mv:3,dmg:2,
-    info:'A Spanish fencer with a steel buckler that turns aside the first bullet or thrown knife each turn. Blades and shoves get through.'},
+    info:'A Spanish fencer with a steel buckler that turns aside the first thrown knife each turn. A buckler will not stop a bullet; blades and shoves get through too.'},
  p:{type:'pikeman',name:'Pikeman',role:'Pike',maxhp:8,mv:2,dmg:2,
     info:'His long pike reaches two squares down a straight line and runs through everyone in it. Get inside his reach or out of his line.'},
  w:{type:'hound',name:'War Hound',role:'Hound',maxhp:4,mv:4,dmg:2,
@@ -802,7 +802,7 @@ Object.assign(ENEMY,{
     info:'Armoured: every blow against him is blunted by one. He strikes everyone beside him. Wounded, he calls up his pikes.'}
 });
 Object.assign(ADVENTURES,{
- casale:{title:'The Road to Casale',part:'VII',year:'1629–30',scale:1.4,extra:0,grunt:'1',start:'gelasse',pitch:'The King is going to war in Italy, over the Alps in the snow. Force the pass at Susa beside the French Guards, then save the fortress of Casale from the greatest general in Europe.',foes:'The Duke of Savoy\'s guards, musketeers and mountain scouts, Spanish pikes and gunners, the Chevalier de Montjovet and Don Íñigo de Ayala.'}
+ casale:{title:'The Road to Casale',part:'VII',year:'1629–30',scale:1.54,extra:0,grunt:'1',start:'gelasse',pitch:'The King is going to war in Italy, over the Alps in the snow. Force the pass at Susa beside the French Guards, then save the fortress of Casale from the greatest general in Europe.',foes:'The Duke of Savoy\'s guards, musketeers and mountain scouts, Spanish pikes and gunners, the Chevalier de Montjovet and Don Íñigo de Ayala.'}
 });
 KEEPSAKES.casale={id:'flask',name:"Toiras's Powder Flask",text:'Your own musketeer begins every mission with a grenade.'};
 // ---- Mission VIII: The Lion of the North, 1631 ----
@@ -858,7 +858,7 @@ Object.assign(ENEMY,{
  P:{type:'spy',look:'agent',name:'Doctor Stralenberg',role:'The Emperor\'s agent',maxhp:11,mv:3,dmg:3,info:'A clever man with a pistol and a sword-cane. He keeps his distance and shoots; corner him and he fights. Beaten, he slips away.'}
 });
 Object.assign(ADVENTURES,{
- north:{title:'The Lion of the North',part:'VIII',year:'1631',scale:1.55,extra:0,grunt:'0',start:'mainz',pitch:'France will pay the King of Sweden to fight the Emperor, and somebody has to carry the money. Take the gold across Germany in winter, then stand with the Lion of the North at Breitenfeld.',foes:'Imperial soldiers, musketeers and pikes, Croat light horse, cuirassiers, the Emperor\'s agent and Count Pappenheim.'}
+ north:{title:'The Lion of the North',part:'VIII',year:'1631',scale:1.64,extra:0,grunt:'0',start:'mainz',pitch:'France will pay the King of Sweden to fight the Emperor, and somebody has to carry the money. Take the gold across Germany in winter, then stand with the Lion of the North at Breitenfeld.',foes:'Imperial soldiers, musketeers and pikes, Croat light horse, cuirassiers, the Emperor\'s agent and Count Pappenheim.'}
 });
 KEEPSAKES.north={id:'cloak',name:'A Swedish Riding Cloak',text:'Your own musketeer begins every mission with a heavy cloak.'};
 const DUELS=false; // the first-person duel: off in the live game until it is better
@@ -909,13 +909,13 @@ Object.assign(ENEMY,{
  '4':{type:'guard',look:'levy',levy:true,name:'Languedoc Levy',role:'Called-out townsman',maxhp:6,mv:2,dmg:2,info:'A townsman called out by the Duke. He fights while his officer stands. When an officer falls, the levies near him run; badly hurt, a levy throws down his arms.'},
  z:{type:'marksman',look:'levyshot',levy:true,name:'Rebel Arquebusier',role:'Arquebus',maxhp:5,mv:2,dmg:3,info:'Shoots down a straight line, then reloads. A levy: he runs when a nearby officer falls.'},
  '!':{type:'halberdier',look:'rebelofficer',officer:true,name:'Rebel Officer',role:'Red sash and half-pike',maxhp:9,mv:2,dmg:3,info:'He is what keeps the levies in the field. Bring him down and every levy within three squares runs.'},
- '&':{type:'duelista',look:'cavalier',name:'Gentleman of Languedoc',role:'Sword and buckler',maxhp:8,mv:3,dmg:2,info:'One of the Duke\'s own gentlemen. He will not run. His buckler turns the first shot or knife each turn.'},
+ '&':{type:'duelista',look:'cavalier',name:'Gentleman of Languedoc',role:'Sword and buckler',maxhp:8,mv:3,dmg:2,info:'One of the Duke\'s own gentlemen. He will not run. His buckler turns the first thrown knife each turn, but not a bullet.'},
  '@':{type:'guard',look:'paymaster',capture:true,name:'Don Esteban Ruiz',role:'Paymaster to the rebellion',maxhp:10,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'},
  '%':{type:'guard',look:'rascas',duel:true,name:'Maître Rascas',role:'The Duke\'s master-at-arms',maxhp:12,mv:2,dmg:3,info:'Nothing touches him in a brawl. Stand beside him and choose Challenge to fight him sword to sword.',plain:'The best blade in Languedoc after his master. Beaten, he yields, and the fight is over.'},
  '?':{type:'cavalry',look:'montmorency',duel:true,name:'The Duc de Montmorency',role:'Marshal of France, in rebellion',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him first: break his charge en garde, or get two of yours beside him. Then choose Challenge.',plain:'He charges down a line marked in red and rides over everyone in it. Step aside, or stand en garde in the line to break the charge and hurt him. Beaten, he yields.'}
 });
 Object.assign(ADVENTURES,{
- languedoc:{title:'The Duke of Languedoc',part:'IX',year:'1632',scale:1.5,extra:0,grunt:'4',start:'beaucaire',pitch:'The most admired man in France has risen against the King. You are sent south to stop a rebellion without killing the rebel: bring the Duc de Montmorency back alive.',foes:'The levies of Languedoc and their officers, the Duke\'s gentlemen, a Spanish paymaster, Maître Rascas and the Duc de Montmorency.'}
+ languedoc:{title:'The Duke of Languedoc',part:'IX',year:'1632',scale:1.68,extra:0,grunt:'4',start:'beaucaire',pitch:'The most admired man in France has risen against the King. You are sent south to stop a rebellion without killing the rebel: bring the Duc de Montmorency back alive.',foes:'The levies of Languedoc and their officers, the Duke\'s gentlemen, a Spanish paymaster, Maître Rascas and the Duc de Montmorency.'}
 });
 KEEPSAKES.languedoc={id:'foil',name:"Maître Rascas's Foil",text:DUELS?'In a duel you read a feint more often.':'Your own musketeer begins every mission with a pot of pepper.'};
 // ---- The duel: sword to sword, first to three touches ----
@@ -975,7 +975,7 @@ Object.assign(ENEMY,{
  '<':{type:'guard',look:'spengineer',capture:true,name:'Maestro Ortega',role:'The engineer of Corbie',maxhp:9,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'}
 });
 Object.assign(ADVENTURES,{
- corbie:{title:'The Year of Corbie',part:'X',year:'1636',scale:1.18,extra:0,grunt:'d',start:'verberie',pitch:'Spain has invaded. Corbie has fallen, Imperial cavalry is burning villages a day from Paris, and the capital is in a panic. Ride out and hold the line until France can catch its breath.',foes:'Spanish duelists, pikes, arquebusiers and gunners, Croat raiders, cuirassiers, a Spanish engineer, and Jan van Werth, three times.'}
+ corbie:{title:'The Year of Corbie',part:'X',year:'1636',scale:1.2,extra:0,grunt:'d',start:'verberie',pitch:'Spain has invaded. Corbie has fallen, Imperial cavalry is burning villages a day from Paris, and the capital is in a panic. Ride out and hold the line until France can catch its breath.',foes:'Spanish duelists, pikes, arquebusiers and gunners, Croat raiders, cuirassiers, a Spanish engineer, and Jan van Werth, three times.'}
 });
 KEEPSAKES.corbie={id:'spurs',name:"The Queen's Spurs",text:'Your own musketeer moves one square further.'};
 DUELLISTS.werth={hint:'Werth is a horseman: he cuts high far more than he thrusts. Ahead, he never rests. Behind, he tries a feint.',w:D=>{const w={high:5,low:1,feint:2,guard:1,rest:1};if(D.him>D.you)w.rest=0;if(D.you>D.him)w.feint*=3;return w}};
@@ -1092,7 +1092,7 @@ function startFight(run){
       else if(c==='*'){const k=rollItem(pool,run.lastItem);run.lastItem=k;S.items.push({x,y,kind:k});line.push('.')}
       else if(c==='R'&&f.rival==='optional'&&!run.rivalFled)line.push('.');
       else if(f.absent&&f.absent[c]&&run.path.includes(f.absent[c]))line.push('.');
-      else if(run.heroes[c]){const h=run.heroes[c];if(h.mv0){h.mv=h.mv0;delete h.mv0}h.ride=!!f.mounted;if(f.mounted){h.mv0=h.mv;h.mv+=2}Object.assign(h,{x,y,alive:h.hp>0,moved:false,acted:false,guard:false,prev:null,shots:h.maxShots,physick:1,winded:false});S.units.push(h);line.push('.')}
+      else if(run.heroes[c]){const h=run.heroes[c];if(h.mv0){h.mv=h.mv0;delete h.mv0}h.ride=!!f.mounted;if(f.mounted){h.mv0=h.mv;h.mv+=2}Object.assign(h,{x,y,alive:h.hp>0,moved:false,acted:false,guard:false,prev:null,shots:h.maxShots,physick:2,winded:false});S.units.push(h);line.push('.')}
       else if(ENEMY[c]){const e=Object.assign({side:'enemy',id:'e'+(n++),x,y,alive:true,stunned:0,aim:null,parry:true,buckler:true},ENEMY[c]);e.hp=e.maxhp;
         if(c==='R'){e.name=RIVALS[Math.min(2,run.rivalSlain|0)];run.rivalMet=true}
         tune(e,run,ch);
@@ -1135,7 +1135,7 @@ function hit(t,n,cause,by){
     if(['keg','bomb','fire','pistol','musket','knife','charge','cold','caltrops','cannon'].includes(cause)){t.hp=0;t.alive=false;fx(t.x,t.y,'Killed','dmg');say(`${t.name} is dead.`);S.result='lost';S.why=`${t.name} is dead, and everything he knew died with him.`;return true}
     t.hp=0;t.alive=false;t.taken=true;fx(t.x,t.y,'Taken alive','gold');say(`${t.name} throws down his sword. “Quarter!” He is taken alive.`);panache(3,'taken alive',t.x,t.y);checkEnd();return true}
   if(t.type==='boss'||t.type==='dragon'||t.chief||t.armoured)n=Math.max(1,n-1);
-  if(t.type==='duelista'&&t.buckler&&['pistol','musket','knife'].includes(cause)){t.buckler=false;say(`${t.name} turns the shot on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
+  if(t.type==='duelista'&&t.buckler&&cause==='knife'){t.buckler=false;say(`${t.name} turns the knife on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
   t.hp-=n;fx(t.x,t.y,'-'+n,'dmg');
   if(t.type==='rival'&&S.fight.rivalFlees&&t.hp>0&&t.hp<=6){
     t.alive=false;t.fled=true;S.run.rivalFled=true;bark(t,'flee');
@@ -1176,12 +1176,13 @@ function hit(t,n,cause,by){
   bark(t,'hurt',t.side==='hero'?.22:t.type==='boss'?.35:.12);if(by&&by!==t)bark(by,'hit',.14);
   return false;
 }
+const KEGDMG=6; // a powder keg's blast, to everyone beside it
 function explode(x,y,by){
   S.tiles[y][x]='.';fx(x,y,'Boom','boom');say('A powder keg goes up.');
   const chain=[];
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
     if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(!inB(nx,ny))continue;
-    const u=unitAt(nx,ny);if(u)hit(u,4,'keg',by);
+    const u=unitAt(nx,ny);if(u)hit(u,KEGDMG,'keg',by);
     if(S.tiles[ny][nx]==='K')chain.push([nx,ny]);
   }
   for(const [cx,cy] of chain)if(S.tiles[cy][cx]==='K')explode(cx,cy,by);
@@ -1315,7 +1316,7 @@ const ACTIONS={
  lunge:{name:'Lunge',desc:()=>`A rapier thrust, deadlier against an enemy with no comrade beside him.`,
   targets:u=>adjEnemies(u).map(e=>({x:e.x,y:e.y,label:swordLabel(e,lungeDmg(u,e))})),
   exec:(u,t)=>{const e=unitAt(t.x,t.y);heroSword(u,e,lungeDmg(u,e))}},
- guard:{name:'En garde',desc:u=>`Until your next turn, ${u.name} turns aside the first blow struck at close quarters. A sword is answered with a riposte; a halberd or pike is only turned aside, its wielder out of reach. No help against shots.`,
+ guard:{name:'En garde',desc:u=>`Until your next turn, ${u.name} is on guard against every blow at close quarters: the first is always turned aside, and each one after it three times in four. The first sword is answered with a riposte; a halberd or pike is only turned, its wielder out of reach. No help against shots.`,
   targets:null,exec:u=>{u.guard=true;say(`${u.name} takes guard.`);fx(u.x,u.y,'En garde','note')}},
  strike:{name:'Strike',desc:()=>`A heavy blow.`,
   targets:u=>adjEnemies(u).map(e=>({x:e.x,y:e.y,label:swordLabel(e,u.strike)})),
@@ -1346,7 +1347,7 @@ const ACTIONS={
   exec:(u,t)=>heroSword(u,unitAt(t.x,t.y),u.strike)},
  dash:{name:'Dash',desc:u=>u.moved?`Move again from here.`:`Run: this turn's move covers twice the ground. You can also move first and Dash afterwards to move again.`,targets:null,
   exec:u=>{if(u.moved){u.moved=false;u.prev=null;say(`${u.name} dashes on.`)}else{u.run=true;say(`${u.name} breaks into a run.`)}fx(u.x,u.y,'Dash','note')}},
- physick:{name:'Bandage',desc:u=>`Bind the wounds of yourself or a comrade beside you. ${u.physick>0?'Once per fight.':'Already used in this fight.'}`,
+ physick:{name:'Bandage',desc:u=>`Bind the wounds of yourself or a comrade beside you. It does not use up your action. ${u.physick>1?'Twice per fight.':u.physick===1?'Once more in this fight.':'No bandages left in this fight.'}`,
   targets:u=>u.physick>0?heroes().filter(h=>(h===u||adj(h,u))&&h.hp<h.maxhp).map(h=>({x:h.x,y:h.y,label:'Mend'})):[],
   exec:(u,t)=>{const h=unitAt(t.x,t.y);u.physick--;h.hp=Math.min(h.maxhp,h.hp+5);say(`${u.name} bandages ${h===u?'the wound':h.name}.`);fx(h.x,h.y,'Mended','gold')}},
  reload:{name:'Reload',desc:()=>`Reload the pistol.`,targets:null,exec:u=>{u.shots=u.maxShots;say(`${u.name} reloads.`);fx(u.x,u.y,'Reloaded','note')}},
@@ -1360,7 +1361,7 @@ const ACTIONS={
   targets:u=>enemies().filter(e=>dist(e,u)<=3).map(e=>({x:e.x,y:e.y,label:'Boom'})),
   exec:(u,t)=>{useItem(u,'grenade');anim('lob',u,t);say(`${u.name} lobs a grenade.`);fx(t.x,t.y,'Boom','boom');
    for(const [x,y] of blast([t.x,t.y])){const v=unitAt(x,y);if(v)hit(v,4,'bomb',u);if(tileAt(x,y)==='K')explode(x,y,u)}}},
- brandy:{name:'Brandy',desc:()=>`A long pull from the flask: mends wounds well. One use.`,targets:null,
+ brandy:{name:'Brandy',desc:()=>`A long pull from the flask: mends wounds well, and does not use up your action. One use.`,targets:null,
   exec:u=>{useItem(u,'brandy');u.hp=Math.min(u.maxhp,u.hp+6);say(`${u.name} takes a long pull of brandy.`);fx(u.x,u.y,'Brandy','gold')}},
  pepper:{name:'Pepper',desc:()=>`Throw a pot of pepper: every enemy beside you is left sneezing and dazed for a turn. Even a master swordsman cannot parry through a sneezing fit: none of them can turn aside a blow this turn or next. One use.`,targets:null,
   exec:u=>{useItem(u,'pepper');let n=0;for(const e of adjEnemies(u)){e.stunned=Math.max(e.stunned,1);e.parry=false;e.sneezing=true;fx(e.x,e.y,'Achoo!','note');n++}say(n?`${u.name} throws pepper. The enemy sneezes helplessly.`:`${u.name} throws pepper at nobody in particular.`)}},
@@ -1380,7 +1381,7 @@ const ACTIONS={
   exec:(u,t)=>{useItem(u,'caltrops');const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y),px=-dy||(dx?0:1),py=dx||(dy?0:1);let n=0;
    for(const k of [0,-1,1]){const x=t.x+px*k,y=t.y+py*k;if(tileAt(x,y)==='.'&&caltropAt(x,y)<0){S.caltrops.push([x,y]);n++}}
    anim('lob',u,t);say(`${u.name} scatters caltrops across ${n} square${n>1?'s':''}.`);fx(t.x,t.y,'Caltrops','gold')}},
- salts:{name:'Smelling salts',desc:()=>`Bring a fallen comrade beside you back to his feet with a little strength. He can act again next turn. One use.`,
+ salts:{name:'Smelling salts',desc:()=>`Bring a fallen comrade beside you back to his feet with a little strength. It does not use up your action; he can act again next turn. One use.`,
   targets:u=>S.units.filter(v=>v.side==='hero'&&!v.alive&&!NPC(v)&&dist(v,u)<=1&&!unitAt(v.x,v.y)).map(v=>({x:v.x,y:v.y,label:'Revive'})),
   exec:(u,t)=>{useItem(u,'salts');const v=S.units.find(w=>w.side==='hero'&&!w.alive&&w.x===t.x&&w.y===t.y);v.alive=true;v.hp=Math.max(3,Math.round(v.maxhp*.3));v.acted=true;v.moved=true;v.guard=false;
    say(`${u.name} waves smelling salts under ${v.name}'s nose. ${v.name} is back on their feet!`);fx(v.x,v.y,'Revived','gold');bark(v,'wind')}},
@@ -1409,23 +1410,30 @@ const ACTIONS={
  fuse:{name:'Light the fuse',desc:()=>'Set a slow match to the powder keg beside you. It goes up when your turn ends, scorching everyone next to it: light it, then use your move to get clear.',
   targets:u=>{const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=u.x+dx,y=u.y+dy;if((dx||dy)&&tileAt(x,y)==='K'&&!(S.loose||[]).some(b=>b.c[0]===x&&b.c[1]===y))out.push({x,y,label:'Fuse'})}return out},
   exec:(u,t)=>{(S.loose=S.loose||[]).push({c:[t.x,t.y],name:'fuse',dmg:0,fuse:true});say(`${u.name} lights the fuse. Run!`);fx(t.x,t.y,'Lit!','boom')}},
- kick:{name:'Kick',desc:()=>`Kick the ${S.fight.prop} beside you. It slides until it meets something, hurting and dazing whoever it hits, and blocks musket fire where it lands.`,
-  targets:u=>{const out=[];for(const [dx,dy] of DIRS){const x=u.x+dx,y=u.y+dy;if(tileAt(x,y)!=='T')continue;const o=kickOutcome(u,x,y);if(!o.ok)continue;
+ kick:{name:'Kick',desc:()=>`Kick the ${S.fight.prop} beside you: it slides until it meets something, hurting and dazing whoever it hits, and blocks musket fire where it lands. Or punt a powder keg: it rolls up to three squares, and if it fetches up against a man or another keg it goes off there, for ${KEGDMG} to everyone beside it. It needs a square of run, so the blast is clear of you.`,
+  targets:u=>{const out=[];for(const [dx,dy] of DIRS){const x=u.x+dx,y=u.y+dy,tt=tileAt(x,y);if(tt!=='T'&&tt!=='K')continue;const o=kickOutcome(u,x,y);if(!o.ok)continue;
+    if(tt==='K'){const moved=o.end[0]!==x||o.end[1]!==y;if(!moved)continue;out.push({x,y,label:o.unit||o.keg?'Boom':'Roll',boom:!!(o.unit||o.keg),end:o.end});continue}
     out.push({x,y,label:o.keg?'Boom':o.unit?'Hit':'Slide'})}return out},
-  exec:(u,t)=>{anim('kick',u,t);const o=kickOutcome(u,t.x,t.y);S.tiles[t.y][t.x]='.';
+  exec:(u,t)=>{anim('kick',u,t);const o=kickOutcome(u,t.x,t.y);
+   if(tileAt(t.x,t.y)==='K'){S.tiles[t.y][t.x]='.';S.tiles[o.end[1]][o.end[0]]='K';
+     if(o.unit||o.keg){say(o.unit?`${u.name} punts a powder keg into ${o.unit.name}.`:`${u.name} punts a powder keg into another.`);anim('lob',u,{x:o.end[0],y:o.end[1]});panache(1,'a keg, delivered',o.end[0],o.end[1]);explode(o.end[0],o.end[1],u)}
+     else say(`${u.name} sends a powder keg rolling across the floor.`);return}
+   S.tiles[t.y][t.x]='.';
    if(o.unit){say(`${u.name} kicks the ${S.fight.prop} into ${o.unit.name}.`);if(o.unit.side==='enemy')o.unit.stunned=1;hit(o.unit,2,'table',u)}
    else if(o.keg){say(`${u.name} kicks the ${S.fight.prop} into a powder keg.`);explode(o.keg[0],o.keg[1],u)}
    else{S.tiles[o.end[1]][o.end[0]]='T';say(`${u.name} kicks the ${S.fight.prop} across the floor.`)}}}
 };
 const KIT={duelist:['lunge','guard','kick'],bruiser:['strike','shove','kick'],schemer:['pistol','stab','swap','kick']};
+const FREE=new Set(['physick','brandy','salts']); // tending wounds does not cost the turn's action
 function actionsFor(u){
   return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[]),...(!NPC(u)&&u.ride?['ridedown']:[]),...(!NPC(u)&&S.gun&&!S.gun.spiked&&dist(u,S.gun)===1?[S.gun.loaded?'fire':'load']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
     const a=ACTIONS[id],targets=a.targets?a.targets(u):null;
-    return {id,name:a.name,desc:a.desc(u),targets,enabled:!u.acted&&(targets===null||targets.length>0)};
+    const free=FREE.has(id);return {id,name:a.name,desc:a.desc(u),targets,free,enabled:(free?id!=='brandy'||u.hp<u.maxhp:!u.acted)&&(targets===null||targets.length>0)};
   });
 }
 function doAction(u,id,t){
+  if(FREE.has(id)){if(S.phase!=='player'||S.result||NPC(u))return;ACTIONS[id].exec(u,t);u.prev=null;checkEnd();return}
   if(u.acted||S.phase!=='player'||S.result)return;
   ACTIONS[id].exec(u,t);u.acted=true;u.prev=null;if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm&&['pistol','spare','grenade','reload'].includes(id)&&id!=='reload')alarm('The shot carries across the water.');checkEnd();
 }
@@ -1471,13 +1479,18 @@ function approach(e,targets){
   const path=clear&&(!crowd||clear.length<=crowd.length+2)?clear:crowd;if(!path)return;
   let steps=0;for(const [x,y] of path){if(steps>=e.mv||unitAt(x,y))break;e.x=x;e.y=y;steps++;if(tread(e))break}
 }
+const GUARDHOLD=.75;
 function enemySword(e,h,base){
   anim('melee',e,h);
   if(S.blindHit===e.id&&Math.random()<.5){say(`${e.name} swings blind and misses ${h.name}.`);fx(h.x,h.y,'Miss','note');return}
-  if(h.guard){h.guard=false;
+  // On guard for the whole of the enemy's turn: the first blow is always turned, each one after it three times in four. Only one riposte.
+  if(h.guard&&(h.guard===true||Math.random()<GUARDHOLD)){const first=h.guard===true;
     // A halberd or pike can be turned aside, but its wielder is out of reach of an answering blade.
-    if(e.type==='halberdier'||e.type==='pikeman'||e.type==='dragon'||e.type==='hound'){say(`${h.name} turns aside ${e.name}'s ${e.type==='pikeman'?'pike':e.type==='dragon'?'claws':e.type==='hound'?'jaws':'halberd'}.`);fx(h.x,h.y,'Parried','note');return}
-    say(`${h.name} turns ${e.name}'s blade and ripostes.`);fx(h.x,h.y,'Riposte','gold');panache(1,'riposte',h.x,h.y);hit(e,h.riposte,'riposte',h);return}
+    if(e.type==='halberdier'||e.type==='pikeman'||e.type==='dragon'||e.type==='hound'){if(!first)h.guard='held';say(`${h.name} turns aside ${e.name}'s ${e.type==='pikeman'?'pike':e.type==='dragon'?'claws':e.type==='hound'?'jaws':'halberd'}.`);fx(h.x,h.y,'Parried','note');return}
+    h.guard='held';
+    if(first){say(`${h.name} turns ${e.name}'s blade and ripostes.`);fx(h.x,h.y,'Riposte','gold');panache(1,'riposte',h.x,h.y);hit(e,h.riposte,'riposte',h);return}
+    say(`${h.name} turns ${e.name}'s blade aside as well.`);fx(h.x,h.y,'Parried','note');return}
+  if(h.guard&&h.guard!==true){say(`${e.name} gets past ${h.name}'s guard.`)}
   const r=swordRoll(base);if(r.tag)fx(h.x,h.y,r.tag,'note');
   const d=inFormation(h)?Math.max(1,r.d-1):r.d;
   say(`${e.name} hits ${h.name}${r.d>base?', a telling blow':r.d<base?', a glancing blow':''}.`);hit(h,d,'melee',e);
@@ -3026,8 +3039,8 @@ function sync3D(){
   if(G.S!==S){G.S=S;G.kind=null;G.seed=S.seed||1+Math.floor(Math.random()*1e6)}
   G.node=S.run.node;buildScene(kindOf(S.fight));
   {// furniture that was kicked or shoved keeps its own model and slides to the new square, instead of being rebuilt as a different one
-    const gone=[],fresh=[];for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++){const t=S.tiles[y][x],p=G.props.get(x+','+y);if(p&&p.t==='T'&&t!=='T')gone.push([x,y]);else if(t==='T'&&!p)fresh.push([x,y])}
-    for(const [nx,ny] of fresh){if(!gone.length)break;let bi=-1,bd=1e9;gone.forEach(([gx,gy],i)=>{if(gx!==nx&&gy!==ny)return;const d=Math.abs(gx-nx)+Math.abs(gy-ny);if(d<bd){bd=d;bi=i}});if(bi<0)continue;
+    const gone=[],fresh=[];for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++){const t=S.tiles[y][x],p=G.props.get(x+','+y);if(p&&(p.t==='T'||p.t==='K')&&t!==p.t)gone.push([x,y,p.t]);else if((t==='T'||t==='K')&&!p)fresh.push([x,y,t])}
+    for(const [nx,ny,nt] of fresh){if(!gone.length)break;let bi=-1,bd=1e9;gone.forEach(([gx,gy,gt],i)=>{if(gt!==nt||(gx!==nx&&gy!==ny&&Math.abs(gx-nx)!==Math.abs(gy-ny)))return;const d=Math.abs(gx-nx)+Math.abs(gy-ny);if(d<bd){bd=d;bi=i}});if(bi<0)continue;
       const [gx,gy]=gone.splice(bi,1)[0],p=G.props.get(gx+','+gy);G.props.delete(gx+','+gy);G.props.set(nx+','+ny,p);
       p.obj.userData.slide={fx:p.obj.position.x,fz:p.obj.position.z,tx:nx-OX,tz:ny-OZ,t:0};(G.slides=G.slides||[]).push(p.obj)}}
   for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++){
@@ -3551,7 +3564,7 @@ buildCells();
 const unit=id=>S&&S.units.find(u=>u.id===id&&u.alive)||null;
 const NPC=E.NPC;
 const squad=()=>S.units.filter(v=>v.side==='hero'&&v.type!=='ally');
-const canAct=v=>!v.acted&&E.actionsFor(v).some(a=>a.enabled);
+const canAct=v=>!v.acted&&E.actionsFor(v).some(a=>a.enabled&&!a.free);
 const stuck=v=>v.moved&&!v.acted&&!canAct(v);
 const spent=v=>(v.acted||stuck(v))&&(v.moved||!E.reach(v).length);
 const waiting=()=>squad().filter(v=>v.alive&&!v.acted&&!stuck(v));
