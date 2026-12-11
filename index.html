@@ -924,6 +924,59 @@ const DUELLISTS={
  montmorency:{hint:'The Duke presses. When he scores he comes again, high. Touched, he never waits. Two attacks running leave him winded.',w:D=>{const w={high:4,low:3,feint:2,guard:1,rest:1};if(D.lastScore==='him')w.high*=3;if(D.lastScore==='you'){w.guard=0;w.feint*=2}if(D.streak>=2)w.rest*=7;return w}},
  any:{hint:'Watch his point and his feet.',w:D=>({high:3,low:3,feint:2,guard:2,rest:1})}
 };
+// ---- Mission X: The Year of Corbie, 1636 ----
+const PARISVOL={look:'volunteer',pike:'volunteer',title:'Paris volunteers · fight at your side',names:['Jacquot','Petit-Jean','Colas','Thibaut','Blaise','Denis'],rank:'Volunteer',pikeRank:'Volunteer'};
+Object.assign(NODES,{
+ verberie:{title:'The Raid on Verberie',place:'Verberie, on the Oise',kind:'court',prop:'barrow',next:['roye','pontoon'],
+  pitch:'The Spanish are over the Somme and their cavalry is burning villages a day\'s ride from Paris. Go and find out how many.',
+  intro:"August, 1636. A village on the Oise with its church on fire, and Imperial horsemen in the market square loading somebody else's silver. In the middle of them, on a big bay horse, a broad cheerful man is eating a pear. That is Jan van Werth, and he has been the terror of the Rhine for ten years. He has come to see Paris.",
+  map:["8..a{..8.","...#.#...",".d.....d.","..T...T..","#...K...#",".........","...T.*...",".........","..IGLY..."]},
+ roye:{goal:{type:'column',need:2,who:['The miller\'s family','Sister Agnès and the orphans','Old Mathieu and his cart','The schoolmaster\'s household'],looks:['grete','nuns','carter','grete'],lost:'Too many were lost on the road. Paris will hear of it.',text:'Four parties of townsfolk are running for the Paris road. Move each one yourself, two squares a turn, to a green square at the bottom. You cannot save everyone; save at least two. Every party saved is remembered.'},
+  title:'The Road from Roye',place:'The Paris road, south of Roye',kind:'road',prop:'cart',next:['battery','gallop'],
+  pitch:'Roye has fallen and the whole town is on the road with what it could carry. Cover them.',boon:{heal:2,text:'A farmer\'s wife hands up bread as you ride past: everyone mends a little.'},
+  intro:"The Paris road, choked with carts, hand-barrows, children and geese. Behind them, a line of dust that is not carts. The Croats are in no hurry. They are riding down a town at a walk.",
+  map:["8...9...8","..8...8..","..C...C..",".........",".C.#.#.C.","....T....",".........","..IGLY...","#...*...#",".........",".........","E.E.E.E.E"]},
+ pontoon:{goal:{type:'blast',stealth:true,reinforce:{every:1,spawn:'d',until:14},text:'Burn the Spanish bridge of boats: light both powder kegs on it and get clear. The sentries have not seen you. Each watches the amber ground in front of him, and turns a quarter each turn. Stay out of the amber, strike from outside it, and fire no shot, or the whole camp wakes.'},
+  title:'The Bridge of Boats',place:'The Somme, by night',kind:'docks',prop:'crate',edge:'Somme',next:['battery','gallop'],
+  pitch:'Everything the Spanish army eats comes over one bridge of boats on the Somme. Go by night and burn it.',boon:{panache:1,text:'A poacher shows you the towpath: +1 Panache.'},
+  intro:"The Somme at midnight, black and slow. The Spanish bridge is twenty barges chained side by side, with planks laid over, and a lantern at each end. The sentries are bored and looking the wrong way, most of the time. There is powder on the bridge already: theirs.",
+  map:["..K..K..","~.p..a.~","~......~","..#..#..",".d....5.","...T....","#.a..p.#","........","........","..*.....","..IGLY.."]},
+ battery:{goal:{type:'hold',turns:6,spawn:'p',breach:true,text:'Hold the river bank for six turns, and let nobody reach the gold squares. You have a cannon: a musketeer beside it can Fire it down a line, or Load it. Fired every turn it takes two of you; it hits friend and foe alike.'},
+  title:'The Battery at Pontoise',place:'The bridge at Pontoise',kind:'road',prop:'cart',ally:PARISVOL,next:['saps','convoy'],
+  pitch:'One old cannon, four volunteers from the Paris guilds, and the last bridge before the capital.',boon:{panache:1,text:'The Paris cobblers\' guild sends boots and a cheer: +1 Panache.'},
+  intro:"The King has not left Paris. He has called for volunteers, and the guilds have sent them: cobblers, masons, bakers' boys, drilling in the squares with pikes they were given yesterday. Four of them are with you now, behind an old cannon nobody thought to move, watching Spanish horse form up across the meadow.",
+  map:[".9..p.p..9.","..a........","...d...d...","..#.....#..","...........",".T..T.T..T.","..U.J]J.U..","...IGLY*...","..=======.."]},
+ gallop:{mounted:true,title:'The Ride to the Somme',place:'The Amiens road',kind:'road',prop:'cart',next:['saps','convoy'],
+  pitch:'Werth\'s raiders are going home with their loot. For once the four of you have horses as good as theirs.',boon:{heal:2,text:'The Queen\'s own stables, by the Queen\'s own order: everyone mends a little.'},
+  intro:"For three weeks you have fought cavalry on foot. This morning the Queen sent four horses from her own stable, with a note that said only: catch them. You are mounted. You move further, and you can Charge: ride straight through a line of men and out the other side.",
+  map:["a.{..a","......",".8..8.","..#...","......","p.....","...T..","......",".d....","..#...","......","..*...",".IGLY."]},
+ saps:{goal:{type:'reach',turns:8,text:'Get any one musketeer to a green square at the head of the trench within eight turns, before the Spanish close the breach. You need not beat them all.'},
+  title:'The Saps before Corbie',place:'The French trenches at Corbie',kind:'road',prop:'gabion',next:['corbie'],
+  pitch:'The Cardinal is besieging Corbie in the rain. The trenches have reached the ditch. Somebody has to be first into the breach.',boon:{heal:2,text:'Hot wine in the trench: everyone mends a little.'},
+  intro:"November. The French army has dug its way to the walls of Corbie through six weeks of mud, and the guns have opened a breach. The sap zigzags forward between walls of earth and wicker, and at every corner the Spanish have a musket trained down the straight.",
+  map:["..E.E..",".a...a.","###.###","...5...",".###.##","..p....","##.####","....d..",".##.###",".......","...*...",".IGLY.."]},
+ convoy:{goal:{type:'capture',text:'Take the Spanish engineer alive. He built Corbie\'s new defences and knows the weak wall. Bring him down with steel: a shot, a grenade or a keg that would kill him loses what he knows.'},
+  title:'The Engineer\'s Convoy',place:'The road into Corbie',kind:'road',prop:'cart',next:['corbie'],
+  pitch:'The man who rebuilt Corbie\'s walls is riding back into it tonight with a wagon of powder. Lucien wants a word with him.',boon:{panache:1,text:'A village boy counts the escort for you: +1 Panache.'},
+  intro:"Dusk on a muddy road, and a powder convoy creeping towards Corbie with its lanterns shaded. Riding beside the first wagon is a thin man with a roll of drawings under his arm, who looks up at every hedge.",
+  map:["a..<..p.a","..#...#..",".d.....d.","....T....","#...K...#","..p......","....*....",".........","..IGLY..."]},
+ corbie:{goal:{type:'duel',text:'Werth is covering the Spanish retreat from the breach. Get him off his horse: break his charge en garde or with a pike, or hem him in with two of yours. Then stand beside him and choose Challenge. You also have a cannon.'},
+  title:'The Breach at Corbie',place:'Corbie, 14 November 1636',kind:'road',prop:'cart',boss:true,
+  pitch:"The town is ready to fall. One man and his cavalry mean to make it expensive.",
+  parley:[{text:'Isabeau: “Offer the garrison the honours of war, and let them march out.”',eff:{panache:3,flag:'mercy'},reply:[['werth','Honours of war? From a musketeer? Ha! I like you. I shall try not to kill you.'],['narr','+3 Panache.']]},{text:'Gaspard: “Fire the gun into the breach first. Then go in.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','Stand clear! FIRE!'],['narr','The breach vanishes in smoke; two of the defenders do not come out of it.']]},{text:'Lucien: “Show the engineer\'s drawings on a pike. Let them see we know the weak wall.”',eff:{ambush:true,flag:'guile'},reply:[['pikeman','¡Madre de Dios! They have the plans!'],['narr','The Spanish line wavers. The enemy starts the fight dazed.']]}],
+  intro:"The fourteenth of November, 1636. The Spanish garrison of Corbie is beaten and knows it, and is filing out of the far gate towards the Netherlands. Between you and it, in the breach, sits Jan van Werth on his bay horse with the last of his cuirassiers, eating an apple this time. He has seen you. He waves.",
+  map:["..a..d}d..a..",".p..5.9.5..p.","..d.p...p.d..","###..###..###",".............","..T...K...T..",".............",".J..U]..U..J.","....IGLY.....","............."]}
+});
+Object.assign(ENEMY,{
+ '{':{type:'cavalry',look:'werth',slippery:true,name:'Jan van Werth',role:'General of Imperial horse',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red. Hurt him badly and he laughs and rides away: you will meet him again.'},
+ '}':{type:'cavalry',look:'werth',duel:true,duelFlee:true,name:'Jan van Werth',role:'General of Imperial horse',maxhp:16,mv:2,dmg:3,info:'He charges down a line marked in red, and nothing touches him in the press. Unhorse him: break his charge en garde or with a pike, or get two of yours beside him. Then choose Challenge.'},
+ '<':{type:'guard',look:'spengineer',capture:true,name:'Maestro Ortega',role:'The engineer of Corbie',maxhp:9,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'}
+});
+Object.assign(ADVENTURES,{
+ corbie:{title:'The Year of Corbie',part:'X',year:'1636',scale:1.18,extra:0,grunt:'d',start:'verberie',pitch:'Spain has invaded. Corbie has fallen, Imperial cavalry is burning villages a day from Paris, and the capital is in a panic. Ride out and hold the line until France can catch its breath.',foes:'Spanish duelists, pikes, arquebusiers and gunners, Croat raiders, cuirassiers, a Spanish engineer, and Jan van Werth, three times.'}
+});
+KEEPSAKES.corbie={id:'spurs',name:"The Queen's Spurs",text:'Your own musketeer moves one square further.'};
+DUELLISTS.werth={hint:'Werth is a horseman: he cuts high far more than he thrusts. Ahead, he never rests. Behind, he tries a feint.',w:D=>{const w={high:5,low:1,feint:2,guard:1,rest:1};if(D.him>D.you)w.rest=0;if(D.you>D.him)w.feint*=3;return w}};
 function duelNext(){
   const D=S.duel,f=S.units.find(u=>u.id===D.foe),h=S.units.find(u=>u.id===D.hero),P=DUELLISTS[f.look]||DUELLISTS.any,dp=DUELP[S.run.diff||'musketeer']||DUELP.musketeer,w=P.w(D);
   let tot=0;for(const k in w)tot+=w[k];let r=Math.random()*tot,intent='high';for(const k in w){r-=w[k];if(r<0){intent=k;break}}
@@ -960,7 +1013,7 @@ function duelMove(m){
   const text=dpick(DUELTEXT[key]),res={text,who,intent:I,move:m,you:D.you,him:D.him,done:false,won:false};
   say(`The duel: ${text}`);
   if(D.you>=3||D.him>=3){res.done=true;res.won=D.you>=3;S.duel=null;
-    if(res.won){f.alive=false;f.taken=true;f.hp=0;say(`${f.name} lowers his point. “Enough. I am your prisoner.”`);fx(f.x,f.y,'Yields','gold');panache(4,'the duel is won',f.x,f.y);checkEnd()}
+    if(res.won){f.alive=false;f.taken=true;f.hp=0;if(f.duelFlee){f.fled=true;say(`${f.name} looks at his broken sword, laughs, salutes with the stump, and is over the wall and away.`)}else say(`${f.name} lowers his point. “Enough. I am your prisoner.”`);fx(f.x,f.y,'Yields','gold');panache(4,'the duel is won',f.x,f.y);checkEnd()}
     else{say(`${h.name} is beaten back, bleeding. ${f.name} salutes and waits.`);const d=h.duel?3:4;h.hp=Math.max(0,h.hp-d);fx(h.x,h.y,'-'+d,'dmg');if(h.hp<=0){h.alive=false;say(`${h.name} is down!`);checkEnd()}}}
   else duelNext();
   return res;
@@ -978,6 +1031,7 @@ function newRun(custom,adv,diff,kept){
   if(keeps(run,'ribbon'))run.panache=1;
   if(heroes.Y&&keeps(run,'scale')){heroes.Y.maxhp+=2;heroes.Y.hp+=2}
   if(heroes.Y&&keeps(run,'key'))heroes.Y.items=['rope'];
+  if(heroes.Y&&keeps(run,'spurs'))heroes.Y.mv+=1;
   if(heroes.Y&&keeps(run,'cloak'))heroes.Y.items=(heroes.Y.items||[]).concat('cloak');
   if(heroes.Y&&keeps(run,'flask'))heroes.Y.items=(heroes.Y.items||[]).concat('grenade');
   run.royal=custom&&custom.look&&custom.look.fem?'prince':'princess';
@@ -1016,7 +1070,7 @@ function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'],A=ADVENTURES[run.adv
 function mk(c,x,y,stun){S.raidN=(S.raidN|0)+1;const e=Object.assign({raider:S.raidN%(S.run.diff==='squire'?4:2)===0},{side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
 function startFight(run){
   const f=fightInfo(run);
-  S={run,fight:f,tiles:[],units:[],items:[],exits:[],caltrops:[],fires:[],embers:[],blaze:[],ice:{},gap:{},anims:[],phase:'player',turn:1,fightPanache:0,log:[],fx:[],barks:[],result:null};
+  S={run,fight:f,tiles:[],units:[],items:[],exits:[],caltrops:[],fires:[],embers:[],blaze:[],ice:{},gap:{},gun:null,alarm:false,anims:[],phase:'player',turn:1,fightPanache:0,log:[],fx:[],barks:[],result:null};
   const pool=ITEMPOOL[f.kind]||ITEMPOOL.tavern,ch=run.fight;
   let n=0;H=f.map.length;W=f.map[0].length;
   f.map.forEach((row,y)=>{
@@ -1025,16 +1079,17 @@ function startFight(run){
       if(c==='Y'&&!run.heroes.Y)line.push('.');
       else if(c==='E'){S.exits.push([x,y]);line.push('.')}
       else if(c==='$'){S.items.push({x,y,kind:'chest'});line.push('.')}
-      else if(c==='C'){const g=f.goal||{};S.units.push({side:'hero',id:'hC',key:'C',type:'courier',name:fillR(g.who||'The Courier',run),role:'Under your protection',look:g.look||null,maxhp:14,hp:14,mv:2,x,y,alive:true,kit:[],items:[],acted:true,moved:false});line.push('.')}
+      else if(c==='C'){const g=f.goal||{},ci=S.units.filter(u=>u.key==='C').length,multi=Array.isArray(g.who);S.units.push({side:'hero',id:'hC'+(ci||''),key:'C',type:'courier',name:fillR(multi?g.who[ci%g.who.length]:g.who||'The Courier',run),role:'Under your protection',look:(multi?(g.looks||[])[ci%g.who.length]:g.look)||null,maxhp:14,hp:14,mv:2,x,y,alive:true,kit:[],items:[],acted:true,moved:false});line.push('.')}
       else if(c==='J'||c==='U'){const A=f.ally||{look:'gardes',pike:'gardes',title:'French Guards · fights at your side',names:ALLYNAMES,rank:'Guardsman',pikeRank:'Guardsman'},k=S.units.filter(u=>u.type==='ally').length,pk=c==='U';
         S.units.push({side:'hero',id:'hA'+k,key:'A',type:'ally',pike:pk,name:(pk?A.pikeRank:A.rank)+' '+A.names[k%A.names.length],role:A.title,look:pk?A.pike:A.look,maxhp:pk?8:7,hp:pk?8:7,mv:2,dmg:2,x,y,alive:true,kit:[],items:[],acted:true,moved:true});line.push('.')}
       else if(c==='='){(S.gap=S.gap||{})[x+','+y]=1;line.push('.')}
+      else if(c===']'){S.gun={x,y,loaded:true,spiked:false};line.push(']')}
       else if(c==='-'){(S.ice=S.ice||{})[x+','+y]=0;line.push('.')}
       else if(c==='^'){(S.blaze=S.blaze||[]).push({x,y});line.push('.')}
       else if(c==='*'){const k=rollItem(pool,run.lastItem);run.lastItem=k;S.items.push({x,y,kind:k});line.push('.')}
       else if(c==='R'&&f.rival==='optional'&&!run.rivalFled)line.push('.');
       else if(f.absent&&f.absent[c]&&run.path.includes(f.absent[c]))line.push('.');
-      else if(run.heroes[c]){const h=run.heroes[c];Object.assign(h,{x,y,alive:h.hp>0,moved:false,acted:false,guard:false,prev:null,shots:h.maxShots,physick:1,winded:false});S.units.push(h);line.push('.')}
+      else if(run.heroes[c]){const h=run.heroes[c];if(h.mv0){h.mv=h.mv0;delete h.mv0}h.ride=!!f.mounted;if(f.mounted){h.mv0=h.mv;h.mv+=2}Object.assign(h,{x,y,alive:h.hp>0,moved:false,acted:false,guard:false,prev:null,shots:h.maxShots,physick:1,winded:false});S.units.push(h);line.push('.')}
       else if(ENEMY[c]){const e=Object.assign({side:'enemy',id:'e'+(n++),x,y,alive:true,stunned:0,aim:null,parry:true,buckler:true},ENEMY[c]);e.hp=e.maxhp;
         if(c==='R'){e.name=RIVALS[Math.min(2,run.rivalSlain|0)];run.rivalMet=true}
         tune(e,run,ch);
@@ -1044,6 +1099,7 @@ function startFight(run){
     S.tiles.push(line);
   });
   {let k=0;for(const u of S.units)if(u.side==='enemy'&&['guard','pikeman','cutthroat'].includes(u.type))u.raider=(k++)%(S.run.diff==='squire'?4:2)===0}
+  if(f.goal&&f.goal.stealth){let k=0;for(const u of S.units)if(u.side==='enemy')u.face=(k++)%4}
   S.seed=1+Math.floor(Math.random()*1e6);S.low={};
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(S.tiles[y][x]==='#'){const v=rngE(S.seed+x*131+y*17+13)();if((f.kind==='docks'&&v>=.3&&v<.55)||(f.kind==='road'&&v>=.55&&v<.75))S.low[x+','+y]=1}
   const grunts=S.units.filter(u=>u.side==='enemy'&&!['rival','spy','boss','widow','don','hound','dragon','cavalry'].includes(u.type)&&!u.duel&&!u.capture&&!u.officer);
@@ -1067,8 +1123,11 @@ function startFight(run){
 function hit(t,n,cause,by){
   if(!t.alive||n<=0)return false;
   if(t.duel&&t.side==='enemy'){say(`${t.name} turns it aside. He will answer only a challenge.`);fx(t.x,t.y,'Challenge him','note');return false}
+  if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm&&t.side==='enemy'&&by&&by.side==='hero'){
+    if(['pistol','musket','keg','bomb','knife','cannon'].includes(cause))alarm('The noise wakes the camp.');else{n*=3;if(t.hp-n>0)alarm(`${t.name} cries out.`);else{fx(t.x,t.y,'Silenced','gold');panache(1,'a sentry silenced',t.x,t.y)}}}
+  if(t.slippery&&t.hp-n<=t.maxhp/2){t.hp=Math.max(1,t.hp-n);t.alive=false;t.fled=true;fx(t.x,t.y,'Rides off','note');say(`${t.name} laughs, wheels his horse, and is gone. “Another day, musketeers!”`);bark(t,'flee');S.run.werth=(S.run.werth|0)+1;panache(3,'Werth is driven off',t.x,t.y);checkEnd();return true}
   if(t.capture&&t.hp-n<=0){
-    if(['keg','bomb','fire','pistol','musket','knife','charge','cold','caltrops'].includes(cause)){t.hp=0;t.alive=false;fx(t.x,t.y,'Killed','dmg');say(`${t.name} is dead.`);S.result='lost';S.why=`${t.name} is dead, and everything he knew died with him.`;return true}
+    if(['keg','bomb','fire','pistol','musket','knife','charge','cold','caltrops','cannon'].includes(cause)){t.hp=0;t.alive=false;fx(t.x,t.y,'Killed','dmg');say(`${t.name} is dead.`);S.result='lost';S.why=`${t.name} is dead, and everything he knew died with him.`;return true}
     t.hp=0;t.alive=false;t.taken=true;fx(t.x,t.y,'Taken alive','gold');say(`${t.name} throws down his sword. “Quarter!” He is taken alive.`);panache(3,'taken alive',t.x,t.y);checkEnd();return true}
   if(t.type==='boss'||t.type==='dragon'||t.chief)n=Math.max(1,n-1);
   if(t.type==='duelista'&&t.buckler&&['pistol','musket','knife'].includes(cause)){t.buckler=false;say(`${t.name} turns the shot on his buckler.`);fx(t.x,t.y,'Blocked','note');return false}
@@ -1191,7 +1250,7 @@ function reach(u){
   }
   return out;
 }
-function moveHero(u,x,y){try{return moveHero0(u,x,y)}finally{checkEnd()}}
+function moveHero(u,x,y){try{return moveHero0(u,x,y)}finally{detect();checkEnd()}}
 function moveHero0(u,x,y){u.prev={x:u.x,y:u.y,item:null,afterAct:!!u.acted,run:!!u.run};u.run=false;u.x=x;u.y=y;u.moved=true;
   const it=(S.items||[]).find(i=>i.x===x&&i.y===y);u.items=u.items||[];
   if(it&&NPC(u))return;
@@ -1330,6 +1389,18 @@ const ACTIONS={
  challenge:{name:'Challenge',desc:()=>'Call him out, sword to sword, first to three touches. Read how he stands and choose your answer. Win, and he is your prisoner; lose, and you are cut and thrown back.',
   targets:u=>enemies().filter(e=>e.duel&&dist(e,u)===1&&!(e.type==='cavalry'&&!e.unhorsed)).map(e=>({x:e.x,y:e.y,label:'Duel'})),
   exec:(u,t)=>{const e=unitAt(t.x,t.y);S.duel={hero:u.id,foe:e.id,you:0,him:0,ground:0,n:0,streak:0,last:null,lastScore:null};e.aim=null;say(`${u.name} salutes ${e.name}. “Monsieur. Sword to sword.”`);fx(e.x,e.y,'En garde!','gold');duelNext()}},
+ fire:{name:'Fire the gun',desc:()=>'Touch off the cannon down one of three lines. The ball goes the length of the field through everyone in its way, friend or foe, for 5. The gun must then be loaded again.',
+  targets:u=>{const g=S.gun;if(!g||g.spiked||!g.loaded||dist(u,g)!==1)return [];return [[0,-1],[-1,-1],[1,-1]].filter(([dx,dy])=>gunLine(dx,dy).length).map(([dx,dy])=>{const L=gunLine(dx,dy);return {x:g.x+dx,y:g.y+dy,label:'Fire',dx,dy,n:L.filter(([x,y])=>{const v=unitAt(x,y);return v&&v.side==='enemy'}).length,own:L.filter(([x,y])=>{const v=unitAt(x,y);return v&&v.side==='hero'}).length}})},
+  exec:(u,t)=>{const g=S.gun,dx=t.x-g.x,dy=t.y-g.y,L=gunLine(dx,dy);g.loaded=false;say(`${u.name} touches off the cannon.`);fx(g.x,g.y,'BOOM','boom');if(L.length)anim('shot',{id:u.id,x:g.x,y:g.y},{x:L[L.length-1][0],y:L[L.length-1][1]});
+    let n=0;for(const [x,y] of L){const v=unitAt(x,y);if(v){if(v.side==='enemy')n++;hit(v,5,'cannon',u)}if(tileAt(x,y)==='K')explode(x,y,u);if(S.result)break}if(n>=2)panache(1,'one ball, '+n+' men',g.x,g.y)}},
+ load:{name:'Load the gun',desc:()=>'Swab, powder, ball, ram. The cannon is ready to fire again.',
+  targets:u=>{const g=S.gun;return g&&!g.spiked&&!g.loaded&&dist(u,g)===1?[{x:g.x,y:g.y,label:'Load'}]:[]},
+  exec:(u,t)=>{S.gun.loaded=true;say(`${u.name} loads the cannon.`);fx(t.x,t.y,'Loaded','note')}},
+ ridedown:{name:'Charge',desc:u=>'Ride straight through a line of enemies, up to four squares, striking each one as you pass, and pull up beyond them.',
+  targets:u=>{if(!u.ride)return [];const out=[];for(const [dx,dy] of DIRS){let x=u.x,y=u.y,n=0,best=null;for(let i=1;i<=4;i++){x+=dx;y+=dy;if(tileAt(x,y)!=='.')break;const v=unitAt(x,y);if(v){if(v.side!=='enemy')break;n++;continue}if(n)best={x,y,label:'Charge',n}}if(best)out.push(best)}return out},
+  exec:(u,t)=>{const dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y),d=(u.lunge||u.strike||u.stab||2)+1;let x=u.x,y=u.y,n=0;say(`${u.name} puts in the spurs and charges.`);
+    while(x!==t.x||y!==t.y){x+=dx;y+=dy;const v=unitAt(x,y);if(v&&v.side==='enemy'){anim('melee',u,v);fx(x,y,'Ridden down','note');hit(v,d,'ride',u);n++;if(S.result)break}}
+    u.x=t.x;u.y=t.y;if(n>=2)panache(1,'rode down '+n,t.x,t.y)}},
  fuse:{name:'Light the fuse',desc:()=>'Set a slow match to the powder keg beside you. It goes up when your turn ends, scorching everyone next to it: light it, then use your move to get clear.',
   targets:u=>{const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=u.x+dx,y=u.y+dy;if((dx||dy)&&tileAt(x,y)==='K'&&!(S.loose||[]).some(b=>b.c[0]===x&&b.c[1]===y))out.push({x,y,label:'Fuse'})}return out},
   exec:(u,t)=>{(S.loose=S.loose||[]).push({c:[t.x,t.y],name:'fuse',dmg:0,fuse:true});say(`${u.name} lights the fuse. Run!`);fx(t.x,t.y,'Lit!','boom')}},
@@ -1343,7 +1414,7 @@ const ACTIONS={
 };
 const KIT={duelist:['lunge','guard','kick'],bruiser:['strike','shove','kick'],schemer:['pistol','stab','swap','kick']};
 function actionsFor(u){
-  return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
+  return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[]),...(!NPC(u)&&u.ride?['ridedown']:[]),...(!NPC(u)&&S.gun&&!S.gun.spiked&&dist(u,S.gun)===1?[S.gun.loaded?'fire':'load']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
     const a=ACTIONS[id],targets=a.targets?a.targets(u):null;
     return {id,name:a.name,desc:a.desc(u),targets,enabled:!u.acted&&(targets===null||targets.length>0)};
@@ -1351,13 +1422,20 @@ function actionsFor(u){
 }
 function doAction(u,id,t){
   if(u.acted||S.phase!=='player'||S.result)return;
-  ACTIONS[id].exec(u,t);u.acted=true;u.prev=null;checkEnd();
+  ACTIONS[id].exec(u,t);u.acted=true;u.prev=null;if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm&&['pistol','spare','grenade','reload'].includes(id)&&id!=='reload')alarm('The shot carries across the water.');checkEnd();
 }
 const onExit=u=>(S.exits||[]).some(([x,y])=>x===u.x&&y===u.y);
 function checkEnd(){
   if(S.result)return;
   const g=S.fight.goal||{},mus=heroes().filter(h=>!NPC(h)),cr=S.units.find(u=>u.key==='C');
   if(!mus.length){S.result='lost';return}
+  if(g.type==='column'){const cs=S.units.filter(u=>u.key==='C');
+    for(const c of cs)if(c.alive&&onExit(c)){c.alive=false;c.saved=true;c.taken=true;say(`${c.name} ${/family|household|orphans/.test(c.name)?'are':'is'} away down the Paris road.`);fx(c.x,c.y,'Saved','gold');panache(1,'saved',c.x,c.y)}
+    const saved=cs.filter(c=>c.saved).length,dead=cs.filter(c=>!c.alive&&!c.saved).length,left=cs.filter(c=>c.alive).length;
+    if(dead>cs.length-g.need){S.result='lost';S.why=g.lost||'Too many were lost.';return}
+    if(!left){S.result='won';S.run.saved=(S.run.saved|0)+saved;if(saved>=3)(S.run.flags=S.run.flags||{}).saved=true;S.savedNow=saved;say(saved===cs.length?'Every one of them is away.':`${saved} of ${cs.length} parties are away.`);return}
+    if(!enemies().length&&!S.clear){S.clear=true;say('The road is clear. Now walk them out.')}
+    return}
   if(g.type==='escort'&&cr&&!cr.alive){S.result='lost';S.why=g.lost||`${cr.name} has fallen.`;return}
   if(g.type==='escort'&&cr&&cr.alive&&onExit(cr)){S.result='won';say(`${cr.name} is through!`);return}
   if((g.type==='duel'||g.type==='capture')&&S.units.some(u=>u.taken)){S.result='won';return}
@@ -1405,6 +1483,7 @@ function aimDir(e){
 }
 function enemyAct(e){
   if(e.type==='ally'){allyAct(e);return}
+  if(e.alive&&S.fight.goal&&S.fight.goal.stealth&&!S.alarm){e.face=((e.face|0)+1)%4;detect();return}
   if(S.duel&&S.duel.foe===e.id)return;
   if(e.type==='cavalry'&&e.alive&&!S.result&&!(e.stunned>0)&&!e.blind){cavalryAct(e);return}
   if(S.fight.goal&&S.fight.goal.breach&&e.raider&&e.alive&&!(e.stunned>0)&&['guard','pikeman','cutthroat'].includes(e.type)&&!heroes().some(h=>adj(h,e))){
@@ -1512,6 +1591,14 @@ function burn(){
 function looseBombs(){for(const b of (S.loose||[]).splice(0)){if(S.result)break;if(b.fuse){if(tileAt(b.c[0],b.c[1])!=='K')continue;say('The fuse burns down.')}else{say(`The ${b.name} left on the floor bursts.`);fx(b.c[0],b.c[1],'Boom','boom')}
     for(const [x,y] of blast(b.c)){const u=unitAt(x,y);if(u)hit(u,b.dmg,'bomb',{side:'enemy'});if(tileAt(x,y)==='K')explode(x,y,{side:'enemy'})}}checkEnd()}
 function endPlayerTurn(){S.phase='enemy';S.blindHit=null;burn();looseBombs();iceCheck();for(const h of heroes())h.prev=null;return heroes().filter(h=>h.type==='ally').concat(enemies())}
+// Sentries at night: each watches a wedge of ground in front of him and turns a quarter each turn, until the alarm.
+const FACES=[[0,1],[-1,0],[0,-1],[1,0]];
+function coneCells(e){const out=[],f=FACES[e.face|0];for(let d=1;d<=3;d++)for(let k=-(d-1);k<=d-1;k++){const x=e.x+f[0]*d-f[1]*k,y=e.y+f[1]*d+f[0]*k;if(inB(x,y)&&S.tiles[y][x]!=='#')out.push([x,y])}return out}
+function cones(){if(!S||!S.fight.goal||!S.fight.goal.stealth||S.alarm)return [];const out=[];for(const e of enemies())out.push(...coneCells(e));return out}
+function alarm(why){if(S.alarm)return;S.alarm=true;say(`${why} “Alarm! Alarm!” Every sentry on the river is awake.`);for(const e of enemies())fx(e.x,e.y,'!','note')}
+function detect(){if(!S.fight.goal||!S.fight.goal.stealth||S.alarm)return;for(const e of enemies())for(const [x,y] of coneCells(e)){const u=unitAt(x,y);if(u&&u.side==='hero'){alarm(`${e.name} sees ${u.name}.`);return}}}
+// The cannon: a musketeer beside it can fire it down a line, or load it.
+function gunLine(dx,dy){const out=[],g=S.gun;if(!g)return out;let x=g.x+dx,y=g.y+dy;while(inB(x,y)&&S.tiles[y][x]!=='#'){out.push([x,y]);if(S.tiles[y][x]==='K')break;x+=dx;y+=dy}return out}
 // Thin ice: whoever is left standing on it when your turn ends cracks it; a cracked square, stood on again, breaks. The wagon breaks it at once.
 function iceCheck(){
   const g=S.fight.goal||{};
@@ -1566,7 +1653,8 @@ function beginPlayerPhase(){
   if(g.breach&&!S.result){const b=enemies().find(e=>S.gap[e.x+','+e.y]);if(b){S.result='lost';S.why=`${b.name} is through the gap, and the line is broken.`;return}}
   if(g.spread&&!S.result)spreadBlaze(g.spread);
   if(g.type==='reach'&&S.turn>g.turns){S.result='lost';S.why='The horn sounds from the cliff top. The garrison is waiting, and the climb is lost.';return}
-  if(g.reinforce&&S.turn%g.reinforce.every===0&&S.turn<=g.reinforce.until){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.reinforce.spawn,x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them come up from the lines.')}
+  if(S.gun&&!S.gun.spiked){const en=enemies().filter(e=>dist(e,S.gun)===1&&e.type!=='cavalry');if(en.length&&!heroes().some(h=>dist(h,S.gun)===1)){S.gun.spiked=true;fx(S.gun.x,S.gun.y,'Spiked','note');say(`${en[0].name} drives a spike into the touch-hole. The cannon is useless.`)}}
+  if(g.reinforce&&(!g.stealth||S.alarm)&&S.turn%g.reinforce.every===0&&S.turn<=g.reinforce.until){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.reinforce.spawn,x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them come up from the lines.')}
   if(g.type==='hold'){if(S.turn>g.turns){S.result='won';say('The line held!');return}
     if(S.turn%2===0){let n=0;for(let y=0;y<2&&n<1;y++)for(let x=0;x<W&&n<1;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(g.spawn||'g',x,y,0);fx(x,y,'Reinforcements','note');n++}if(n)say('More of them arrive.')}}
   for(const u of S.units)if(u.side==='enemy')u.buckler=true;
@@ -1574,6 +1662,7 @@ function beginPlayerPhase(){
 }
 function finishFight(){
   const r=S.run,notes=[];
+  for(const h of Object.values(r.heroes)){if(h.mv0){h.mv=h.mv0;delete h.mv0}h.ride=false}
   if(S.units.some(u=>u.type==='rival'&&u.alive))r.rivalFled=true;
   for(const h of Object.values(r.heroes))if(h.hp<=0){h.hp=4;notes.push(`${h.name} is bandaged and back in the saddle, barely.`)}
   for(const h of Object.values(r.heroes)){h.hp=Math.min(h.maxhp,h.hp+2+(keeps(r,'napkin')?1:0));h.items=(h.items||[]).filter(k=>k!=='chest')}
@@ -1634,7 +1723,7 @@ function importState(d){
   S.units=S.units.map(u=>u.heroKey?run.heroes[u.heroKey]:u);
   return S;
 }
-return {duelMove,duelRead,DUELLISTS,get GAP(){return S&&S.gap},NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
+return {cones,gunLine,duelMove,duelRead,DUELLISTS,get GAP(){return S&&S.gap},NPC,KEEPSAKES,restock,get KEEPTAX(){return KEEPTAX},set KEEPTAX(v){KEEPTAX=v},royalName,aimLanes,bombs,get W(){return W},get H(){return H},NODES,ADVENTURES,DIFF,canUndo,CHAPTERS,parleyOptions,parley,COST,ITEMS,routeOptions,chooseRoute,canHeroic,canWind,heroic,wind,shop,buy,leaveShop,ENEMY,newRun,fightInfo,startFight,state:()=>S,reach,moveHero,undoMove,actionsFor,doAction,
   endPlayerTurn,enemyAct,beginPlayerPhase,lanes,inFormation,finishFight,offers,applyUpgrade,exportState,importState,unitAt,tileAt};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
@@ -2578,6 +2667,7 @@ function backdrop(list,world){
 
 function buildProp(kind,t,x,y){
   if(t==='~')return new T.Group();
+  if(t===']'){const g=new T.Group();PROPS.cannon(g,()=>.5);g.rotation.y=Math.PI;g.scale.setScalar(1.25);return bake(g)}
   const g=new T.Group(),r=rng((G.seed||1)+x*131+y*17+(t==='K'?5:t==='T'?9:13)),pick=r();
   {const ST=stageOf();// this battle's own furniture and obstacles; low cover (open water, boulders) keeps its shape so the rules still read
     if(t==='T'&&ST.T){PROPS[ST.T](g,r);if(ST.T!=='orecart')g.rotation.y=Math.floor(r()*4)*Math.PI/2+(r()-.5)*.2;return bake(g)}
@@ -3008,6 +3098,9 @@ function sync3D(){
     const q=new T.Mesh(G.tgtGeo,G.tgtMat);q.rotation.x=-Math.PI/2;q.rotation.z=Math.PI/4;q.position.set((t.x-OX),.03,(t.y-OZ));G.marks.add(q);
     if(t.label){const el=document.createElement('div');el.className='tag';el.textContent=t.label;$('#over').appendChild(el);G.tags.push({x:t.x,y:t.y,el})}
   }
+  if(!G.coneMat)G.coneMat=new T.MeshBasicMaterial({map:canvasTex(64,(g,N)=>{g.fillStyle='rgba(240,180,40,.22)';g.fillRect(0,0,N,N);g.strokeStyle='rgba(255,200,60,.8)';g.lineWidth=3;g.strokeRect(3,3,N-6,N-6);g.fillStyle='rgba(255,210,90,.85)';g.beginPath();g.ellipse(N/2,N/2,13,7,0,0,7);g.fill();g.fillStyle='#3a2a10';g.beginPath();g.arc(N/2,N/2,4.5,0,7);g.fill()}),transparent:true,depthWrite:false});
+  {const seen=new Set();for(const [x,y] of E.cones()){const k=x+','+y;if(seen.has(k))continue;seen.add(k);const l=new T.Mesh(G.laneGeo,G.coneMat);l.rotation.x=-Math.PI/2;l.position.set((x-OX),.013,(y-OZ));G.marks.add(l)}
+    if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm)for(const e of S.units)if(e.side==='enemy'&&e.alive){const o=G.units.get(e.id),f=[[0,1],[-1,0],[0,-1],[1,0]][e.face|0];if(o){o.face=Math.atan2(f[0],f[1]);o.root.rotation.y=o.face}}}
   for(const [x,y] of E.aimLanes()){const l=new T.Mesh(G.laneGeo,G.laneMat);l.rotation.x=-Math.PI/2;l.position.set((x-OX),.015,(y-OZ));G.marks.add(l)}
   // A lit grenade: a round scorch-zone over the same 3x3 squares it will hit.
   for(const [x,y] of E.bombs()){if(!G.bombMat){const tx=G.laneMat.map.clone();tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(3,3);tx.needsUpdate=true;G.bombMat=new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false});G.bombRim=new T.MeshBasicMaterial({color:0xeb2d3c,transparent:true,opacity:.9,depthWrite:false})}
@@ -3071,7 +3164,7 @@ function buildUnit(v){
   const rim=mesh(new T.TorusGeometry(.384,.014,6,48),rimM,false);rim.rotation.x=Math.PI/2;rim.position.y=.038;root.add(rim);
   const ring=new T.Mesh(new T.RingGeometry(.4,.47,40),new T.MeshBasicMaterial({color:0xe7bf68,transparent:true,opacity:.95,depthWrite:false}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.014;ring.visible=false;root.add(ring);
-  let look=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type];if(v.vet)look=Object.assign({},look,{sash:'#cfa24a',band:'#cfa24a'});
+  let look=(typeof v.look==='string'?LOOK[v.look]:v.look)||LOOK[v.type];if(v.ride)look=Object.assign({},look,{mounted:true,coat:{I:'#c8c4b8',G:'#3a2a1c',L:'#1a1614',Y:'#8a5a34'}[v.key]||'#6a4a34',cloth:'#2c50bd'});if(v.vet)look=Object.assign({},look,{sash:'#cfa24a',band:'#cfa24a'});
   const bk=beastOf(v),mtd=!bk&&look&&look.mounted,fig=bk?(bk==='hound'?buildHound():buildBeast(bk)):mtd?buildMounted(look):buildFigure(look);fig.position.y=.078;fig.scale.setScalar(mtd?(v.chief?1.12:1):bk==='wagon'||bk==='family'?1:bk==='dragon'?2.1:bk==='lion'?1.2:bk==='wolf'?1.2:v.type==='boss'?1.42:v.type==='don'||v.type==='widow'?1.2:v.vet?1.17:1.1);root.add(fig);
   if(v.type==='boss'){root.children[0].scale.set(1.18,1,1.18);rim.scale.set(1.18,1.18,1)}
   if(bk==='dragon'){root.children[0].scale.set(1.7,1,1.7);rim.scale.set(1.7,1.7,1)}
@@ -3468,6 +3561,10 @@ function status(v){
 }
 const ICON={
  lunge:'<path d="M20.5 3.5L9.5 14.5M7 12l5 5M9.5 14.5l-4 4"/><circle cx="4.6" cy="19.4" r="1.2"/>',guard:'<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/>',
+ challenge:'<path d="M4 20L16 8M8 20L20 8"/><path d="M14 6l4 4M18 6l-4 4" transform="translate(-10 8)"/><circle cx="18" cy="6" r="2"/>',
+ fire:'<path d="M3 15h11l3-3v-2H6z"/><circle cx="7" cy="18" r="2.5"/><path d="M19 9l3-2M19 11h3M19 13l3 2"/>',
+ load:'<path d="M3 15h11l3-3v-2H6z"/><circle cx="7" cy="18" r="2.5"/><path d="M22 4L15 10"/><circle cx="21" cy="5" r="1.6"/>',
+ ridedown:'<path d="M4 17c0-5 3-7 8-7l3-4 2 1-1 3c3 1 4 3 4 7h-3l-1-4-6 1-2 3z"/>',
  fuse:'<path d="M7 10h8v10H7z"/><path d="M11 10c0-3 2-3 3-5"/><path d="M14 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/>',
  kick:'<path d="M8 3h4v8l5 3c2 1 3 2 3 4v2H5v-6l3-3z"/>',strike:'<path d="M18.5 3l2.5 2.5-9.5 9.5-2.5-2.5z"/><path d="M6.5 11.5l6 6M9.2 14.8l-4.2 4.2"/><circle cx="4.4" cy="19.6" r="1.2"/>',
  shove:'<path d="M3 12h12M11 7l5 5-5 5M20 4v16"/>',pistol:'<path d="M3 8h16v4h-8l-2 7H5l1.5-7H3z"/>',
@@ -3705,7 +3802,7 @@ Object.assign(SCRIPTS,{
 SCRIPTS.calais.outro.splice(1,0,['L','One thing. Rochemont\'s orders were in his glove, and the seal on them is not the Cardinal\'s. A black swan.'],['I','Keep it. Someone besides the Cardinal wanted this letter.']);
 SCRIPTS.pass.outro.splice(1,0,['L','Don Rodrigo\'s strongbox. A receipt for forty chests, paid in advance by a Frenchman.'],['I','Signed?'],['L','Sealed. A black swan. Again.']);
 let TQ=null,pickDiff='musketeer';try{const v=localStorage.getItem('afo-diff');if(['squire','musketeer','captain'].includes(v))pickDiff=v}catch(e){}
-const fillR=t=>String(t).replace(/\{R\}/g,E.royalName(run)).replace(/\{r\}/g,run.royal||'princess');
+const fillR=t=>String(t).replace(/\{S\}/g,['none','one','two','three','all four'][Math.min(4,run.saved|0)]).replace(/\{R\}/g,E.royalName(run)).replace(/\{r\}/g,run.royal||'princess');
 function talk(lines,next){
   const L=(lines||[]).filter(([k])=>k!=='Y'||run.heroes.Y).filter(([k])=>k!=='rival?'||run.rivalFled).filter(([k])=>{const m=k.match(/\?(!?)(\w+)$/);return !m||(!!(run.flags||{})[m[2]])===(m[1]!=='!')}).map(([k,t])=>[k.replace(/\?!?\w+$/,''),t]).filter(([k])=>k!=='choice'||E.parleyOptions(run).length).map(([k,t])=>[k==='rival?'?'rival':k,fillR((t||'').replace(/\{Y\}/g,run.heroes.Y?run.heroes.Y.name:'the recruit'))]);
   if(!L.length){next();return}
@@ -3810,7 +3907,7 @@ function welcomeScreen(add,go){
   for(const [b,t] of [['Fight in small, sharp battles.','Taverns, castle courtyards, a bridge over the Loire, a sea wall at high tide. Each turn every musketeer moves and strikes, and every enemy shows you what he means to do next.'],
     ['Fight dirty, with style.','Kick a table into a guard. Shove a man into a powder keg, or off a bridge. Parry and riposte. Flair earns Panache, and Panache buys a second chance.'],
     ['Choose your road.','Between battles, pick your route on the map and spend your reputation at the road house. Every ride is different.'],
-    ['Nine missions to ride,','from the Queen\u2019s letter of 1625 to the Day of the Dupes; then a dragon, a diamond in the Tower of London, a war over the Alps, the Lion of the North, and a duel with the last Montmorency.']])
+    ['Ten missions to ride,','from the Queen\u2019s letter of 1625 to the Spanish invasion of 1636, by way of a dragon, the Tower of London, the Alps, the Lion of the North, and a duel with the last Montmorency.']])
     ul.appendChild(el('li','',`<b>${b}</b> ${t}`));
   add('p','note','Five battles to a mission. It saves as you go, so stop whenever you like. Tips appear as you need them.');
   {const back=hasRecruit()&&meta().runs>0;go(back?'To the barracks':'Create your musketeer',()=>{try{localStorage.setItem('afo-welcomed','1')}catch(e){}screen=back?'mission':'create';show()})}
@@ -3874,7 +3971,7 @@ function show(){
   if(screen==='mission'){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
     recruitCard(add);
-    add('p','','The first four commissions tell one story, from 1625 to 1630, and read best from I to IV. After them come a tall tale of Gaspard’s, a night’s work in London, the King’s war in Italy, a winter ride to the King of Sweden, and the rebellion of the Duke of Languedoc. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
+    add('p','','The first four commissions tell one story, from 1625 to 1630, and read best from I to IV. After them come a tall tale of Gaspard’s, a night’s work in London, the King’s war in Italy, a winter ride to the King of Sweden, the rebellion of the Duke of Languedoc, and the year the Spanish came within sight of Paris. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
     const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
@@ -4137,7 +4234,7 @@ function healthRow(add){const hs=Object.values(run.heroes),row=add('div','hrow',
   if(GAIN&&GAIN.label){const tot=Object.values(GAIN.by).reduce((a,x)=>a+Math.max(0,x.d),0);add('p','hnote',tot?`${GAIN.label}: ${tot} health regained in all.`:Object.values(GAIN.by).some(x=>x.m>0)?`${GAIN.label}: tougher from here on.`:'');if(!card.lastChild.textContent)card.lastChild.remove()}}
 // The recruit's service: what they have done, what they are called for it, and what they carry.
 const DEEDS={letter:"carried the Queen's letter to Calais",silver:"brought the King's silver back from Roncevaux",rochelle:'saved the sea wall at La Rochelle',dupes:"stood at the King's door at Versailles"};
-const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','Hero of Two Kingdoms','Marshal’s Right Hand','The Legend of the Company'];
+const TITLES=['The Recruit','Musketeer','Veteran','Old Hand','The Fourth Blade','Chevalier','Captain-Lieutenant','Hero of Two Kingdoms','Marshal’s Right Hand','Shield of Paris','The Legend of the Company'];
 // ---- Missions V and VI: scenes, travel, maps (2026-12-03) ----
 Object.assign(FOES,{dragonsworn:'Dragon-sworn Knight',crossbow:'Crossbowman',firepriest:'Fire-priest',ashwolf:'Ash Wolf',garin:'Sir Garin the Dragon-sworn',dragon:'The Dragon',watch:'Watchman',cutpurse:'Cutpurse',warder:'Yeoman Warder',lion:'Tower Lion',bess:'Black Bess',blackwood:'Sir Hugh Blackwood',page:'The Royal Page',english:'Trained Band',queen:'The Queen of England'});
 LOOK.queen={dress:true,bare:true,hair:'#2a1c12',tabard:'#2c50bd',cross:'#e9c94a',noCross:true,doublet:'#2c50bd',glove:'#f4f1e8',skin:'#f0d2b8',weapon:'none'};
@@ -4586,6 +4683,84 @@ async function duelPlay(m){
   if(r.done){const dv=$('#duelv');if(dv)dv.remove();DLAST=null;render();if(S.result)conclude()}
   else duelScreen();
 }
+// ---- Mission X: The Year of Corbie — looks, lines, scenes, map, stages (2026-12-11) ----
+Object.assign(LOOK,{
+ werth:{mounted:true,coat:'#6a3a1e',cloth:'#e9c94a',hat:'#2a2620',band:'#e9c94a',plume:'#b0212e',plume2:'#e9c94a',armour:true,plate:'#3a3a40',tabard:'#5a4a2a',cross:'#e9c94a',noCross:true,sash:'#b0212e',doublet:'#c8a060',breeches:'#3a2a1a',beard:'#b8742a',hair:'#b8742a',wide:true,weapon:'broad'},
+ spengineer:{hat:'#3a3028',band:'#c8402f',noPlume:true,tabard:'#4a4a3a',cross:'#c8402f',noCross:true,doublet:'#d8d0b8',breeches:'#2a2a24',stache:'#3a2a1c',goatee:true,hair:'#3a2a1c',weapon:'rapier'},
+ volunteer:{hat:'#5a4a38',band:'#2c50bd',noPlume:true,tabard:'#8a6a4a',cross:'#2c50bd',noCross:true,sash:'#f4f1e8',doublet:'#c8b898',breeches:'#4a4238',stache:'#5a4030',hair:'#5a4030',weapon:'pike'},
+ nunfig:{dress:true,hat:'#16161a',band:'#f4f1e8',noPlume:true,hair:'#16161a',tabard:'#22222a',cross:'#f4f1e8',noCross:true,doublet:'#f4f1e8',glove:'#f0d2b8',skin:'#f0d2b8',weapon:'none'},
+ carterfig:{hat:'#6a5a44',band:'#3a2a1c',noPlume:true,tabard:'#7a6a4a',cross:'#3a2a1c',noCross:true,doublet:'#b8a888',breeches:'#4a4238',beard:'#d8d4c8',hair:'#d8d4c8',weapon:'none'},
+ nuns:{beast:'nuns'},carter:{beast:'carter'}
+});
+LOOK.werthfoot=Object.assign({},LOOK.werth,{mounted:false,weapon:'broad'});
+{const ob=buildBeast;buildBeast=function(kind){
+  if(kind==='nuns'){const g=new T.Group();g.add(buildFigure(LOOK.nunfig));for(const [x,z,s,c] of [[-.22,.14,.46,'#8a8a92'],[.2,.18,.4,'#8a8a92'],[.02,.3,.34,'#8a8a92']]){const k=buildFigure({bare:true,hair:'#6a4a2a',tabard:c,cross:'#d8d0c0',noCross:true,doublet:'#e8e0d0',breeches:'#4a4038',weapon:'none',skin:'#f0d2b8'});k.scale.setScalar(s);k.position.set(x,0,z);g.add(k)}return g}
+  if(kind==='carter'){const g=new T.Group(),m=buildFigure(LOOK.carterfig);m.position.set(-.12,0,-.12);g.add(m);const c=new T.Group(),wd=mat('#7a5530'),dk=mat('#4b3018');c.add(box(.34,.05,.44,wd).at(0,.22,0));for(const s of [-1,1])c.add(box(.03,.12,.44,wd).at(s*.17,.3,0));
+    const w=mesh(new T.TorusGeometry(.13,.025,6,14),dk);w.rotation.y=Math.PI/2;w.position.set(.2,.14,0);c.add(w);const w2=w.clone();w2.position.x=-.2;c.add(w2);for(let i=0;i<3;i++){const b=ball(.1,mat(['#b8a070','#8a6a4a','#c8b080'][i]),7,5);b.position.set((i-1)*.09,.36,(i-1)*.1);c.add(b)}
+    c.position.set(.14,0,.18);c.rotation.y=.4;g.add(c);return g}
+  return ob(kind)}}
+Object.assign(ENEMY_TAG,{werth:'Werth',werthfoot:'Werth',spengineer:'Engineer'});
+Object.assign(FOES,{werth:'Jan van Werth',werthfoot:'Jan van Werth',spengineer:'Maestro Ortega',volunteer:'A Paris volunteer',nunfig:'Sister Agnès',carterfig:'Old Mathieu',queenanne:'The Queen'});
+LOOK.queenanne=Object.assign({},LOOK.queen||LOOK.gretewoman,{tabard:'#7a1a2a',doublet:'#7a1a2a',hair:'#c8a05a'});
+Object.assign(LINES,{
+ werth:{taunt:["Jan van Werth! You will have heard the songs.","Is that Paris I can smell? Lovely.","Four musketeers. They told me there were thousands.","Come, come! I have not had a proper fight since Nördlingen."],fire:["Ride them down, children!","Hey-hey! Charge!","Through them, and on to Paris!"],hit:["Ha! That one will sing!","Too slow, Frenchman!","A keepsake from Jan!"],hurt:["Good! Good! Again!","Oho, it bites!","That is going in the song."],flee:["Another day, musketeers!","Save me a room in Paris!","Auf Wiedersehen, my friends!"],fall:["Well fought. Another day."]},
+ werthfoot:{taunt:["On my own feet, then. I started as a stable-boy, you know.","Come on, little rapier. Let us see."],hit:["Ha!","Too slow!"],hurt:["Good! Again!"],fall:["Well fought. Another day."]},
+ spengineer:{taunt:["The drawings! Guard the drawings!","I am an artist of fortification, not a brawler.","Three months' work is in this roll."],hit:["Forgive me.","There!"],hurt:["Not the hands! I need the hands!","¡Ay!"],fall:["Quarter! I surrender the drawings!"]},
+ volunteer:{hit:["For Paris!","Take that, from the cobblers' guild!","Vive le Roi!"],hurt:["I'm hit! Tell my master!","It's only a scratch, I think!"],fall:["Tell them... in the Rue Saint-Denis...","I held... didn't I..."]}
+});
+Object.assign(SCRIPTS,{
+ verberie:{intro:[['narr','Verberie, on the Oise. August 1636. The church is burning, and there are strange horsemen in the square.'],['L','Croats, cuirassiers, and that large happy gentleman is Jan van Werth. Paris calls him Jean de Werth and frightens children with him.'],['werth','Musketeers! At last, somebody dressed properly. Tell me, friends: how far to Paris?'],['I','Further than you will get, monsieur.'],['werth','Ha! I like her. Kill the others.']],
+  outro:[['narr','Werth\'s troopers gallop out of Verberie with half their loot and all their good humour.'],['G','He waved. He was beaten, and he waved.'],['L','He was not beaten. He was finished here. It is not the same.'],['I','Two things to do. The people of Roye are on the road with Croats behind them. And all of this is fed over one bridge on the Somme.'],['Y','Can we not do both?'],['I','No. That is what a war is.']]},
+ roye:{intro:[['narr','The Paris road, south of Roye. Carts, barrows, geese, and behind them a line of dust.'],['nunfig','Messieurs! Eleven children and no cart. How far must we walk?'],['G','As far as those green fields, Sister. We will be behind you the whole way.'],['croat','Hey-hey! Slow ones! Fat ones!'],['I','Keep them moving. Do not stop to count.']],
+  outro:[['narr','The dust settles. On the Paris road, the column is moving again.'],['narr','You count the parties as they pass: {S} of the four.'],['nunfig?!lostall','God keep you, messieurs. I shall have the children pray for the large one especially. He seems to need it.'],['G','I heard that.'],['I','We could not have saved more.'],['L','We could. We did not. Remember both.']]},
+ pontoon:{intro:[['narr','The Somme, at midnight. Twenty barges, chained side by side, and Spain\'s bread crossing on them.'],['L','Six sentries. Each one looks one way for a while and then another. Watch them, count, and go when their backs are turned.'],['G','And if they see us?'],['L','Then it becomes your sort of evening instead of mine.'],['I','Two kegs on the bridge. Light them both. No pistols, Lucien.'],['L','I am wounded that you should say so.']],
+  outro:[['narr','The bridge of boats goes up in two columns of fire and comes down as kindling, turning slowly on the current.'],['L','No bread, no powder, no reinforcements. The Cardinal-Infante will find the road to Paris has grown very long.'],['G','I liked it better when it was my sort of evening.'],['I','It was nobody\'s sort of evening. It was done. Come.']]},
+ battery:{intro:[['narr','The bridge at Pontoise. One old cannon, and four volunteers from the Paris guilds.'],['volunteer','Monsieur musketeer? We are cobblers, mostly. Master Thibaut is a baker. They gave us these yesterday. Which end goes forward?'],['G','The sharp end, lad. Stand by me.'],['L','The gun fires along one line and takes an age to load. One of us loads, one of us fires, and nobody stands in front of it. Nobody, Gaspard.'],['werth?never','']],
+  outro:[['narr','The Spanish horse draws off across the meadow. They came to find Paris undefended, and found cobblers.'],['volunteer','We held! Did you see? Master Thibaut hit one with the rammer!'],['I','You held. Go home and tell them the King was right to stay.'],['L','He did stay, you know. Half the court wanted him at Orléans by now.'],['G','Good for him. I shall drink his health. I shall drink the baker\'s first.']]},
+ gallop:{intro:[['narr','The Amiens road, at dawn, and four horses from the Queen\'s own stable.'],['G','She is called Minette. She has bitten me twice. I believe it is love.'],['I','They are an hour ahead, heavy with plunder, and for once we can catch them. Ride through them, not at them.'],['werth','What is this? Musketeers on horses? That is cheating! Wonderful! Come on, then!']],
+  outro:[['narr','The plunder of four villages lies scattered along a mile of road, and the villagers are already coming out to claim it.'],['werth?never',''],['G','He laughed again as he went. Does nothing trouble that man?'],['L','He was a stable-boy, and he is a general. I imagine everything since has seemed like a holiday.'],['I','He is going to Corbie. So are we.']]},
+ saps:{intro:[['narr','The trenches before Corbie. November, rain, and six weeks of mud.'],['gardes','Musketeers. The breach is practicable, the engineers say. That is engineer for possible if you run.'],['G','How far?'],['gardes','Forty yards of sap, three corners, and a musket on every one.'],['I','Then we do not stop at the corners.']],
+  outro:[['narr','You come up out of the sap into the ditch, and the breach is above you: a slope of broken stone, with daylight at the top.'],['L','They have seen us arrive. They know what it means.'],['I','It means tomorrow. Send to the Cardinal: the way is open.']]},
+ convoy:{intro:[['narr','The Corbie road at dusk. Powder wagons, and a thin man with a roll of drawings.'],['L','Maestro Ortega. He rebuilt those walls. Everything he knows is in his head and under his arm, and I want both.'],['G','Gently. I know. You said it about the last one.'],['spengineer','Ambush! Guard the drawings! Guard me!']],
+  outro:[['spengineer','I yield, I yield! Do not crease them! Six weeks of work!'],['L','Show me the weak wall, maestro.'],['spengineer','There. The old river bastion. I told them, I begged them, there was no money. It would not stop a determined goat.'],['G','We have had some experience of goats.'],['I','Send to the Cardinal: we know where to dig.']]},
+ corbie:{intro:[['narr','Corbie, the fourteenth of November, 1636. The Spanish are marching out by the far gate.'],['werth','There you are! I kept the breach for you. I said to myself, Jan, those four will come, and it would be rude to leave.'],['I','The town has fallen, monsieur. There is nothing left to fight for.'],['werth','My dear lady, there is always the fighting. Come and take your wall.'],['narr','Your own three are arguing about how. As usual.'],['choice']],
+  outro:[['narr','Jan van Werth goes over the far wall on a borrowed horse, still laughing, with half a sword in his hand.'],['narr?mercy','The garrison marches out with drums beating and matches lit, as Isabeau promised. They salute the musketeers as they pass.'],['narr?storm','The gunners of the Guards ask Gaspard to autograph the cannon. He makes his mark with great care.'],['narr?guile','Maestro Ortega\'s drawings are sent to Paris, where the King\'s engineers copy every page.'],['narr','Corbie is French again. The Spanish army goes home; the road to Paris is shut; and in the capital they ring the bells for a full day.'],['narr?saved','On the road back, at a farm gate near Roye, a nun and a great many children are waiting with a basket. It is for the large one.'],['G','I knew she liked me.'],['L','In Paris they are already singing about Jean de Werth. There are eleven verses. We are in none of them.'],['I','Good. That is how it should be.'],['Y','All for one.'],['I','And one for all.']]}
+});
+for(const k of ['battery','gallop'])SCRIPTS[k].intro=SCRIPTS[k].intro.filter(l=>l[1]!==''),SCRIPTS[k].outro=SCRIPTS[k].outro.filter(l=>l[1]!=='');
+Object.assign(PROLOGUE,{
+ corbie:['Paris, August 1636',["France declared war on Spain last year, and it has gone badly. This summer the Cardinal-Infante, the King of Spain's brother, has marched out of the Netherlands with an army and crossed the Somme. Fortress after fortress has opened its gates. On the fifteenth of August, Corbie, the last strong place before Paris, surrenders after eight days.","Ahead of his army ride the Imperial horse: Croats, cuirassiers, and a general called Jan van Werth, who began life as a stable-boy and has never lost his good temper or a cavalry fight. They have burned villages within sight of Compiègne. In Paris there are carts at every door, and the roads south are full.","The King has not gone. He has ridden through the streets and asked the city for men, and the city, to its own surprise, is giving them. But an army takes weeks to raise. Until it is ready, somebody has to ride out and be in the way."]]
+});
+Object.assign(JOURNEY,{
+ roye:['The road from Roye',["Roye fell yesterday. This morning the whole town is on the Paris road: carts, wheelbarrows, a bed with a grandmother on it carried by four sons, a priest with the church plate in a sack.","They move at the pace of the slowest, which is a walk. Behind them, on the skyline, a line of horsemen has appeared and is not hurrying either.","Isabeau looks at the column and at the four of you. “We cannot cover all of it,” she says. “Pick the ones we can reach, and do not look at the others.”"]],
+ pontoon:['Down to the river',["An army eats. This one eats bread baked in Artois, and every loaf of it crosses the Somme on a bridge of boats the Spanish engineers built in a night.","A poacher takes you down to the river after dark, by a path that is mostly ditch. He will not come further than the willows. “They hanged my cousin for looking at it,” he says.","From the bank you can see the lanterns, and the sentries walking: ten paces one way, a pause, a turn. Lucien takes out his watch and begins, silently, to count."]],
+ battery:['The cobblers of Paris',["The King's call has gone out to the guilds, and the guilds have answered. In the Place Royale there are tailors learning to load, and in the Tuileries a company of lawyers' clerks is being taught to form square by a sergeant who has given up swearing because he has run out.","The first companies are marched out to hold the river crossings west of the city. They are brave, and they are not soldiers. Somebody must stand with them the first time.","At Pontoise there is a stone bridge, a meadow, and a cannon left over from the wars of religion. There are also, across the meadow, a great many horsemen."]],
+ gallop:['The Queen\'s horses',["A page in the Queen's livery finds you at the barracks at midnight, leading four horses that are worth more than the barracks.","There is a note, unsigned, in a hand you have seen before, on a letter you once carried to Calais. It says: They ride. So must you. Catch them.","By dawn you are on the Amiens road at a gallop, and Gaspard has stopped complaining, because he is afraid that if he opens his mouth the horse will get in."]],
+ saps:['Six weeks in the mud',["By October France has an army again, and the Cardinal brings it to Corbie himself. The Spanish have left a strong garrison and gone into winter quarters; they do not think the French can dig.","The French dig. For six weeks, in rain that never stops, the trenches creep towards the walls in zigzags, each one roofed and walled with wicker baskets of earth. Men stand in water to the knee. The Cardinal visits every day and is said to have smiled once.","On the twelfth of November the guns open a breach. That night a sergeant of the Guards comes looking for volunteers to see if it can be reached. He comes to you first, and looks rather apologetic about it."]],
+ convoy:['A word with the engineer',["Corbie was a poor fortress in August. It is a good one now, because the Spanish brought in an engineer called Ortega who has spent the autumn rebuilding it.","Lucien has learned three things about him: he is vain, he is underpaid, and he rides in and out with the powder convoys because he does not trust anyone else with his drawings.","“He knows every stone,” says Lucien. “Including the ones they could not afford to mend. Gaspard, I shall say this once more.” “Gently,” says Gaspard. “I know.”"]],
+ corbie:['The fourteenth of November',["The garrison of Corbie has asked for terms. It has no bread, its powder is low, and its relief is on the wrong side of a river with no bridge.","The Spanish foot are marching out by the north gate, quietly, in the rain. But somebody must hold the breach until the last of them is clear, and one man has volunteered, because he would not miss it.","He is sitting his horse on top of the rubble, in plain view, with a handful of cuirassiers. When he sees four blue tabards coming up the trench he takes off his hat and waves it."]]
+});
+Object.assign(ADVUI,{
+ corbie:{move:'The Spanish move',reply:'The Spanish reply',routeEy:'the year of Corbie',routeP:'Two things need doing, and there are only four of you.',
+  lostEy:'The road to Paris is open',lostP:'The raiders ride on, and Paris loads its carts.',
+  wonEy:'Paris · the bells of November',wonH:'The year of Corbie',wonP:'Corbie is retaken and the Spanish have gone home. Paris, which was packing in August, rings its bells in November. The King thanks the guilds, the Cardinal thanks the King, and nobody thanks four musketeers, who are asleep.',
+  thread:'Jan van Werth will be taken prisoner at last, two years from now, on the Rhine. He will be brought to Paris, and Paris will crowd to see him. Gaspard will go too, with a pie.',
+  prizes:[{t:'A Cobbler\'s Awl',s:'Stood with the Guilds',c1:'#8a6a4a',c2:'#2c50bd'},{t:'The Queen\'s Horseshoe',s:'Rode for the Queen',c1:'#c8ccd4',c2:'#7a1a2a'},{t:'Half of Werth\'s Sword',s:'The One He Remembers',c1:'#dfe4ec',c2:'#e9c94a'}]}
+});
+MAPS.corbie={pos:{verberie:[150,196,'Verberie','r'],roye:[92,150,'Roye road','l'],pontoon:[212,150,'The bridge of boats','r'],battery:[76,96,'Pontoise','l'],gallop:[220,96,'Amiens road','r'],saps:[104,48,'The saps','l'],convoy:[200,48,'The convoy','r'],corbie:[152,20,'Corbie','r']},
+  deco:()=>mRiver('M0 70C50 60 100 76 150 66S250 56 300 66','Somme',262,56,-4)+mRiver('M0 170C60 180 110 168 150 190S220 214 300 204','Oise',40,186,6)+
+   mTown(26,206,'Paris','r')+mTown(272,30,'Amiens','l')+mTrees(40,120,7,4,30)+mTrees(262,124,7,11,30)+mTrees(150,120,5,19,22)+mHills(30,30,3,6)+mHills(270,176,2,13)+
+   mCompass(276,206)+mCartouche(8,4,96,'The Year of Corbie','Anno 1636')};
+DEEDS.corbie='held the road to Paris in the year of Corbie';
+Object.assign(STAGE,{
+ verberie:{sky:'ember',tint:'#b8a890',stone:'#8a7a68',H:['stall','well','hay'],back:['church','city'],k:{bg:'#5a3020'}},
+ roye:{sky:'autumn',tint:'#e0d0a0',H:['hay','*','deadtree'],back:['city','windmill'],k:{ground:'#7a7038'}},
+ pontoon:{sky:'night',tint:'#7a8aa0',H:['sacks','cask'],back:['fleet','city'],k:{bg:'#0a1220',hemi:['#a8bce8','#1a2030',.62]}},
+ battery:{sky:'noon',tint:'#d8e0c0',H:['gabion','hay','*'],back:['bridge','city'],k:{fog:[22,46]}},
+ gallop:{sky:'dawn',tint:'#e8d0b0',H:['*','hay'],back:['windmill','church']},
+ saps:{sky:'overcast',tint:'#b8a888',T:'gabion',H:['gabion','palis','gabion'],back:['ramparts','castle'],k:{ground:'#4a4030',bg:'#7c8288',fog:[18,40]}},
+ convoy:{sky:'dusk',tint:'#c8a888',H:['deadtree','*','hay'],back:['castle']},
+ corbie:{sky:'overcast',tint:'#c8c0a8',H:['gabion','palis','cannon'],back:['castle','city'],k:{ground:'#4a4636',fog:[28,56],bg:'#808890'}}
+});
 const doneList=()=>Object.keys(E.ADVENTURES).filter(k=>((meta().done)||{})[k]);
 const recruitTitle=()=>TITLES[Math.min(TITLES.length-1,doneList().length)];
 const keptIds=()=>doneList().map(k=>E.KEEPSAKES[k].id);
