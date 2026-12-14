@@ -377,20 +377,20 @@ const NODES={
   intro:"The gate yard is full of carts, pigeons and, unfortunately, halberdiers. Someone has already sent word from the Golden Pheasant. The sergeant lights a grenade with a horrible smile.",
   map:["hEEbEEh.",".#....#.","..g.....","T..K...T","...#..*.",".g......","...C....","..IGYL.."]},
  forest:{title:'The Chantilly Woods',place:'The forest of Chantilly',kind:'road',prop:'cart',next:['beauvais','amiens'],
-  pitch:"The old hunting tracks through the forest. No gate to pass, but the Cardinal has hired cutthroats who know these woods.",boon:{panache:2,text:'A poacher shows you a shortcut and a song: +2 Panache.'},
+  pitch:"The old hunting tracks through the forest. No gate to pass, but the Cardinal has hired cutthroats who know these woods.",boon:{panache:2,text:'A poacher shows you a shortcut and a song: it does your name a deal of good.'},
   intro:"Halfway through the woods a cart lies across the track. The men climbing out of the bracken are not woodcutters, and one of them is already measuring Gaspard for his boots.",
   map:["m..#..c.",".#...#..","c..T...#","..#..c..","#.*.K..#",".c...T..","........",".IG.YL.."]},
- beauvais:{parley:[{text:'Lucien: “Madame. You look radiant, as poisoners so often do.”',eff:{heal:3},reply:[['spy','Flatterer. Have some wine. It is not even poisoned, tonight.'],['narr','The wine is excellent. Everyone mends a little.']]},{text:'Gaspard: “Your soup is cold and so is your heart.”',eff:{panache:2,add:1},reply:[['spy','How rude. Kill the fat one first.'],['narr','+2 Panache for the line, and another cutthroat for the trouble.']]},{text:'Pay the innkeeper to snuff the lamps',cost:2,eff:{ambush:true},reply:[['narr','The room goes dark. When the candles are relit, the enemy is a step behind.']]}],
+ beauvais:{parley:[{text:'Lucien: “Madame. You look radiant, as poisoners so often do.”',eff:{heal:3},reply:[['spy','Flatterer. Have some wine. It is not even poisoned, tonight.'],['narr','The wine is excellent. Everyone mends a little.']]},{text:'Gaspard: “Your soup is cold and so is your heart.”',eff:{panache:2,add:1},reply:[['spy','How rude. Kill the fat one first.'],['narr','The line goes down well, and earns another cutthroat for the trouble.']]},{text:'Pay the innkeeper to snuff the lamps',cost:2,eff:{ambush:true},reply:[['narr','The room goes dark. When the candles are relit, the enemy is a step behind.']]}],
   title:'The Inn at Beauvais',place:'Beauvais',kind:'tavern',prop:'table',next:['chateau','abbeville'],
   pitch:"A warm inn and a hot supper on the Beauvais road. Too warm, perhaps: the Cardinal's spymistress is said to favour it.",boon:{heal:2,text:'Supper before the trouble: everyone mends a little.'},
   intro:"The lady by the fire has been watching you since the soup. When she stands, so do half the guests, and every one of them has a blade. \"Madame de Sorel,\" Lucien murmurs. \"Do not let her near the letter.\"",
   map:["..S.....",".T.g..T.","c..#..c.","..T..K..","g...T..#","#....*..","........","..IGLY.."]},
  amiens:{title:'The Amiens Road',place:'Picardy',kind:'road',prop:'cart',rival:'flee',next:['chateau','abbeville'],
-  pitch:"The straight road through Picardy: open country, good time, and nowhere to hide from a marksman.",boon:{panache:1,text:'Fresh horses and good time: +1 Panache.'},
+  pitch:"The straight road through Picardy: open country, good time, and nowhere to hide from a marksman.",boon:{panache:1,text:'Fresh horses and good time: it does your name some good.'},
   intro:"A felled tree blocks the road. There are marksmen in the hedgerows, and behind them a gentleman in black: the Comte de Valcour, the Cardinal's finest blade.",
   map:["m...m",".#.#.","..R..","g....",".T.K.","#...#","..*..","#.T.#",".....","IGLY."]},
  chateau:{goal:{type:'grab',text:'Seize Valcour\'s dispatch box and carry it to a green square behind you. The fight ends the moment it gets there. It is marked by a gold beam of light.'},title:'Château de Valcour',place:'The Valcour estate',kind:'court',prop:'bench',rival:'flee',next:['calais'],
-  pitch:"Cut across the Valcour estate. It saves half a day, if you are willing to ride through your enemy's front garden.",boon:{panache:2,text:'Pure cheek: +2 Panache.'},
+  pitch:"Cut across the Valcour estate. It saves half a day, if you are willing to ride through your enemy's front garden.",boon:{panache:2,text:'Pure cheek: it does your name a deal of good.'},
   intro:"The château gates stand open, which is never a good sign. The fountains are playing, the halberdiers are waiting, and someone has set out the good powder.",
   map:[".h..R..h","..#..#..","m.g.....","..T$.T..","#..K...#","......*.","........","E.IGLY.E"]},
  abbeville:{goal:{type:'hold',turns:5,spawn:'c',text:'Hold the quay until the ferry casts off: survive five turns.'},parley:[{text:'Pay the fare in silver',cost:3,eff:{remove:2},reply:[['cutthroat','Wise. Half my lads go home happy.'],['narr','Two of the smugglers pocket the coin and leave.']]},{text:'Gaspard: “We pay in steel.”',eff:{panache:1},reply:[['cutthroat','Then we take it the hard way!']]},{text:'Lucien: “Those grenades look heavy. May I?”',eff:{item:'grenade'},reply:[['grenadier','Since you ask so nicely... catch!'],['narr','He throws it a little too early. You now have a grenade.']]}],
@@ -408,8 +408,8 @@ Object.assign(NODES,{
   intro:"Forty chests of the King's silver, the army's pay for a year, are being carried out of the Treasury by men in Spanish boots. The guards are drugged. You are not.",
   map:["c..T..c.",".#....#.","..d$.d..","T..K..T.",".a....*.","#......#","........","E.IGYL.E"]},
  orleans:{title:"The Orléans Wharf",place:'Orléans, on the Loire',kind:'docks',prop:'crate',edge:'Loire',next:['abbey','bordeaux'],
-  pitch:'Follow the silver barges down the Loire. Fast water, and the bargemen are for sale.',boon:{panache:1,text:'A fair wind: +1 Panache.'},
-  parley:[{text:'Bribe the bargemaster',cost:3,eff:{remove:2},reply:[['cutthroat','For that? I never saw you. Neither did my cousins.'],['narr','Two of the bargemen find somewhere else to be.']]},{text:'Gaspard: “Where is the silver?” (lift him by the collar)',eff:{ambush:true},reply:[['cutthroat','Put me down! Lads! LADS!'],['narr','His lads arrive late and confused. The enemy starts the fight dazed.']]},{text:'Isabeau: “Where did they take it?”',eff:{item:'rope',panache:1},reply:[['cutthroat','South. Everybody knows. Here, have a rope, it is all I can spare.'],['narr','A rope, a clue, and +1 Panache.']]}],
+  pitch:'Follow the silver barges down the Loire. Fast water, and the bargemen are for sale.',boon:{panache:1,text:'A fair wind: it does your name some good.'},
+  parley:[{text:'Bribe the bargemaster',cost:3,eff:{remove:2},reply:[['cutthroat','For that? I never saw you. Neither did my cousins.'],['narr','Two of the bargemen find somewhere else to be.']]},{text:'Gaspard: “Where is the silver?” (lift him by the collar)',eff:{ambush:true},reply:[['cutthroat','Put me down! Lads! LADS!'],['narr','His lads arrive late and confused. The enemy starts the fight dazed.']]},{text:'Isabeau: “Where did they take it?”',eff:{item:'rope',panache:1},reply:[['cutthroat','South. Everybody knows. Here, have a rope, it is all I can spare.'],['narr','A rope, a clue, and a story worth telling.']]}],
   intro:"The barges are low in the water, which is what forty chests of silver will do. The bargemaster sees you coming and does not like what he sees.",
   map:[".a...p.","..K..#.","c..T..d","~~...~~","~~.*.~~","~~...~~","~~c..~~",".......","#.....#","..IGLY."]},
  sologne:{goal:{type:'hold',turns:5,spawn:'w',text:'The wagon has lost a wheel: hold off the hounds for five turns while it is mended.'},title:'The Sologne Marshes',place:'The Sologne',kind:'road',prop:'cart',next:['abbey','bordeaux'],
@@ -418,11 +418,11 @@ Object.assign(NODES,{
   map:["w..#..a.",".#...#..","w..T...#","..#..w..","#.*.K..#",".d...T..","........",".IG.YL.."]},
  abbey:{goal:{type:'escort',who:'The Prior',text:'Free the real Prior from the cellar and lead him to a green square behind you. The fight ends the moment he gets there.'},title:'The Abbey of Saint-Sever',place:'Saint-Sever',kind:'tavern',prop:'pew',next:['vineyard','castle'],
   pitch:'Take shelter at a quiet abbey on the pilgrim road. The monks there are said to be very devout, and very well armed.',boon:{heal:2,text:'The infirmary first: everyone mends a little.'},
-  parley:[{text:'Accept vespers, and watch the brothers closely',eff:{ambush:true},reply:[['duelista','Dominus vobiscum... now, brothers!'],['narr','You saw it coming. The enemy starts the fight dazed.']]},{text:'Gaspard: “Pax... vobiscum... pasta?”',eff:{panache:2,add:1},reply:[['duelista','That is not Latin. That is not even Italian. Brothers!'],['narr','+2 Panache for trying, and one more false monk.']]},{text:'Lucien: “We need the infirmary.”',eff:{heal:4},reply:[['duelista','Of course. Rest. We will kill you afterwards.'],['narr','Everyone mends.']]}],
+  parley:[{text:'Accept vespers, and watch the brothers closely',eff:{ambush:true},reply:[['duelista','Dominus vobiscum... now, brothers!'],['narr','You saw it coming. The enemy starts the fight dazed.']]},{text:'Gaspard: “Pax... vobiscum... pasta?”',eff:{panache:2,add:1},reply:[['duelista','That is not Latin. That is not even Italian. Brothers!'],['narr','Full marks for trying, and one more false monk.']]},{text:'Lucien: “We need the infirmary.”',eff:{heal:4},reply:[['duelista','Of course. Rest. We will kill you afterwards.'],['narr','Everyone mends.']]}],
   intro:"The refectory is warm and the monks are kind, if rather broad in the shoulder. One of them is wearing spurs under his habit.",
   map:["..p..a..",".T.d..T.","c..#C.d.","..T..K..","....T..#","#....*..","........","E.IGLY.E"]},
  bordeaux:{title:'The Bordeaux Quays',place:'Bordeaux',kind:'docks',prop:'crate',next:['vineyard','castle'],
-  pitch:'Ride for Bordeaux, where the silver is to be loaded for Spain. The smugglers there answer to a woman called the Widow.',boon:{panache:2,text:'News of your coming spreads: +2 Panache.'},
+  pitch:'Ride for Bordeaux, where the silver is to be loaded for Spain. The smugglers there answer to a woman called the Widow.',boon:{panache:2,text:'News of your coming spreads: it does your name a deal of good.'},
   parley:[{text:'Isabeau: “It is the King\'s silver, madame.”',eff:{panache:1},reply:[['widow','Kings. They never pay their debts either.']]},{text:'Offer her a share',cost:4,eff:{remove:2},reply:[['widow','Tempting. Half my people will sit this one out. I, unfortunately, will not.']]},{text:'Lucien: “What a beautiful blunderbuss.”',eff:{item:'spare'},reply:[['widow','Isn\'t she? Here, admire her little sister.'],['narr','She tosses Lucien a loaded pistol, out of professional respect.']]}],
   intro:"The quay smells of tar and wine. Seated on a silver chest, a woman in black is cleaning a blunderbuss: the Widow, queen of the Bordeaux smugglers.",
   map:["..V.....","..K..#..","c..T..c.",".#...#..","w...T..K",".*......","#......#","..IGLY.."]},
@@ -431,8 +431,8 @@ Object.assign(NODES,{
   intro:"The vines run in neat rows to the horizon. So do the pikemen. The wagons with the silver are just beyond them, axles creaking.",
   map:["a......p","..#..#..",".d....w.","...T....","#....K.#","..T..*..","........","..IGLY.."]},
  castle:{title:'Castle Montferrand',place:'Montferrand',kind:'court',prop:'barrow',next:['pass'],
-  pitch:'Storm the castle where the silver rests for the night. Walls, pikes and a gatekeeper who hates Frenchmen.',boon:{panache:2,text:'Pure daring: +2 Panache.'},
-  parley:[{text:'Climb the wall with a rope',eff:{ambush:true},reply:[['narr','Over the wall in the dark. The garrison wakes to find you already in the courtyard.']]},{text:'Gaspard knocks. Loudly.',eff:{panache:2,add:1},reply:[['pikeman','WHO IS THAT? To arms!'],['narr','+2 Panache for the knock. The garrison is wide awake.']]},{text:'Bribe the gatekeeper',cost:3,eff:{remove:1,item:'brandy'},reply:[['pikeman','Gate is open. I was never here. Take the brandy too.']]}],
+  pitch:'Storm the castle where the silver rests for the night. Walls, pikes and a gatekeeper who hates Frenchmen.',boon:{panache:2,text:'Pure daring: it does your name a deal of good.'},
+  parley:[{text:'Climb the wall with a rope',eff:{ambush:true},reply:[['narr','Over the wall in the dark. The garrison wakes to find you already in the courtyard.']]},{text:'Gaspard knocks. Loudly.',eff:{panache:2,add:1},reply:[['pikeman','WHO IS THAT? To arms!'],['narr','A splendid knock. The garrison is wide awake.']]},{text:'Bribe the gatekeeper',cost:3,eff:{remove:1,item:'brandy'},reply:[['pikeman','Gate is open. I was never here. Take the brandy too.']]}],
   intro:"Castle Montferrand: one tower, one gate, one very large gatekeeper, and somewhere inside, the King's silver.",
   map:[".p......p.","..#....#..","a..d....a.","...T..T...","#...K....#","..........","....*.....",".#......#.","..........","...IGLY..."]},
  pass:{title:'The Roncevaux Pass',place:'The Pyrenees',kind:'road',prop:'cart',edge:'gorge',boss:true,
@@ -448,11 +448,11 @@ Object.assign(NODES,{
  stgervais:{goal:{type:'hold',turns:5,spawn:'r',text:'A wager with the whole camp: breakfast in the captured bastion, and hold it for five turns against the sortie from the town.'},
   title:'The Bastion Saint-Gervais',place:'Before the walls of La Rochelle',kind:'court',prop:'barrow',next:['saltmarsh','powderstore'],
   pitch:'A bastion taken at dawn and too exposed to garrison. Lucien has wagered the camp that four musketeers can breakfast there. The town will certainly object.',boon:{heal:3,text:'A proper breakfast first: everyone mends a little.'},
-  parley:[{text:'Lucien: “Double the wager. We stay for the cheese.”',eff:{panache:2,add:1},reply:[['rochelais','They are EATING? Sound the drum! Everyone out!'],['narr','+2 Panache for the nerve. One more of them comes over the wall.']]},{text:'Gaspard hangs a napkin from a pike as a flag',eff:{panache:1,heal:2},reply:[['G','There. Now it is a fortress.'],['narr','+1 Panache, and the sight of it does everyone good.']]},{text:'Load the dead men\'s muskets along the wall',eff:{ambush:true},reply:[['narr','One volley from twelve borrowed muskets. The sortie starts the fight dazed.']]}],
+  parley:[{text:'Lucien: “Double the wager. We stay for the cheese.”',eff:{panache:2,add:1},reply:[['rochelais','They are EATING? Sound the drum! Everyone out!'],['narr','What nerve. One more of them comes over the wall.']]},{text:'Gaspard hangs a napkin from a pike as a flag',eff:{panache:1,heal:2},reply:[['G','There. Now it is a fortress.'],['narr','The sight of it does everyone good.']]},{text:'Load the dead men\'s muskets along the wall',eff:{ambush:true},reply:[['narr','One volley from twelve borrowed muskets. The sortie starts the fight dazed.']]}],
   intro:"The bastion is a ruin of earth and stone a musket-shot from the walls. The hamper is unpacked, the wine is open, and from the town gate comes the sound of a drum.",
   map:["r...o...r","..#...#..",".T..K..T.","#.......#","....*....",".T.....T.","..IGLY..."]},
  re:{title:'The Causeway at Ré',place:'The Île de Ré',kind:'docks',prop:'crate',edge:'sea',next:['saltmarsh','powderstore'],
-  pitch:'The English are quitting the Île de Ré by a causeway through the salt pans. Somewhere in their baggage is the letter Madame de Sorel sent them.',boon:{panache:2,text:'The garrison of Saint-Martin cheers you ashore: +2 Panache.'},
+  pitch:'The English are quitting the Île de Ré by a causeway through the salt pans. Somewhere in their baggage is the letter Madame de Sorel sent them.',boon:{panache:2,text:'The garrison of Saint-Martin cheers you ashore: it does your name a deal of good.'},
   intro:"The Duke of Buckingham's army is going home, hungry and in a foul temper. Its rearguard holds the causeway, sea on either hand, and the Duke's dispatch box sits on the last cart.",
   map:["~.e.e.~","~n...n~","~~...~~","~..K..~","~.T...~","~~..*~~","~.....~",".......","..IGLY."]},
  saltmarsh:{goal:{type:'escort',who:"The King's Engineer",look:'engineer',text:"Bring the King's engineer through the marsh: get him to a green square at the far end. The fight ends the moment he gets there."},
@@ -461,17 +461,17 @@ Object.assign(NODES,{
   intro:"Grey water, grey reeds, grey sky. The engineer clutches his plans of the sea wall and jumps at every heron. He is right to. There are men in the reeds.",
   map:["jEE.EEo.",".#....~~","..j...~~","T..K...T","~~.#..*.","~~.c....",".....c..","...C....","..IGLY.."]},
  powderstore:{title:'The Powder Store',place:'The siege lines',kind:'tavern',prop:'table',next:['chapel','landing'],
-  pitch:"Forty barrels of the King's powder have gone missing from the siege park. A barn behind the lines is said to be very full and very well guarded.",boon:{panache:1,text:'The gunners wish you luck and lend you a slow match: +1 Panache.'},
-  parley:[{text:'Lucien: “Inspection, by order of the Master of Artillery.”',eff:{ambush:true},reply:[['bravo','Inspection? Nobody said... where is your paper?'],['narr','By the time he has read it upside down, you are among them. The enemy starts the fight dazed.']]},{text:'Gaspard: “Nobody smoke.”',eff:{panache:2},reply:[['petardier','I always smoke. Steadies the hands.'],['narr','+2 Panache. Everyone looks at the barrels.']]},{text:'Buy off the carters',cost:3,eff:{remove:2},reply:[['bravo','For that, I was never here. Nor was my brother.'],['narr','Two of them find somewhere safer to be.']]}],
+  pitch:"Forty barrels of the King's powder have gone missing from the siege park. A barn behind the lines is said to be very full and very well guarded.",boon:{panache:1,text:'The gunners wish you luck and lend you a slow match: it does your name some good.'},
+  parley:[{text:'Lucien: “Inspection, by order of the Master of Artillery.”',eff:{ambush:true},reply:[['bravo','Inspection? Nobody said... where is your paper?'],['narr','By the time he has read it upside down, you are among them. The enemy starts the fight dazed.']]},{text:'Gaspard: “Nobody smoke.”',eff:{panache:2},reply:[['petardier','I always smoke. Steadies the hands.'],['narr','Everyone looks at the barrels.']]},{text:'Buy off the carters',cost:3,eff:{remove:2},reply:[['bravo','For that, I was never here. Nor was my brother.'],['narr','Two of them find somewhere safer to be.']]}],
   intro:"The barn is stacked to the rafters with the King's powder, and men who are not the King's are rolling it out to a wagon. One of them is holding a lantern. Nobody is holding it carefully.",
   map:["f..K..j.",".K..#..K","j..T..Kc",".#..K...","..K..T.j",".*....K.","#......#","..IGLY.."]},
  chapel:{title:'The Chapel on the Point',place:'The headland below the siege lines',kind:'tavern',prop:'pew',next:['digue'],
   pitch:'A lantern has been flashing to the English ships from a ruined chapel on the headland. A lady in green was seen riding that way.',boon:{heal:2,text:'A fisherman\'s wife feeds you: everyone mends a little.'},
-  parley:[{text:'Isabeau: “That paper is forged, madame. The Cardinal never signed it.”',eff:{panache:2},reply:[['sorel','Of course it is forged. I watched it done. It opens every door in France all the same.'],['narr','+2 Panache. She did not expect you to know.']]},{text:'Lucien: “Who is the swan, madame?”',eff:{ambush:true},reply:[['sorel','...Where did you hear that?'],['narr','For once she has no answer ready. The enemy starts the fight dazed.']]},{text:'Offer her gold for the name',cost:4,eff:{remove:2},reply:[['sorel','Not the name, darling. Never the name. But two of my men are yours.'],['narr','Two of her men step outside.']]}],
+  parley:[{text:'Isabeau: “That paper is forged, madame. The Cardinal never signed it.”',eff:{panache:2},reply:[['sorel','Of course it is forged. I watched it done. It opens every door in France all the same.'],['narr','She did not expect you to know.']]},{text:'Lucien: “Who is the swan, madame?”',eff:{ambush:true},reply:[['sorel','...Where did you hear that?'],['narr','For once she has no answer ready. The enemy starts the fight dazed.']]},{text:'Offer her gold for the name',cost:4,eff:{remove:2},reply:[['sorel','Not the name, darling. Never the name. But two of my men are yours.'],['narr','Two of her men step outside.']]}],
   intro:"The chapel has no roof and no congregation, only Madame de Sorel at the east window with a signal lantern, and a paper at her belt with a red seal that makes sentries salute and gates open.",
   map:["...Z....",".T.j..T.","j..#..e.",".T....T.","e...K..#","#..*....","........","..IGLY.."]},
  landing:{title:'The Night Landing',place:'The shore below the siege lines',kind:'docks',prop:'crate',edge:'sea',next:['digue'],
-  pitch:'English longboats are coming in on the tide with petards and a fire-master, to meet the powder ashore. Meet them first.',boon:{panache:2,text:'The sentries swear to say you were never here: +2 Panache.'},
+  pitch:'English longboats are coming in on the tide with petards and a fire-master, to meet the powder ashore. Meet them first.',boon:{panache:2,text:'The sentries swear to say you were never here: it does your name a deal of good.'},
   intro:"Muffled oars. Three longboats ground on the shingle and the men who climb out carry petards, slow match, and the easy confidence of people who were told the beach would be empty.",
   map:["~~n.e.~~~","~..f..n.~","...K.....","e..##..T.",".T....K..","....*....","#.......#","..IGLY..."]},
  digue:{title:'The Sea Wall',place:'The bay of La Rochelle',kind:'docks',prop:'crate',edge:'sea',boss:true,
@@ -488,13 +488,13 @@ Object.assign(NODES,{
   intro:"The great man is burning papers and packing a trunk for Le Havre. \"The King has not dismissed you,\" says Isabeau. \"Go to him.\" He looks at four musketeers for a long moment, and closes the trunk. Then the doors come in.",
   map:["qEE.dEEq",".#....#.","..j.....","T..K...T","...#..*.",".j......","...C....","..IGLY.."]},
  vaugirard:{title:'The Rue de Vaugirard',place:'Paris, outside the Luxembourg',kind:'court',prop:'barrow',next:['stcloud','meudon'],
-  pitch:"Clear the street so the Cardinal's coach can leave the city at all. The Duke has filled it with hired swords and a paid mob.",boon:{panache:2,text:'The apprentices of the quarter cheer for you: +2 Panache.'},
-  parley:[{text:'Gaspard: “Free wine at the Pomme de Pin! The Duke is paying!”',eff:{remove:2},reply:[['bravo','He is? Since when? Oi, come back!'],['narr','Two of them go to see about the wine.']]},{text:'Isabeau: “In the King\'s name, clear the street.”',eff:{panache:2},reply:[['bravo','The King is finished too, sweetheart. Have you not heard?'],['narr','+2 Panache. Windows open all along the street to watch.']]},{text:'Lucien tips a cart of cabbages',eff:{ambush:true},reply:[['narr','Cabbages everywhere. The enemy starts the fight dazed.']]}],
+  pitch:"Clear the street so the Cardinal's coach can leave the city at all. The Duke has filled it with hired swords and a paid mob.",boon:{panache:2,text:'The apprentices of the quarter cheer for you: it does your name a deal of good.'},
+  parley:[{text:'Gaspard: “Free wine at the Pomme de Pin! The Duke is paying!”',eff:{remove:2},reply:[['bravo','He is? Since when? Oi, come back!'],['narr','Two of them go to see about the wine.']]},{text:'Isabeau: “In the King\'s name, clear the street.”',eff:{panache:2},reply:[['bravo','The King is finished too, sweetheart. Have you not heard?'],['narr','Windows open all along the street to watch.']]},{text:'Lucien tips a cart of cabbages',eff:{ambush:true},reply:[['narr','Cabbages everywhere. The enemy starts the fight dazed.']]}],
   intro:"A narrow street, an overturned cart, and a great many men with swords who were shopkeepers' bullies yesterday and are the Duke's militia today.",
   map:["j.f.j",".#.#.","..q..","c....",".T.K.","#...#","..*..","#.T.#",".....","IGLY."]},
  stcloud:{goal:{type:'hold',turns:5,spawn:'j',text:"Hold the bridge for five turns while the Cardinal's coach crosses behind you."},
   title:'The Bridge at Saint-Cloud',place:'Saint-Cloud, on the Seine',kind:'docks',prop:'crate',edge:'Seine',next:['mill','village'],
-  pitch:"The old bridge over the Seine, and the straight road to Versailles. The Duke's riders are an hour behind and gaining.",boon:{panache:1,text:'A fast road: +1 Panache.'},
+  pitch:"The old bridge over the Seine, and the straight road to Versailles. The Duke's riders are an hour behind and gaining.",boon:{panache:1,text:'A fast road: it does your name some good.'},
   intro:"The coach rattles onto the bridge. Behind it, on the Paris bank, the Duke's riders are dismounting and drawing steel. Somebody has to stand in the middle.",
   map:["j..d..j","..K....","~.....~","~..T..~","~c....~","~..*..~","~.T...~",".......","..IGLY."]},
  meudon:{title:'The Woods of Meudon',place:'The forest of Meudon',kind:'road',prop:'cart',next:['mill','village'],
@@ -508,12 +508,12 @@ Object.assign(NODES,{
   map:["..Z.....",".T.q..T.","j..#..j.","..T..K..","q...T..#","#....*..","........","..IGLY.."]},
  village:{goal:{type:'grab',text:"Seize the Duke's strongbox, the proof under his own seal, and carry it to a green square behind you. The fight ends the moment it gets there. It is marked by a gold beam of light."},
   title:'The Village of Versailles',place:'Versailles',kind:'court',prop:'chest',next:['lodge'],
-  pitch:"The Duke's household has taken over the village below the King's lodge. His strongbox is in the square, and in it every letter he ever sealed with the swan.",boon:{panache:2,text:'The villagers point the way: +2 Panache.'},
+  pitch:"The Duke's household has taken over the village below the King's lodge. His strongbox is in the square, and in it every letter he ever sealed with the swan.",boon:{panache:2,text:'The villagers point the way: it does your name a deal of good.'},
   intro:"A church, an inn, a square, and the Duke's baggage piled in the middle of it under guard. The King's hunting lodge is on the hill, a quarter of a mile and a great many swords away.",
   map:["q..T..u..",".#.....#.","..d$.q...","T..K...T.",".u.....*.","#.......#",".........",".........","E.IGLY..E"]},
  lodge:{title:'The Hunting Lodge',place:'Versailles',kind:'court',prop:'bench',boss:true,absent:{Z:'mill'},absentIntro:" At his shoulder, smiling, stands Madame de Sorel.",
   pitch:"The King's small brick lodge at Versailles. The Cardinal is inside with the King. The Duke means to be the next man through the door.",
-  parley:[{text:'Isabeau: “A duel, Monseigneur. You and I. Call off your people.”',eff:{remove:2},reply:[['morlaix','A musketeer, challenge a prince of the blood? ...Very well. It will amuse the King, when I tell him. Stand back, some of you.']]},{text:'Gaspard: “You sold the silver, you sold La Rochelle, and you still cannot afford a decent hat.”',eff:{panache:3},reply:[['morlaix','Kill that one first.'],['narr','+3 Panache.']]},{text:'Lucien reads the swan letters aloud, loudly, under the King\'s window',eff:{ambush:true},reply:[['morlaix','Stop him. STOP him!'],['narr','A shutter opens upstairs. The Duke\'s men look at one another. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Isabeau: “A duel, Monseigneur. You and I. Call off your people.”',eff:{remove:2},reply:[['morlaix','A musketeer, challenge a prince of the blood? ...Very well. It will amuse the King, when I tell him. Stand back, some of you.']]},{text:'Gaspard: “You sold the silver, you sold La Rochelle, and you still cannot afford a decent hat.”',eff:{panache:3},reply:[['morlaix','Kill that one first.'],['narr','That will be told in taverns for a week.']]},{text:'Lucien reads the swan letters aloud, loudly, under the King\'s window',eff:{ambush:true},reply:[['morlaix','Stop him. STOP him!'],['narr','A shutter opens upstairs. The Duke\'s men look at one another. The enemy starts the fight dazed.']]}],
   intro:"Dusk at Versailles. In the forecourt of the King's lodge stands the Duc de Morlaix, cousin to the King, with the swan on his breast and his sword already drawn. \"The Cardinal is finished,\" he says. \"So is his master. Stand aside, and you may serve the next one.\"",
   map:[".u..M..Z..","..#....#..","q........q","...T..T...","#...K....#","..........",".....*....",".#......#.","...IGLY..."]}
 });
@@ -526,17 +526,17 @@ Object.assign(NODES,{
   intro:"Black trunks, grey ground, no birds. Something has been pacing you for a mile, low and quiet on both sides of the track, and now it has stopped pretending.",
   map:["v..#..x.",".#...#..","v..T...#","..#..v..","#.*.K..#",".k...T..","........",".IG.YL.."]},
  ashford:{title:'The Ford of Ashes',place:'The river below the mountain',kind:'docks',prop:'crate',edge:'river',next:['mine','shrine'],
-  pitch:"Round by the river ford. Longer, but the dragon-sworn have a toll there and a toll means a strongbox. And a guard on it.",boon:{panache:2,text:'The ferryman tells the whole valley you are coming: +2 Panache.'},
+  pitch:"Round by the river ford. Longer, but the dragon-sworn have a toll there and a toll means a strongbox. And a guard on it.",boon:{panache:2,text:'The ferryman tells the whole valley you are coming: it does your name a deal of good.'},
   intro:"The river runs grey with ash. The dragon-sworn hold the ford with crossbows and a chain across the water, and they collect a toll for the mountain: one sheep in ten, one coin in five, and lately, one daughter or son.",
   map:["x..k..x","..K....","~.....~","~..T..~","~k....~","~..*..~","~.T...~",".......","..IGLY."]},
  mine:{title:'The Old Silver Mine',place:'Under the mountain',kind:'tavern',prop:'cart',next:['keep','stair'],
-  pitch:"The old silver mine runs under the mountain and comes up inside the castle. The fire-priests store their pitch and powder in it.",boon:{panache:1,text:'A miner draws you a map on a slate: +1 Panache.'},
-  parley:[{text:'Lucien: “Brothers! The dragon demands an inventory.”',eff:{ambush:true},reply:[['firepriest','An inventory? Of the sacred pitch? ...How many barrels did we have?'],['narr','While they count, you walk in. The enemy starts the fight dazed.']]},{text:'Gaspard blows out their lantern',eff:{panache:2},reply:[['firepriest','WHO DID THAT? Nobody strike a light! NOBODY STRIKE A—'],['narr','+2 Panache. It is very dark, and everyone can smell the pitch.']]},{text:'Pay the miners to down tools',cost:3,eff:{remove:2},reply:[['dragonsworn','You two! Where are you going?'],['narr','Two of the dragon-sworn find they were miners first.']]}],
+  pitch:"The old silver mine runs under the mountain and comes up inside the castle. The fire-priests store their pitch and powder in it.",boon:{panache:1,text:'A miner draws you a map on a slate: it does your name some good.'},
+  parley:[{text:'Lucien: “Brothers! The dragon demands an inventory.”',eff:{ambush:true},reply:[['firepriest','An inventory? Of the sacred pitch? ...How many barrels did we have?'],['narr','While they count, you walk in. The enemy starts the fight dazed.']]},{text:'Gaspard blows out their lantern',eff:{panache:2},reply:[['firepriest','WHO DID THAT? Nobody strike a light! NOBODY STRIKE A—'],['narr','It is very dark, and everyone can smell the pitch.']]},{text:'Pay the miners to down tools',cost:3,eff:{remove:2},reply:[['dragonsworn','You two! Where are you going?'],['narr','Two of the dragon-sworn find they were miners first.']]}],
   intro:"Timber props, dripping rock, and barrel after barrel of pitch and powder stacked along the gallery. The fire-priests work by open flame. They have clearly been very lucky for a very long time.",
   map:["i..K..k.",".K..#..K","k..T..Kv",".#..K...","..K..T.k",".*....K.","#......#","..IGLY.."]},
  shrine:{title:'The Dragon Shrine',place:'The mountain road',kind:'court',prop:'altar',next:['keep','stair'],
   pitch:"The pilgrim road, past the shrine where Sir Garin the Dragon-sworn receives the mountain's tribute. He is said to be the best sword in the Ardennes. He says so himself.",boon:{heal:2,text:'Pilgrims share their bread: everyone mends a little.'},
-  parley:[{text:'Isabeau: “Sir Garin. A knight, serving a lizard?”',eff:{panache:2},reply:[['garin','A knight serves the strongest lord he can find, madame. Mine has wings.'],['narr','+2 Panache.']]},{text:'Offer tribute, and count his men while he counts it',cost:3,eff:{ambush:true},reply:[['garin','Gold. From Paris. How... unexpectedly civil.'],['narr','He is still counting when you draw. The enemy starts the fight dazed.']]},{text:'Gaspard: “Does the dragon know you keep half the tribute?”',eff:{remove:1,panache:1},reply:[['garin','That is a LIE. Who told you? Brother Anselm, was it you?'],['narr','Brother Anselm leaves hurriedly. +1 Panache.']]}],
+  parley:[{text:'Isabeau: “Sir Garin. A knight, serving a lizard?”',eff:{panache:2},reply:[['garin','A knight serves the strongest lord he can find, madame. Mine has wings.'],['narr','People will talk about that.']]},{text:'Offer tribute, and count his men while he counts it',cost:3,eff:{ambush:true},reply:[['garin','Gold. From Paris. How... unexpectedly civil.'],['narr','He is still counting when you draw. The enemy starts the fight dazed.']]},{text:'Gaspard: “Does the dragon know you keep half the tribute?”',eff:{remove:1,panache:1},reply:[['garin','That is a LIE. Who told you? Brother Anselm, was it you?'],['narr','Brother Anselm leaves hurriedly. People notice.']]}],
   intro:"A ring of standing stones daubed red, a heap of tribute, and a knight in old gilt armour sitting on the heap as if it were a throne. \"Musketeers,\" says Sir Garin. \"The mountain said you would come. It did not say you would be so few.\"",
   map:["..B.....",".T.k..T.","i..#..i.","..T..K..","k...T..#","#....*..","........","..IGLY.."]},
  keep:{goal:{type:'escort',who:'The Royal Page',look:'page',text:"Free the page from the castle cells and bring them to a green square at the far end: only the page knows the secret way up to the dragon's rock. The fight ends the moment they get there."},
@@ -545,30 +545,30 @@ Object.assign(NODES,{
   intro:"The castle yard, by torchlight. The page is twelve years old, has not been fed since Tuesday, and has been keeping count of the guards on the wall by scratching the stone. \"There are nine,\" the page says, through the bars. \"I think. I ran out of wall.\"",
   map:["kEE.xEEk",".#....#.","..k.....","T..K...T","...#..*.",".v......","...C....","..IGLY.."]},
  stair:{title:'The Mountain Stair',place:'The cliff path',kind:'road',prop:'cart',edge:'gorge',next:['lair'],
-  pitch:"Straight up the cliff by the old stair, a thousand steps cut in the rock with a drop on one side. No castle to pass. Nothing to hide behind either.",boon:{panache:2,text:'Sheer nerve: +2 Panache.'},
+  pitch:"Straight up the cliff by the old stair, a thousand steps cut in the rock with a drop on one side. No castle to pass. Nothing to hide behind either.",boon:{panache:2,text:'Sheer nerve: it does your name a deal of good.'},
   intro:"A thousand steps, a hand's width of ice on each, and the valley very small below. The dragon-sworn hold the landings. Above them, on the peak, something large shifts its weight and the whole stair hums.",
   map:["~~~.x.i~","~~~.K..~","~~k...~~","~..k~~~~","~.T*.~~~","~~...v.~","~~~~..~~","~~~...~~","~~......","~~.IGLY."]},
  lair:{goal:{type:'slay',text:"Slay the dragon. The fight ends when the beast falls. Its breath spreads in a cone, three squares wide and five deep, aimed when it breathes at wherever most of you stand. When it draws breath, spread out and get clear of it, and off the burning ground it leaves."},
   title:"The Dragon's Rock",place:'The peak of Valdombre',kind:'road',prop:'cart',edge:'gorge',boss:true,
   pitch:"The peak. The dragon, and its prisoner chained to the rock behind it.",
-  parley:[{text:'Isabeau: “Dragon! I challenge you by the laws of chivalry.”',eff:{panache:3},reply:[['dragon','*a long, rattling hiss that might be laughter*'],['narr','+3 Panache. It has eaten people who said that.']]},{text:'Gaspard throws it the ham',eff:{ambush:true},reply:[['G','I was saving that.'],['narr','The dragon looks at the ham. The dragon eats the ham. The enemy starts the fight dazed.']]},{text:'Lucien: “Its wolves answer the horn. Take the horn first.”',eff:{removeType:'hound'},reply:[['narr','One quiet knife-throw, and the horn-bearer will not be calling anything.']]}],
+  parley:[{text:'Isabeau: “Dragon! I challenge you by the laws of chivalry.”',eff:{panache:3},reply:[['dragon','*a long, rattling hiss that might be laughter*'],['narr','It has eaten people who said that.']]},{text:'Gaspard throws it the ham',eff:{ambush:true},reply:[['G','I was saving that.'],['narr','The dragon looks at the ham. The dragon eats the ham. The enemy starts the fight dazed.']]},{text:'Lucien: “Its wolves answer the horn. Take the horn first.”',eff:{removeType:'hound'},reply:[['narr','One quiet knife-throw, and the horn-bearer will not be calling anything.']]}],
   intro:"The peak is one great slab of scorched rock with a drop on three sides. The dragon lies across the far end of it like a wall that breathes. Behind it, chained to the stone and looking thoroughly out of patience, is {R}.",
   map:["~~..N...~~","~v......v~","~.#.i..#.~","~..K..K..~","~k......k~","~~..T...~~","~~......~~","~~~.*..~~~","~~~IGLY~~~"]},
  dover:{title:'The Mermaid at Dover',place:'Dover',kind:'tavern',prop:'table',next:['bridge','southwark'],
   intro:"Spring, 1631. A letter has come from the Queen of England, who was born a princess of France: her husband's ministers have pawned her dowry jewel, the Mirror of France, and it lies in the Tower of London waiting for a Spanish buyer. She cannot ask her husband. She can ask her brother's musketeers. You have been in England for the length of one bad dinner, and the customs men already have questions.",
   map:["t..s..t.",".T....T.","...#....","..T..K.s","s...T...","#.*....#","........",".I.GYL.."]},
  bridge:{title:'London Bridge',place:'London Bridge',kind:'docks',prop:'crate',edge:'Thames',next:['playhouse','whitehall'],
-  pitch:"Into the City by London Bridge: shops and houses three storeys high on both sides, and the Watch at every arch.",boon:{panache:1,text:'A fair crossing and a fast road: +1 Panache.'},
+  pitch:"Into the City by London Bridge: shops and houses three storeys high on both sides, and the Watch at every arch.",boon:{panache:1,text:'A fair crossing and a fast road: it does your name some good.'},
   intro:"London Bridge is a street that happens to be over a river: houses, shops, a chapel, and the heads of traitors on spikes at the southern gate. The Watch are stopping every foreigner. Gaspard has been told not to speak, and is finding it difficult.",
   map:["t..e..t","..K..#.","~.....~","~..T..~","~s....~","~..*..~","~.T..s~",".......","..IGLY."]},
  southwark:{title:'The Bear Garden',place:'Southwark',kind:'court',prop:'barrow',next:['playhouse','whitehall'],
   pitch:"Round by Southwark, outside the City's law: playhouses, bear pits, and every thief in England. Thieves know who is selling what in the Tower.",boon:{heal:2,text:'A pie-woman takes a liking to Gaspard: everyone mends a little.'},
-  parley:[{text:'Lucien: “We are buying information. Who has the keeping of the Jewel House?”',cost:3,eff:{remove:2,panache:1},reply:[['cutpurse','For three? Sir Hugh Blackwood, Lieutenant of the Tower, and he never sleeps. And we was never here.'],['narr','Two of them melt away. +1 Panache.']]},{text:'Gaspard: “I will wrestle the bear.”',eff:{panache:3,add:1},reply:[['cutpurse','He what? Oi! Everyone! The Frenchman says he will wrestle Old Sackerson!'],['narr','+3 Panache. Quite a crowd gathers, not all of it friendly.']]},{text:'Isabeau: “Stand aside. We are on the Queen\'s business.”',eff:{ambush:true},reply:[['cutpurse','Which queen?'],['narr','While he works it out, you are through. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Lucien: “We are buying information. Who has the keeping of the Jewel House?”',cost:3,eff:{remove:2,panache:1},reply:[['cutpurse','For three? Sir Hugh Blackwood, Lieutenant of the Tower, and he never sleeps. And we was never here.'],['narr','Two of them melt away, and people notice.']]},{text:'Gaspard: “I will wrestle the bear.”',eff:{panache:3,add:1},reply:[['cutpurse','He what? Oi! Everyone! The Frenchman says he will wrestle Old Sackerson!'],['narr','Quite a crowd gathers, not all of it friendly.']]},{text:'Isabeau: “Stand aside. We are on the Queen\'s business.”',eff:{ambush:true},reply:[['cutpurse','Which queen?'],['narr','While he works it out, you are through. The enemy starts the fight dazed.']]}],
   intro:"The Bear Garden smells of dogs, beer and the bear. Half the crowd turns to look at four French swords walking in, and the other half is already feeling for your purses.",
   map:["s..T..s.",".#....#.","..w..t..","T..K..T.",".s....*.","#......#","........","..IGLY.."]},
  playhouse:{title:'The Fortune Playhouse',place:'Golden Lane, London',kind:'tavern',prop:'bench',next:['traitors','menagerie'],
-  pitch:"Black Bess of Southwark runs the river thieves from a box at the Fortune playhouse. She has the tide tables, the Warders' rota, and a blunderbuss.",boon:{panache:2,text:'You arrive during the fifth act and are mistaken for part of it: +2 Panache.'},
-  parley:[{text:'Lucien: “Madame. A partnership. You want the Warders gone as much as we do.”',cost:4,eff:{remove:2},reply:[['bess','For four, my lads stay in their seats. I still have to shoot at you, mind. I have a name to keep.']]},{text:'Isabeau walks onto the stage and takes the hero\'s sword',eff:{panache:3},reply:[['bess','Now THAT is an entrance.'],['narr','+3 Panache. The groundlings cheer. The hero complains to the management.']]},{text:'Gaspard sits on the trapdoor',eff:{ambush:true},reply:[['narr','Six of her men were waiting under the stage. They are still under the stage. The enemy starts the fight dazed.']]}],
+  pitch:"Black Bess of Southwark runs the river thieves from a box at the Fortune playhouse. She has the tide tables, the Warders' rota, and a blunderbuss.",boon:{panache:2,text:'You arrive during the fifth act and are mistaken for part of it: it does your name a deal of good.'},
+  parley:[{text:'Lucien: “Madame. A partnership. You want the Warders gone as much as we do.”',cost:4,eff:{remove:2},reply:[['bess','For four, my lads stay in their seats. I still have to shoot at you, mind. I have a name to keep.']]},{text:'Isabeau walks onto the stage and takes the hero\'s sword',eff:{panache:3},reply:[['bess','Now THAT is an entrance.'],['narr','The groundlings cheer. The hero complains to the management.']]},{text:'Gaspard sits on the trapdoor',eff:{ambush:true},reply:[['narr','Six of her men were waiting under the stage. They are still under the stage. The enemy starts the fight dazed.']]}],
   intro:"The play is a tragedy with a great many stabbings in it, and nobody notices at first that some of the stabbing has moved into the galleries. Black Bess leans on the rail of her box and cocks the blunderbuss. \"French,\" she says. \"I do love the theatre.\"",
   map:["..Q.....","..K..#..","s..T..s.",".#...#..","t...T..K",".*......","#......#","..IGLY.."]},
  whitehall:{goal:{type:'grab',text:"Seize the Lieutenant's strongbox, with the Tower keys and tonight's password in it, and carry it to a green square behind you. The fight ends the moment it gets there. It is marked by a gold beam of light."},
@@ -577,7 +577,7 @@ Object.assign(NODES,{
   intro:"Whitehall, by candlelight: the court is dancing in the costumes of gods and shepherds, and the trained band on the door is dressed as itself. Across the anteroom sits an iron box with the Tower's arms on the lid.",
   map:["n..T..e.",".#....#.","..t$.t..","T..K..T.",".e....*.","#......#","........","E.IGLY.E"]},
  traitors:{title:"Traitors' Gate",place:'The Tower of London, by water',kind:'docks',prop:'crate',edge:'Thames',next:['jewelhouse'],
-  pitch:"In by the river, under the arch they bring the condemned through. Nobody watches a gate that people only enter in chains.",boon:{panache:2,text:'A wherryman rows you for the story alone: +2 Panache.'},
+  pitch:"In by the river, under the arch they bring the condemned through. Nobody watches a gate that people only enter in chains.",boon:{panache:2,text:'A wherryman rows you for the story alone: it does your name a deal of good.'},
   intro:"Black water, a low arch, and green steps going up into the Tower. Almost nobody watches Traitors' Gate. Tonight, almost nobody is four Yeoman Warders and a file of the trained band, and they have heard oars.",
   map:["~~.y.e.~","~~K...~~","y..##..y","~.T*.T.~","~......~","~.K....~","#......#","..IGLY.."]},
  menagerie:{title:'The Royal Menagerie',place:'The Tower of London, the Lion Tower',kind:'court',prop:'barrow',next:['jewelhouse'],
@@ -587,7 +587,7 @@ Object.assign(NODES,{
  jewelhouse:{goal:{type:'grab',text:"Take the Mirror of France from its case and carry it to a green square behind you. The fight ends the moment it gets there. It is marked by a gold beam of light."},
   title:'The Jewel House',place:'The Tower of London',kind:'court',prop:'chest',boss:true,
   pitch:"The Jewel House, the Mirror of France, and Sir Hugh Blackwood, who has never lost a prisoner or a penny.",
-  parley:[{text:'Isabeau: “Sir Hugh. Your Queen asks for what is hers.”',eff:{panache:2},reply:[['blackwood','Her Majesty may ask the King. You, madam, may ask the headsman.'],['narr','+2 Panache.']]},{text:'Lucien gives tonight\'s password',eff:{ambush:true},reply:[['warder','Pass, friend. ...Hold. Friends do not come in by the window.'],['narr','The enemy starts the fight dazed.']]},{text:'Gaspard: “Is that the crown? May I try it on?”',eff:{remove:1,panache:1},reply:[['blackwood','Warder Pym! Stand between that man and the regalia and do not move.'],['narr','Warder Pym is now guarding a hat. +1 Panache.']]}],
+  parley:[{text:'Isabeau: “Sir Hugh. Your Queen asks for what is hers.”',eff:{panache:2},reply:[['blackwood','Her Majesty may ask the King. You, madam, may ask the headsman.'],['narr','People will talk about that.']]},{text:'Lucien gives tonight\'s password',eff:{ambush:true},reply:[['warder','Pass, friend. ...Hold. Friends do not come in by the window.'],['narr','The enemy starts the fight dazed.']]},{text:'Gaspard: “Is that the crown? May I try it on?”',eff:{remove:1,panache:1},reply:[['blackwood','Warder Pym! Stand between that man and the regalia and do not move.'],['narr','Warder Pym is now guarding a hat, and the tale will travel.']]}],
   intro:"The Jewel House: crowns, sceptres, a gold salt-cellar the size of a child, and in a glass case at the far end, one flat diamond the size of a walnut. Between you and it stands Sir Hugh Blackwood, Lieutenant of the Tower, in half-armour, entirely awake.",
   map:["y...F...y.","..#....#..","e...$....e","...T..T...","#...K....#","..........",".....*....",".#......#.","E..IGLY..E"]}
 });
@@ -604,7 +604,7 @@ const CHAPTERS=5;
 function parleyOptions(run){return run.parleyDone===run.node?[]:(NODES[run.node].parley||[]).map((o,i)=>({i,text:o.text,cost:o.cost||0,ok:run.panache>=(o.cost||0),reply:o.reply}))}
 function parley(run,i){const o=(NODES[run.node].parley||[])[i];if(!o||run.panache<(o.cost||0))return null;run.panache-=(o.cost||0);const e=o.eff||{};
   if(e.flag)(run.flags=run.flags||{})[e.flag]=true;
-  if(e.panache)run.panache+=e.panache;if(e.heal)for(const h of Object.values(run.heroes))h.hp=Math.min(h.maxhp,h.hp+e.heal);
+  if(e.panache)run.panache+=Math.max(1,e.panache+Math.floor(Math.random()*3)-1);if(e.heal)for(const h of Object.values(run.heroes))h.hp=Math.min(h.maxhp,h.hp+e.heal);
   run.mods=Object.assign({},e);run.parleyDone=run.node;return o.reply}
 const HERO={
  I:{key:'I',type:'duelist',name:'Isabeau',role:'The Duelist',maxhp:11,mv:3,lunge:3,duel:1,riposte:3},
@@ -717,7 +717,15 @@ const say=m=>{S.log.push(m);if(S.cap)S.cap.push(m);if(S.log.length>3000)S.log.sh
 const fx=(x,y,text,kind)=>S.fx.push({x,y,text,kind});
 const anim=(k,a,b,extra)=>{if(S.anims&&a&&b)S.anims.push(Object.assign({k,from:a.id,fx:a.x,fy:a.y,tx:b.x,ty:b.y},extra||{}))};
 const bark=(u,kind,ch=1)=>{if(u&&S.barks&&Math.random()<ch)S.barks.push({id:u.id,key:u.side==='hero'?u.key:(typeof u.look==='string'?u.look:u.type),alt:u.type,kind})};
-function panache(n,why,x,y){S.run.panache+=n;S.run.earned=(S.run.earned|0)+n;S.fightPanache+=n;say(`Panache +${n}: ${why}.`);fx(x,y,`+${n}`,'gold')}
+// Panache rewards flair, not routine. A great deed always counts. An ordinary flourish counts less surely each time it is repeated
+// in the same fight, and a few are only sometimes noticed at all (chance). Amounts wobble a little, and the log names the deed, not the sum.
+const FLAIRWORD=['Bravo!','Panache!','Superb!','Ha!','Magnificent!','Style!'];
+function panache(n,why,x,y,chance){
+  const big=n>=3;S.flair=S.flair||{};const key=String(why).replace(/[0-9]+/g,'#'),c=S.flair[key]|0;
+  const p=big?1:(chance==null?1:chance)*[1,.55,.3,.15][Math.min(3,c)];
+  if(Math.random()>p)return;S.flair[key]=c+1;
+  if(!big)n=Math.max(1,n+(Math.random()<.22?1:0)-(n>1&&Math.random()<.2?1:0));
+  S.run.panache+=n;S.run.earned=(S.run.earned|0)+n;S.fightPanache+=n;say(`Panache: ${why}.`);fx(x,y,FLAIRWORD[Math.floor(Math.random()*FLAIRWORD.length)],'gold')}
 const inFormation=h=>heroes().some(o=>o!==h&&adj(o,h));
 
 const WEAPON={rapier:'lunge',greatsword:'cleave',halberd:'thrust',pistols:'pistol'};
@@ -760,12 +768,12 @@ Object.assign(NODES,{
   map:["~1.2.~","~....~","..#1..",".T....","~3.3.~","~.*..~","..#...","......","~....~","~IGLY~"]},
  goatpath:{goal:{type:'reach',turns:7,text:'Get any one musketeer to a green square at the top within seven turns, before the alarm is raised. You need not beat them all; you need to climb.'},
   title:'The Goat Path',place:'The cliff above Susa',kind:'road',prop:'sledge',edge:'gorge',next:['susa','dora'],
-  pitch:'A shepherd swears there is a path round the barricades, up a cliff no soldier would guard. He is nearly right.',boon:{panache:1,text:'The shepherd shows you the first handholds: +1 Panache.'},
+  pitch:'A shepherd swears there is a path round the barricades, up a cliff no soldier would guard. He is nearly right.',boon:{panache:1,text:'The shepherd shows you the first handholds: it does your name some good.'},
   intro:"A ledge four feet wide, ice on it, and the valley a long way down on the left. Above you are the Duke's mountain scouts, who were born on paths like this. If you are still on the cliff when their horn sounds, the whole garrison will be waiting at the top.",
   map:["E.E~","1.2~","~...","~.#.","3..~","...~","~.T.","~..3",".#.~","...~","~1..","~...","IGLY"]},
  barricades:{title:'The Barricades of Susa',place:'The Pass of Susa',kind:'road',prop:'barricade',next:['susa','dora'],
   pitch:'Straight up the road with the French Guards, over three walls of logs, into the Duke of Savoy\'s muskets. The King is watching.',boon:{heal:2,text:'The King\'s own surgeon sees to you before the drums: everyone mends a little.'},
-  parley:[{text:'Isabeau: “Messieurs of Savoy, the King of France asks leave to pass.”',eff:{panache:2},reply:[['savoycol','His Highness of Savoy regrets that the road is closed for repairs.'],['narr','+2 Panache. The Guards behind you cheer.']]},{text:'Gaspard calls for volunteers from the Guards',cost:2,eff:{remove:1},reply:[['gardes','With you, monsieur! Over the top!'],['narr','A rush of guardsmen carries the nearest Savoyard off the first wall.']]},{text:'Lucien has the drums beat the charge early',eff:{ambush:true},reply:[['savoycol','Already? Stand to! Stand to!'],['narr','The defenders are caught at their breakfast. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Isabeau: “Messieurs of Savoy, the King of France asks leave to pass.”',eff:{panache:2},reply:[['savoycol','His Highness of Savoy regrets that the road is closed for repairs.'],['narr','The Guards behind you cheer.']]},{text:'Gaspard calls for volunteers from the Guards',cost:2,eff:{remove:1},reply:[['gardes','With you, monsieur! Over the top!'],['narr','A rush of guardsmen carries the nearest Savoyard off the first wall.']]},{text:'Lucien has the drums beat the charge early',eff:{ambush:true},reply:[['savoycol','Already? Stand to! Stand to!'],['narr','The defenders are caught at their breakfast. The enemy starts the fight dazed.']]}],
   intro:"Three barricades of pine logs, one behind another, and Savoyard muskets resting on every one. The drums of the French Guards are beating behind you. Their men will go up the road beside you and fight on their own account; you cannot order them, but you can go first.",
   map:["..O2..","2.1..1","TT.TTT","......","1.2..1","TTT.TT","..2...",".3..K.","T.TT.T","......","..*...","J.JJ.J",".IGLY."]},
  susa:{goal:{type:'grab',text:'Seize the Duke\'s dispatch chest and carry it to a green square behind you. The fight ends the moment it gets there. It is heavy: whoever carries it moves slowly.'},
@@ -775,12 +783,12 @@ Object.assign(NODES,{
   map:["1..2$2..1","...#.#...","#...1...#","..T...T..",".3..K....","#.......#","...T.*...","E.......E","E..IGLY.E"]},
  dora:{goal:{type:'hold',turns:5,spawn:'1',text:"Hold the bridge for five turns while the King's guns are hauled across behind you."},
   title:'The Bridge on the Dora',place:'The Dora Riparia',kind:'docks',prop:'crate',edge:'torrent',next:['trenches','po'],
-  pitch:'One stone bridge carries the road to Italy over the Dora. The Duke\'s rearguard means to take it back and break it.',boon:{panache:1,text:'The gunners share their brandy: +1 Panache.'},
+  pitch:'One stone bridge carries the road to Italy over the Dora. The Duke\'s rearguard means to take it back and break it.',boon:{panache:1,text:'The gunners share their brandy: it does your name some good.'},
   intro:"The Dora in March is snowmelt, the colour of slate and loud as a mill. The bridge is twelve feet wide with no parapet to speak of. Behind you the King's gunners are swearing a twelve-pounder over the cobbles. In front, the Savoyards have come back for their bridge.",
   map:["~.1.2.~","~.....~","~1.T..~","~.....~","~..K.3~","~.T...~","~.....~","~..*..~","~IGLY.~"]},
  trenches:{goal:{type:'blast',reinforce:{every:3,spawn:'p',until:9},text:'Blow up all three powder magazines: shoot a keg, throw a grenade, or kick something into it. Do not stand beside one. Spanish pikemen keep coming until it is done.'},
   title:'The Spanish Batteries',place:'The siege lines before Casale',kind:'road',prop:'cart',next:['field'],
-  pitch:'Spinola\'s guns are grinding the citadel down. Go into his batteries by night and send his powder to heaven.',boon:{panache:2,text:'A deserter sells you a map of the saps: +2 Panache.'},
+  pitch:'Spinola\'s guns are grinding the citadel down. Go into his batteries by night and send his powder to heaven.',boon:{panache:2,text:'A deserter sells you a map of the saps: it does your name a deal of good.'},
   intro:"Late summer, 1630. For four months Monsieur de Toiras has held the citadel of Casale against Spinola, the best general in Europe, and the walls are nearly done. Three magazines feed the Spanish guns. There are more Spaniards in these lines than you could fight in a year, so do not try: light the powder and be somewhere else.",
   map:["a..K...K..a",".#.5.#.5.#.","....p.p....",".T..#.#..T.","d....K.....","..#.....#..","....T.T....","..*.....*..","...IGLY...."]},
  po:{goal:{type:'escort',who:'The Powder Sergeant',look:'gardes',text:"Bring the powder sergeant and his barrels to a green square at the water gate. He cannot fight, and Toiras cannot hold without him."},
@@ -791,7 +799,7 @@ Object.assign(NODES,{
  field:{goal:{type:'escort',who:'Signor Mazarini',look:'mazarin',text:"Bring Signor Mazarini through the fighting to a green square beside the Spanish standard. The battle stops the moment he gets there. He cannot fight."},
   title:'The Field of Casale',place:'Before Casale, 26 October 1630',kind:'road',prop:'cart',boss:true,
   pitch:"Two armies, drawn up and about to engage, and one papal envoy with a treaty in his hat. Get him across before the guns open.",
-  parley:[{text:'Isabeau: “Don Íñigo! A truce is signed. Will you hear it?”',eff:{panache:2},reply:[['maestre','I hear drums, señora. I hear nothing else.'],['narr','+2 Panache.']]},{text:'Gaspard asks the Guards for their best file',cost:3,eff:{remove:2},reply:[['gardes','For Toiras and the King!'],['narr','The French line surges; two Spaniards go down before the fight is joined.']]},{text:'Lucien rides ahead waving a white napkin',eff:{ambush:true},reply:[['maestre','What is that fool doing? Hold your fire!'],['narr','The Spanish front rank hesitates. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Isabeau: “Don Íñigo! A truce is signed. Will you hear it?”',eff:{panache:2},reply:[['maestre','I hear drums, señora. I hear nothing else.'],['narr','People will talk about that.']]},{text:'Gaspard asks the Guards for their best file',cost:3,eff:{remove:2},reply:[['gardes','For Toiras and the King!'],['narr','The French line surges; two Spaniards go down before the fight is joined.']]},{text:'Lucien rides ahead waving a white napkin',eff:{ambush:true},reply:[['maestre','What is that fool doing? Hold your fire!'],['narr','The Spanish front rank hesitates. The enemy starts the fight dazed.']]}],
   intro:"The twenty-sixth of October, 1630. The French army has come down to relieve Casale; the Spanish have come out of their lines to stop it. The front ranks are a musket-shot apart and closing. And between them, on foot now because his horse has been shot, a young man in black is running with a paper held over his head, shouting one word in Italian. The French Guards will fight beside you. Get him to the Spanish general.",
   map:[".a...EHE...a.","..p.d...d.p..","....#.5.#....","....p...p..a.","......K......","..T.......T..",".......d.....",".............",".J.J.IGLY.J.J","..J...C...J.."]}
 });
@@ -821,7 +829,7 @@ Object.assign(NODES,{
   intro:"January, 1631. The Rhine ferry at Mainz, and the Emperor's toll-men on the landing stage with a list of contraband that somehow includes your wagon. Behind them, two horsemen in sheepskin with long carbines and no interest in lists.",
   map:["0..6...0.","..#...#..",".8..T..8.","....K....","#..T.....","....*..#.",".........","..IGLY..."]},
  spessart:{title:'The Spessart',place:'The Spessart forest',kind:'road',prop:'cart',next:['oder','barwalde'],
-  pitch:'The short way east, through a forest the Croats have made their own.',boon:{panache:1,text:'A charcoal-burner points out the Croats\' trail: +1 Panache.'},
+  pitch:'The short way east, through a forest the Croats have made their own.',boon:{panache:1,text:'A charcoal-burner points out the Croats\' trail: it does your name some good.'},
   intro:"Snow among the oaks, and the road a white ribbon with hoofprints on it, going both ways. The Emperor's Croat light horse ride where they please and take what they like. Today they like wagons.",
   map:["8..0#...8.","..#....#..","....6.....",".T.....#..","...#..8...","..*....T..","..........","...IGLY..."]},
  fulda:{goal:{type:'hold',turns:5,spawn:'0',text:'The recruiting party wants your wagon and your boots. Hold the inn for five turns, until the snow eases and the road opens.'},
@@ -831,7 +839,7 @@ Object.assign(NODES,{
   map:["0..T..0.","........",".T..0.T.","...K....","........","#.*..T.#","........","..IGLY.."]},
  oder:{goal:{type:'escort',who:'The Gold Wagon',look:'goldwagon',heavy:true,lost:'The gold wagon has gone through the ice, and France\'s promise with it.',text:'Get the gold wagon across the frozen Oder to a green square. It is far too heavy for thin ice: never leave it on a dark square. Anyone left standing on thin ice cracks it; a cracked square breaks.'},
   title:'The Frozen Oder',place:'The Oder, near Bärwalde',kind:'road',prop:'sledge',next:['magdeburg','werben'],
-  pitch:'The bridges are watched. The river is frozen, mostly. Take the gold straight across.',boon:{panache:1,text:'A fisherman shows you where the ice is thick: +1 Panache.'},
+  pitch:'The bridges are watched. The river is frozen, mostly. Take the gold straight across.',boon:{panache:1,text:'A fisherman shows you where the ice is thick: it does your name some good.'},
   intro:"The Oder in January, white from bank to bank. The thick ice is pale and opaque; the thin ice is dark, and you can see the river moving under it. On the far bank, the Emperor's men have seen the wagon.",
   map:["6..E.E..6",".8..0..8.","-..---..-","--.-.--.-","-...-...-","--.---.--","-..-.-..-","#.......#",".*.IGLY..","....C...."]},
  barwalde:{goal:{type:'grab',text:'The Emperor\'s agent has stolen the signed treaty. Take it back and carry it to a green square before he gets it out of the castle.'},
@@ -846,13 +854,13 @@ Object.assign(NODES,{
   map:["..E..E..","^..#...^",".8..0...","..T..^..","#...8..#","..^...T.",".0..*...","..#..^..",".IGLY...","...C...."]},
  werben:{goal:{type:'hold',turns:6,spawn:'7',breach:true,text:'Tilly is attacking the Swedish camp at Werben. Hold for six turns, and let nobody through: if one of his soldiers reaches the gold squares inside the camp, the camp is lost. A soldier with a musketeer or a Swede beside him stops to fight, so plug the gaps in the earthworks. His cuirassiers pick out a man and charge straight at him next turn: put something solid or a Swedish pike in the way, or stand en garde and break the charge. Swedish pikes break it too.'},
   title:'The Camp at Werben',place:'Werben, on the Elbe',kind:'road',prop:'gabion',ally:SWEDES,next:['breitenfeld'],
-  pitch:'The King of Sweden has dug in on the Elbe, and Tilly means to dig him out.',boon:{panache:1,text:'King Gustavus himself thanks you for the gold: +1 Panache.'},
+  pitch:'The King of Sweden has dug in on the Elbe, and Tilly means to dig him out.',boon:{panache:1,text:'King Gustavus himself thanks you for the gold: it does your name some good.'},
   intro:"August, 1631. A camp of earth and timber in a bend of the Elbe, and the Swedish guns on the walls. Tilly's army has come up out of the summer haze. His heavy horse are forming in front of the gap where the wagons go in and out.",
   map:[".9..6.6..9.","...7...7...","..0.....0..","..#.....#..","TT.TT.TT.TT","...........",".J..U.U..J.","...IGLY*...","..=======.."]},
  breitenfeld:{goal:{type:'hold',turns:6,spawn:'0',breach:true,text:'The Saxons have broken and run. Hold the gap they left for six turns, until the Swedish second line can wheel round to close it. If any Imperial soldier reaches the gold squares behind you, the battle is lost. A soldier with someone of yours beside him stops to fight. Cavalry pick out a man and charge straight at him next turn: put something in the way, or stand en garde and break them.'},
   title:'The Field of Breitenfeld',place:'Breitenfeld, near Leipzig',kind:'road',prop:'cart',ally:SWEDES,boss:true,
   pitch:'Tilly and Gustavus, face to face at last, on a dusty plain north of Leipzig.',
-  parley:[{text:'Isabeau rides out to salute Pappenheim',eff:{panache:2},reply:[['pappenheim','A Frenchwoman in a Swedish battle. The world is upside down. I shall set it right.'],['narr','+2 Panache.']]},{text:'Gaspard asks the Swedish pikes to close up beside him',cost:3,eff:{remove:2},reply:[['swede','Ja! Shoulder to shoulder, Frenchman!'],['narr','The Swedish front rank surges; two of the enemy go down before the fight is joined.']]},{text:'Lucien has the Swedish guns fire early',eff:{ambush:true},reply:[['pappenheim','What? Their guns are ready already? Steady, steady!'],['narr','The Imperial front rank is caught in the open. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Isabeau rides out to salute Pappenheim',eff:{panache:2},reply:[['pappenheim','A Frenchwoman in a Swedish battle. The world is upside down. I shall set it right.'],['narr','People will talk about that.']]},{text:'Gaspard asks the Swedish pikes to close up beside him',cost:3,eff:{remove:2},reply:[['swede','Ja! Shoulder to shoulder, Frenchman!'],['narr','The Swedish front rank surges; two of the enemy go down before the fight is joined.']]},{text:'Lucien has the Swedish guns fire early',eff:{ambush:true},reply:[['pappenheim','What? Their guns are ready already? Steady, steady!'],['narr','The Imperial front rank is caught in the open. The enemy starts the fight dazed.']]}],
   intro:"The seventeenth of September, 1631. The Saxon army on the Swedish left has broken at the first charge and is streaming away towards Eilenburg. Where it stood there is now a hole in the line, and the whole of Tilly's right is wheeling into it. In front of them all rides a big man in black armour with a scarred face: Pappenheim. Four French musketeers and a few Swedish files are all that stand in the gap.",
   map:["6...9.W.9...6","..7.......7..",".0...7.7...0.","..#.......#..","......K......","....T...T....",".............",".U..J...J..U.","....IGLY.....","J...........J","...=======..."]}
 });
@@ -884,7 +892,7 @@ Object.assign(NODES,{
   map:["&..%..&.","........",".T....T.","...K....","4......4","..T..*..","........","..IGLY.."]},
  garrigue:{goal:{type:'capture',text:'Take the Spanish paymaster alive. Bring him down with steel, at arm\'s length: a shot, a grenade or a powder keg that would kill him loses everything he knows.'},
   title:'The Spanish Paymaster',place:'The garrigue above Lunel',kind:'road',prop:'cart',next:['beziers','orb'],
-  pitch:'Rebellions run on money. This one\'s is coming up from the coast on mule-back, with a Spanish gentleman who knows who is paying whom.',boon:{panache:1,text:'A shepherd counts the mules for you: +1 Panache.'},
+  pitch:'Rebellions run on money. This one\'s is coming up from the coast on mule-back, with a Spanish gentleman who knows who is paying whom.',boon:{panache:1,text:'A shepherd counts the mules for you: it does your name some good.'},
   intro:"Thyme, white rock and a noise of cicadas. A mule train is coming up the track from the sea, with a neat dark man riding at the head of it who keeps one hand on a ledger. He is no soldier, and he is worth more than a regiment. Lucien wants him talking, not dead.",
   map:["z..@..!.z","..#...#..",".4.....4.","....T....","#...K...#","..4...4..","....*....",".........","..IGLY..."]},
  beziers:{goal:{type:'escort',who:"The King's Commissioner",look:'commissioner',text:"Bring the King's commissioner to a green square at the far gate. He cannot fight."},
@@ -894,7 +902,7 @@ Object.assign(NODES,{
   map:["..E..E..",".4.!..4.","#......#","..T..z..",".&..K...","#....T.#","..4..*..",".IGLY...","...C...."]},
  orb:{goal:{type:'hold',turns:5,spawn:'4',text:'Hold the ford for five turns while the royal vanguard comes up. The levies have no heart for it: bring down their officer and the men near him will run.'},
   title:'The Ford on the Orb',place:'The river Orb',kind:'docks',prop:'crate',edge:'river',next:['fresquel','gaston'],
-  pitch:'Marshal Schomberg is marching into Languedoc. Hold the river crossing open for him.',boon:{panache:1,text:'Schomberg\'s scouts bring wine: +1 Panache.'},
+  pitch:'Marshal Schomberg is marching into Languedoc. Hold the river crossing open for him.',boon:{panache:1,text:'Schomberg\'s scouts bring wine: it does your name some good.'},
   intro:"A slow green river, a gravel ford, and the rebels coming down to it in a long untidy column. There are a great many of them. Most would rather be at home getting the harvest in, and one or two men in red sashes are making sure they are not.",
   map:["~.4.z.~","~..!..~","~.....~",".4.T.4.","~..K..~","~.....~","..T....","~..*..~","~IGLY.~"]},
  fresquel:{title:'The Bridge on the Fresquel',place:'Near Castelnaudary',kind:'road',prop:'cart',edge:'river',next:['castelnaudary'],
@@ -903,13 +911,13 @@ Object.assign(NODES,{
   map:["z..!.!..z",".4.....4.","~~~...~~~","~~~.T.~~~","~~~...~~~",".&..K..&.",".........",".J..*..J.","..IGLY...","........."]},
  gaston:{goal:{type:'grab',text:'Seize Monsieur\'s strongbox and carry it to a green square behind you. The fight ends the moment it gets there. It is heavy: whoever carries it moves slowly.'},
   title:'Monsieur\'s Camp',place:'The rebel camp',kind:'court',prop:'chest',next:['castelnaudary'],
-  pitch:'The King\'s brother keeps his Spanish letters in a strongbox by his bed. The King would like to read them.',boon:{panache:1,text:'A deserter draws you the camp: +1 Panache.'},
+  pitch:'The King\'s brother keeps his Spanish letters in a strongbox by his bed. The King would like to read them.',boon:{panache:1,text:'A deserter draws you the camp: it does your name some good.'},
   intro:"The camp of Gaston, Duke of Orléans, heir to the throne and the cause of all this. He is at supper. His tent is the large one with the lilies on it, his strongbox is inside, and his guards are the only men in this army who are being paid on time.",
   map:["...z$z..&","...#.#...","#...!...#","..T...T..",".4..K..4.","#.......#","...T.*...","E.......E","E..IGLY.E"]},
  castelnaudary:{goal:{type:'duel',text:'Take the Duke alive. First get him off his horse: break his charge by standing en garde in its path, or hem him in with two of yours beside him. Then stand beside him and choose Challenge: first to three touches. His levies run when their officers fall; his gentlemen do not.',plain:'Take the Duke alive. He picks out one of you and next turn charges straight at him: step out of it, or stand en garde in it and break the charge. Bring him down and he yields, and the battle ends. His levies run when their officers fall; his gentlemen do not.'},
   title:'The Field of Castelnaudary',place:'Castelnaudary, 1 September 1632',kind:'road',prop:'cart',edge:'ditch',boss:true,
   pitch:"Schomberg's army and the Duke's, across a ditch. Everyone knows how it will end except, apparently, the Duke.",
-  parley:[{text:'Isabeau: “Offer him the King\'s pardon under a white flag, in front of both armies.”',eff:{panache:3,flag:'mercy'},reply:[['montmorency','Tell His Majesty I thank him. I have given my word to his brother, and a Montmorency has only the one.'],['narr','+3 Panache. Both armies saw you ask.']]},{text:'Gaspard: “Go in beside the Guards and break his line before he can charge.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','With the musketeers! Forward!'],['narr','The Guards go in at a run; two of the rebels are down before the fight is joined.']]},{text:'Lucien: “His levies want to go home. Let it be known the King will not punish them.”',eff:{ambush:true,flag:'guile'},reply:[['levy','No hanging? Truly? ...Jacques, did you hear?'],['narr','Word runs down the rebel line. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Isabeau: “Offer him the King\'s pardon under a white flag, in front of both armies.”',eff:{panache:3,flag:'mercy'},reply:[['montmorency','Tell His Majesty I thank him. I have given my word to his brother, and a Montmorency has only the one.'],['narr','Both armies saw you ask.']]},{text:'Gaspard: “Go in beside the Guards and break his line before he can charge.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','With the musketeers! Forward!'],['narr','The Guards go in at a run; two of the rebels are down before the fight is joined.']]},{text:'Lucien: “His levies want to go home. Let it be known the King will not punish them.”',eff:{ambush:true,flag:'guile'},reply:[['levy','No hanging? Truly? ...Jacques, did you hear?'],['narr','Word runs down the rebel line. The enemy starts the fight dazed.']]}],
   intro:"The first of September, 1632. Marshal Schomberg has the King's army drawn up behind a ditch and has no intention of leaving it. Across the field, Monsieur is hesitating, as he always does. And the Duke of Montmorency, thirty-seven years old, Marshal of France, the most admired man in the kingdom, has stopped waiting for him. He is going to charge the King's army with whoever will follow.",
   map:["..z..&?&..z..",".4..!...!..4.","....4...4....","~~~.~~~~~.~~~",".............","..T...K...T..",".............",".J..J...J..J.","....IGLY.....","............."]}
 });
@@ -948,12 +956,12 @@ Object.assign(NODES,{
   map:["8...9...8","..8...8..","..C...C..",".........",".C.#.#.C.","....T....",".........","..IGLY...","#...*...#",".........",".........","E.E.E.E.E"]},
  pontoon:{goal:{type:'blast',stealth:true,reinforce:{every:1,spawn:'d',until:14},text:'Burn the Spanish bridge of boats: light both powder kegs on it and get clear. The sentries have not seen you. Each watches the amber ground in front of him, and turns a quarter each turn. Stay out of the amber, strike from outside it, and fire no shot, or the whole camp wakes.'},
   title:'The Bridge of Boats',place:'The Somme, by night',kind:'docks',prop:'crate',edge:'Somme',next:['battery','gallop'],
-  pitch:'Everything the Spanish army eats comes over one bridge of boats on the Somme. Go by night and burn it.',boon:{panache:1,text:'A poacher shows you the towpath: +1 Panache.'},
+  pitch:'Everything the Spanish army eats comes over one bridge of boats on the Somme. Go by night and burn it.',boon:{panache:1,text:'A poacher shows you the towpath: it does your name some good.'},
   intro:"The Somme at midnight, black and slow. The Spanish bridge is twenty barges chained side by side, with planks laid over, and a lantern at each end. The sentries are bored and looking the wrong way, most of the time. There is powder on the bridge already: theirs.",
   map:["..K..K..","~.p..a.~","~......~","..#..#..",".d....5.","...T....","#.a..p.#","........","........","..*.....","..IGLY.."]},
  battery:{goal:{type:'hold',turns:6,spawn:'p',breach:true,text:'Hold the river bank for six turns, and let nobody reach the gold squares. You have a cannon: a musketeer beside it can Fire it down a line, or Load it. Fired every turn it takes two of you; it hits friend and foe alike.'},
   title:'The Battery at Pontoise',place:'The bridge at Pontoise',kind:'road',prop:'cart',ally:PARISVOL,next:['saps','convoy'],
-  pitch:'One old cannon, four volunteers from the Paris guilds, and the last bridge before the capital.',boon:{panache:1,text:'The Paris cobblers\' guild sends boots and a cheer: +1 Panache.'},
+  pitch:'One old cannon, four volunteers from the Paris guilds, and the last bridge before the capital.',boon:{panache:1,text:'The Paris cobblers\' guild sends boots and a cheer: it does your name some good.'},
   intro:"The King has not left Paris. He has called for volunteers, and the guilds have sent them: cobblers, masons, bakers' boys, drilling in the squares with pikes they were given yesterday. Four of them are with you now, behind an old cannon nobody thought to move, watching Spanish horse form up across the meadow.",
   map:[".9..p.p..9.","..a........","...d...d...","..#.....#..","...........",".T..T.T..T.","..U.J]J.U..","...IGLY*...","..=======.."]},
  gallop:{mounted:true,title:'The Ride to the Somme',place:'The Amiens road',kind:'road',prop:'cart',next:['saps','convoy'],
@@ -967,13 +975,13 @@ Object.assign(NODES,{
   map:["..E.E..",".a...a.","###.###","...5...",".###.##","..p....","##.####","....d..",".##.###",".......","...*...",".IGLY.."]},
  convoy:{goal:{type:'capture',text:'Take the Spanish engineer alive. He built Corbie\'s new defences and knows the weak wall. Bring him down with steel: a shot, a grenade or a keg that would kill him loses what he knows.'},
   title:'The Engineer\'s Convoy',place:'The road into Corbie',kind:'road',prop:'cart',next:['corbie'],
-  pitch:'The man who rebuilt Corbie\'s walls is riding back into it tonight with a wagon of powder. Lucien wants a word with him.',boon:{panache:1,text:'A village boy counts the escort for you: +1 Panache.'},
+  pitch:'The man who rebuilt Corbie\'s walls is riding back into it tonight with a wagon of powder. Lucien wants a word with him.',boon:{panache:1,text:'A village boy counts the escort for you: it does your name some good.'},
   intro:"Dusk on a muddy road, and a powder convoy creeping towards Corbie with its lanterns shaded. Riding beside the first wagon is a thin man with a roll of drawings under his arm, who looks up at every hedge.",
   map:["a..<..p.a","..#...#..",".d.....d.","....T....","#...K...#","..p......","....*....",".........","..IGLY..."]},
  corbie:{goal:{type:'duel',text:'Werth is covering the Spanish retreat from the breach. Get him off his horse: break his charge en garde or with a pike, or hem him in with two of yours. Then stand beside him and choose Challenge. You also have a cannon.',plain:'Werth is covering the Spanish retreat from the breach. He picks out one of you and next turn charges straight at him: step out of it, or stand en garde in it and break the charge. Beat him and the breach is yours. You also have a cannon.'},
   title:'The Breach at Corbie',place:'Corbie, 14 November 1636',kind:'road',prop:'cart',boss:true,
   pitch:"The town is ready to fall. One man and his cavalry mean to make it expensive.",
-  parley:[{text:'Isabeau: “Offer the garrison the honours of war, and let them march out.”',eff:{panache:3,flag:'mercy'},reply:[['werth','Honours of war? From a musketeer? Ha! I like you. I shall try not to kill you.'],['narr','+3 Panache.']]},{text:'Gaspard: “Fire the gun into the breach first. Then go in.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','Stand clear! FIRE!'],['narr','The breach vanishes in smoke; two of the defenders do not come out of it.']]},{text:'Lucien: “Show the engineer\'s drawings on a pike. Let them see we know the weak wall.”',eff:{ambush:true,flag:'guile'},reply:[['pikeman','¡Madre de Dios! They have the plans!'],['narr','The Spanish line wavers. The enemy starts the fight dazed.']]}],
+  parley:[{text:'Isabeau: “Offer the garrison the honours of war, and let them march out.”',eff:{panache:3,flag:'mercy'},reply:[['werth','Honours of war? From a musketeer? Ha! I like you. I shall try not to kill you.'],['narr','That will be told in taverns for a week.']]},{text:'Gaspard: “Fire the gun into the breach first. Then go in.”',cost:2,eff:{remove:2,flag:'storm'},reply:[['gardes','Stand clear! FIRE!'],['narr','The breach vanishes in smoke; two of the defenders do not come out of it.']]},{text:'Lucien: “Show the engineer\'s drawings on a pike. Let them see we know the weak wall.”',eff:{ambush:true,flag:'guile'},reply:[['pikeman','¡Madre de Dios! They have the plans!'],['narr','The Spanish line wavers. The enemy starts the fight dazed.']]}],
   intro:"The fourteenth of November, 1636. The Spanish garrison of Corbie is beaten and knows it, and is filing out of the far gate towards the Netherlands. Between you and it, in the breach, sits Jan van Werth on his bay horse with the last of his cuirassiers, eating an apple this time. He has seen you. He waves.",
   map:["..a..d}d..a..",".p..5.9.5..p.","..d.p...p.d..","###..###..###",".............","..T...K...T..",".............",".J..U]..U..J.","....IGLY.....","............."]}
 });
@@ -1070,7 +1078,7 @@ function chooseRoute(run,id){
   if(!(NODES[run.node].next||[]).includes(id))return false;
   run.node=id;run.path.push(id);const b=NODES[id].boon;
   if(b&&b.heal)for(const h of Object.values(run.heroes))h.hp=Math.min(h.maxhp,h.hp+b.heal);
-  if(b&&b.panache)run.panache+=b.panache;
+  if(b&&b.panache)run.panache+=Math.max(1,b.panache+Math.floor(Math.random()*3)-1);
   return true;
 }
 // How strong the company is now, against how it set out: striking power and staying power.
@@ -1168,7 +1176,7 @@ function hit(t,n,cause,by){
       if(t.vet)panache(1,'a veteran beaten',t.x,t.y);
       if(cause==='musket'||(cause==='bomb'&&by&&by.side==='enemy'))panache(2,'they hit their own man',t.x,t.y);
       else if(cause==='slam'||cause==='table'||cause==='keg')panache(1,'improvised finish',t.x,t.y);
-      else if(cause==='melee'&&by&&by.side==='hero'&&!inFormation(by))panache(1,'solo flourish',t.x,t.y);
+      else if(cause==='melee'&&by&&by.side==='hero'&&!inFormation(by))panache(1,'a solo flourish',t.x,t.y,.45);
     }else{say(`${t.name} is down!`);bark(t,'fall');if((t.items||[]).includes('chest')){t.items=t.items.filter(k=>k!=='chest');S.items.push({x:t.x,y:t.y,kind:'chest'});say('The chest falls to the floor.')}checkEnd()}
     return true;
   }
@@ -1440,9 +1448,20 @@ function actionsFor(u){
   });
 }
 function doAction(u,id,t){
-  if(FREE.has(id)){if(S.phase!=='player'||S.result||NPC(u))return;ACTIONS[id].exec(u,t);u.prev=null;checkEnd();return}
+  if(FREE.has(id)){if(S.phase!=='player'||S.result||NPC(u))return;const tg=t&&unitAt(t.x,t.y),low=tg&&tg!==u&&tg.hp<=tg.maxhp*.3;ACTIONS[id].exec(u,t);u.prev=null;
+    if(id==='salts')panache(1,'back from the brink',u.x,u.y,.8);else if(id==='physick'&&low)panache(1,'in the nick of time',u.x,u.y,.6);checkEnd();return}
   if(u.acted||S.phase!=='player'||S.result)return;
-  ACTIONS[id].exec(u,t);u.acted=true;u.prev=null;if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm&&['pistol','spare','grenade','reload'].includes(id)&&id!=='reload')alarm('The shot carries across the water.');checkEnd();
+  const before=enemies().length,hurt=u.hp/u.maxhp,crowd=adjEnemies(u).length,far=t?dist(u,t):0;
+  ACTIONS[id].exec(u,t);u.acted=true;u.prev=null;
+  if(!S.result){const k=before-enemies().length;
+    if(k>=2)panache(1,'two at a stroke',u.x,u.y);
+    if(k&&hurt<=.3)panache(1,'fighting on, bleeding',u.x,u.y,.8);
+    if(k&&crowd>=3)panache(1,'against the odds',u.x,u.y,.8);
+    if(k&&!S.firstBlood){S.firstBlood=true;panache(1,'first blood',u.x,u.y,.3)}
+    if(k&&(id==='pistol'||id==='spare')&&far>=5)panache(1,'a long shot',u.x,u.y,.8);
+    if(k&&id==='kick')panache(1,'flattened by the furniture',u.x,u.y,.8);
+    if(id==='rope')panache(1,'a swing from the rafters',u.x,u.y,.7);
+    if(id==='pepper'&&k===0&&crowd>=2)panache(1,'a face full of pepper',u.x,u.y,.5)}if(S.fight.goal&&S.fight.goal.stealth&&!S.alarm&&['pistol','spare','grenade','reload'].includes(id)&&id!=='reload')alarm('The shot carries across the water.');checkEnd();
 }
 const onExit=u=>(S.exits||[]).some(([x,y])=>x===u.x&&y===u.y);
 function checkEnd(){
@@ -1495,7 +1514,7 @@ function enemySword(e,h,base){
     // A halberd or pike can be turned aside, but its wielder is out of reach of an answering blade.
     if(e.type==='halberdier'||e.type==='pikeman'||e.type==='dragon'||e.type==='hound'){if(!first)h.guard='held';say(`${h.name} turns aside ${e.name}'s ${e.type==='pikeman'?'pike':e.type==='dragon'?'claws':e.type==='hound'?'jaws':'halberd'}.`);fx(h.x,h.y,'Parried','note');return}
     h.guard='held';
-    if(first){say(`${h.name} turns ${e.name}'s blade and ripostes.`);fx(h.x,h.y,'Riposte','gold');panache(1,'riposte',h.x,h.y);hit(e,h.riposte,'riposte',h);return}
+    if(first){say(`${h.name} turns ${e.name}'s blade and ripostes.`);fx(h.x,h.y,'Riposte','gold');panache(1,'a neat riposte',h.x,h.y,.5);hit(e,h.riposte,'riposte',h);return}
     say(`${h.name} turns ${e.name}'s blade aside as well.`);fx(h.x,h.y,'Parried','note');return}
   if(h.guard&&h.guard!==true){say(`${e.name} gets past ${h.name}'s guard.`)}
   const r=swordRoll(base);if(r.tag)fx(h.x,h.y,r.tag,'note');
