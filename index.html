@@ -1669,7 +1669,7 @@ function charge(e){
       if(u.side==='hero'&&(u.guard||u.pike)){u.guard=false;say(`${u.name} stands firm and breaks the charge!`);fx(x,y,'Charge broken','gold');if(!NPC(u))panache(2,'broke the charge',x,y);
         anim('melee',u,e);if(last){e.x=last[0];e.y=last[1]}hit(e,3,'pike',u);if(e.alive)e.stunned=1;unhorse(e,'His horse goes down under him.');return}
       anim('melee',e,u);fx(x,y,'Ridden down','note');hit(u,e.dmg+(hideTells()?0:1),'charge',e);if(S.result)return}
-    else if(!u)last=[x,y]}
+    else if(!u&&tileAt(x,y)==='.')last=[x,y]}
   if(last){e.x=last[0];e.y=last[1]}
 }
 // Off Squire a rider shows whom he means to charge, not which squares: next turn he rides at that man along a straight line, if he has one.
