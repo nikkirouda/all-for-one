@@ -1362,7 +1362,7 @@ const ACTIONS={
   exec:(u,t)=>heroSword(u,unitAt(t.x,t.y),u.strike)},
  dash:{name:'Dash',desc:u=>u.moved?`Move again from here.`:`Run: this turn's move covers twice the ground. You can also move first and Dash afterwards to move again.`,targets:null,
   exec:u=>{if(u.moved){u.moved=false;u.prev=null;say(`${u.name} dashes on.`)}else{u.run=true;say(`${u.name} breaks into a run.`)}fx(u.x,u.y,'Dash','note')}},
- physick:{name:'Bandage',desc:u=>`Bind the wounds of yourself or a comrade beside you. It does not use up your action. ${u.physick>1?'Twice per fight.':u.physick===1?'Once more in this fight.':'No bandages left in this fight.'}`,
+ physick:{name:'Bandage',desc:u=>`Bind the wounds of yourself or a comrade beside you. It does not use up your action, but each musketeer can tend wounds (bandage, brandy or salts) only once a turn. ${u.physick>1?'Twice per fight.':u.physick===1?'Once more in this fight.':'No bandages left in this fight.'}`,
   targets:u=>u.physick>0?heroes().filter(h=>(h===u||adj(h,u))&&h.hp<h.maxhp).map(h=>({x:h.x,y:h.y,label:'Mend'})):[],
   exec:(u,t)=>{const h=unitAt(t.x,t.y);u.physick--;h.hp=Math.min(h.maxhp,h.hp+5);say(`${u.name} bandages ${h===u?'the wound':h.name}.`);fx(h.x,h.y,'Mended','gold')}},
  reload:{name:'Reload',desc:()=>`Reload the pistol.`,targets:null,exec:u=>{u.shots=u.maxShots;say(`${u.name} reloads.`);fx(u.x,u.y,'Reloaded','note')}},
@@ -1439,16 +1439,16 @@ const ACTIONS={
    else{S.tiles[o.end[1]][o.end[0]]='T';say(`${u.name} kicks the ${S.fight.prop} across the floor.`)}}}
 };
 const KIT={duelist:['lunge','guard','kick'],bruiser:['strike','shove','kick'],schemer:['pistol','stab','swap','kick']};
-const FREE=new Set(['physick','brandy','salts']); // tending wounds does not cost the turn's action
+const FREE=new Set(['physick','brandy','salts']); // tending wounds does not cost the turn's action, but each musketeer tends only once a turn
 function actionsFor(u){
   return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[]),...(!NPC(u)&&u.ride?['ridedown']:[]),...(!NPC(u)&&S.gun&&!S.gun.spiked&&dist(u,S.gun)===1?[S.gun.loaded?'fire':'load']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
     const a=ACTIONS[id],targets=a.targets?a.targets(u):null;
-    const free=FREE.has(id),cnt=(u.items||[]).filter(k=>k===id).length;return {id,count:cnt,name:a.name+(cnt>1?' ×'+cnt:''),desc:a.desc(u),targets,free,enabled:(free?id!=='brandy'||u.hp<u.maxhp:!u.acted)&&(targets===null||targets.length>0)};
+    const free=FREE.has(id),cnt=(u.items||[]).filter(k=>k===id).length;return {id,count:cnt,name:a.name+(cnt>1?' ×'+cnt:''),desc:a.desc(u),targets,free,enabled:(free?u.tended!==S.turn&&(id!=='brandy'||u.hp<u.maxhp):!u.acted)&&(targets===null||targets.length>0)};
   });
 }
 function doAction(u,id,t){
-  if(FREE.has(id)){if(S.phase!=='player'||S.result||NPC(u))return;const tg=t&&unitAt(t.x,t.y),low=tg&&tg!==u&&tg.hp<=tg.maxhp*.3;ACTIONS[id].exec(u,t);u.prev=null;
+  if(FREE.has(id)){if(S.phase!=='player'||S.result||NPC(u)||u.tended===S.turn)return;u.tended=S.turn;const tg=t&&unitAt(t.x,t.y),low=tg&&tg!==u&&tg.hp<=tg.maxhp*.3;ACTIONS[id].exec(u,t);u.prev=null;
     if(id==='salts')panache(1,'back from the brink',u.x,u.y,.8);else if(id==='physick'&&low)panache(1,'in the nick of time',u.x,u.y,.6);checkEnd();return}
   if(u.acted||S.phase!=='player'||S.result)return;
   const before=enemies().length,hurt=u.hp/u.maxhp,crowd=adjEnemies(u).length,far=t?dist(u,t):0;
@@ -3961,7 +3961,7 @@ const WEAPONS=[['rapier','Rapier','Lunge: quick and precise, deadliest against a
 const SKILLS=[['guard','En garde','Turn aside the next blow; answer a sword with a riposte. No help against shots.'],
  ['shove','Shove','Push an enemy into walls, powder kegs and his friends.'],
  ['dash','Dash','Run twice as far, or move again after moving.'],
- ['physick','Bandage','Once a fight, bind your own wounds or a comrade’s.'],
+ ['physick','Bandage','Twice a fight, bind your own wounds or a comrade’s, once a turn, without losing your action.'],
  ['swap','Swap','Trade places with a comrade nearby.']];
 const GIFTS=[['vigour','Vigour',3,d=>['Frail','Sturdy','Hardy','Iron-hard'][d.vigour]+': how much punishment you can take'],
  ['agility','Agility',2,d=>['Steady','Quick','Fleet'][d.agility]+': how far you move each turn'],
