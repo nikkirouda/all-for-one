@@ -592,12 +592,12 @@ Object.assign(NODES,{
   map:["y...F...y.","..#....#..","e...$....e","...T..T...","#...K....#","..........",".....*....",".#......#.","E..IGLY..E"]}
 });
 const ADVENTURES={
- letter:{title:"The Queen's Letter",part:'I',year:'1625',scale:1.32,start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
- silver:{title:'The Spanish Silver',part:'II',year:'1626',scale:1.64,extra:1,grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
- rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',scale:1.4,extra:1,grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
- dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.25,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."},
- dragon:{title:'The Dragon of Valdombre',part:'V',year:'A tale',scale:1.24,extra:0,grunt:'k',start:'hamlet',pitch:'Gaspard swears every word of this is true. A dragon has taken the mountain above Valdombre, and a royal hostage with it. Climb the mountain, slay the beast, and bring the prisoner home.',foes:'Dragon-sworn knights, crossbowmen, fire-priests, ash wolves, Sir Garin the Dragon-sworn, and the dragon.'},
- tower:{title:'The Tower of London',part:'VI',year:'1631',scale:1.16,extra:0,grunt:'t',start:'dover',pitch:'The Queen of England, born a princess of France, wants her dowry jewel back before it is sold to Spain. It is in the Jewel House of the Tower of London. Go and get it.',foes:'The Watch, cutpurses, the trained bands, Yeoman Warders, the Tower lions, Black Bess of Southwark and Sir Hugh Blackwood.'}
+ letter:{title:"The Queen's Letter",part:'I',year:'1625',scale:1.32,cap:0.66,start:'paris',pitch:'Carry the Queen\'s sealed letter from Paris to the packet boat at Calais before the Cardinal\'s men can seize it.',foes:'Cardinal\'s Guards, marksmen, halberdiers, grenadiers, a spymistress, the Comte de Valcour and Captain Rochemont.'},
+ silver:{title:'The Spanish Silver',part:'II',year:'1626',scale:1.64,cap:0.48,extra:1,grunt:'d',start:'louvre',pitch:'The King\'s silver, the army\'s pay, has been stolen by Spanish agents. Chase it south from the Louvre to the Pyrenees before it crosses into Spain.',foes:'Spanish duelists with bucklers, pikemen, arquebusiers, war hounds, the Widow of Bordeaux and Don Rodrigo de Vargas.'},
+ rochelle:{title:'The Siege of La Rochelle',part:'III',year:'1627',scale:1.4,cap:0.75,extra:1,grunt:'j',start:'dovecote',pitch:'The King besieges rebel La Rochelle and an English fleet waits offshore. Someone inside the camp is selling the siege. Find the buyer before the Cardinal\'s sea wall goes up in smoke.',foes:'Hired bravos, Rochelais militia, English pikemen and musketeers, petardiers, Madame de Sorel and Captain Hollis of the fireship.'},
+ dupes:{title:'The Day of the Dupes',part:'IV',year:'1630',scale:1.25,cap:0.64,extra:1,grunt:'q',start:'luxembourg',pitch:'The Queen Mother has broken the Cardinal, or so all Paris believes. A duke with a black swan on his seal means to finish him and take the King. Get your oldest enemy to Versailles alive.',foes:"The Duke's household guards, huntsmen and hounds, hired bravos, Spanish duelists, Madame de Sorel and the Duc de Morlaix."},
+ dragon:{title:'The Dragon of Valdombre',part:'V',year:'A tale',scale:1.24,cap:0.74,extra:0,grunt:'k',start:'hamlet',pitch:'Gaspard swears every word of this is true. A dragon has taken the mountain above Valdombre, and a royal hostage with it. Climb the mountain, slay the beast, and bring the prisoner home.',foes:'Dragon-sworn knights, crossbowmen, fire-priests, ash wolves, Sir Garin the Dragon-sworn, and the dragon.'},
+ tower:{title:'The Tower of London',part:'VI',year:'1631',scale:1.16,cap:0.6,extra:0,grunt:'t',start:'dover',pitch:'The Queen of England, born a princess of France, wants her dowry jewel back before it is sold to Spain. It is in the Jewel House of the Tower of London. Go and get it.',foes:'The Watch, cutpurses, the trained bands, Yeoman Warders, the Tower lions, Black Bess of Southwark and Sir Hugh Blackwood.'}
 };
 const RIVALS=['Comte de Valcour','Chevalier de Valcour','Vicomte de Valcour'];
 const CHAPTERS=5;
@@ -731,8 +731,9 @@ const inFormation=h=>heroes().some(o=>o!==h&&adj(o,h));
 const WEAPON={rapier:'lunge',greatsword:'cleave',halberd:'thrust',pistols:'pistol'};
 const SKILL=['guard','shove','dash','physick','swap'];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n|0));
+// Captain is a different fight, not a longer one: blows +1, one more soldier, tending costs the action, guard holds half the time; each mission's `cap` thins the enemy's health to keep it fair (2026-12-16).
 // Tuned 2026-12-03 against a simulated player with sound tactics: about 95% of missions won on Squire, 80% on Musketeer, 70% on Captain.
-const DIFF={squire:{hp:.8,dmg:0,pace:.8,ramp:.04,bite:0,renown:.5},musketeer:{hp:1,dmg:0,pace:.8,ramp:.04,bite:1.5,renown:1},captain:{hp:1.07,dmg:0,pace:.8,ramp:.04,bite:1.5,renown:1.5}};
+const DIFF={squire:{hp:.8,dmg:0,pace:.8,ramp:.04,bite:0,renown:.5},musketeer:{hp:1,dmg:0,pace:.8,ramp:.04,bite:1.5,renown:1},captain:{hp:1,dmg:1,extra:1,tend:true,guard:.5,pace:.8,ramp:.04,bite:1.5,renown:1.5}};
 const BACKGROUNDS={soldier:{},gascon:{},courtier:{},priest:{},smuggler:{},noble:{}};
 function makeRecruit(c){
   const V=clamp(c.vigour,0,3),A=clamp(c.agility,0,2),P=clamp(c.prowess,0,2);
@@ -818,7 +819,7 @@ Object.assign(ENEMY,{
     info:'Armoured: every blow against him is blunted by one. He strikes everyone beside him. Wounded, he calls up his pikes.'}
 });
 Object.assign(ADVENTURES,{
- casale:{title:'The Road to Casale',part:'VII',year:'1629–30',scale:1.54,extra:0,grunt:'1',start:'gelasse',pitch:'The King is going to war in Italy, over the Alps in the snow. Force the pass at Susa beside the French Guards, then save the fortress of Casale from the greatest general in Europe.',foes:'The Duke of Savoy\'s guards, musketeers and mountain scouts, Spanish pikes and gunners, the Chevalier de Montjovet and Don Íñigo de Ayala.'}
+ casale:{title:'The Road to Casale',part:'VII',year:'1629–30',scale:1.54,cap:0.53,extra:0,grunt:'1',start:'gelasse',pitch:'The King is going to war in Italy, over the Alps in the snow. Force the pass at Susa beside the French Guards, then save the fortress of Casale from the greatest general in Europe.',foes:'The Duke of Savoy\'s guards, musketeers and mountain scouts, Spanish pikes and gunners, the Chevalier de Montjovet and Don Íñigo de Ayala.'}
 });
 KEEPSAKES.casale={id:'flask',name:"Toiras's Powder Flask",text:'Your own musketeer begins every mission with a grenade.'};
 // ---- Mission VIII: The Lion of the North, 1631 ----
@@ -874,7 +875,7 @@ Object.assign(ENEMY,{
  P:{type:'spy',look:'agent',name:'Doctor Stralenberg',role:'The Emperor\'s agent',maxhp:11,mv:3,dmg:3,info:'A clever man with a pistol and a sword-cane. He keeps his distance and shoots; corner him and he fights. Beaten, he slips away.'}
 });
 Object.assign(ADVENTURES,{
- north:{title:'The Lion of the North',part:'VIII',year:'1631',scale:1.64,extra:0,grunt:'0',start:'mainz',pitch:'France will pay the King of Sweden to fight the Emperor, and somebody has to carry the money. Take the gold across Germany in winter, then stand with the Lion of the North at Breitenfeld.',foes:'Imperial soldiers, musketeers and pikes, Croat light horse, cuirassiers, the Emperor\'s agent and Count Pappenheim.'}
+ north:{title:'The Lion of the North',part:'VIII',year:'1631',scale:1.64,cap:0.58,extra:0,grunt:'0',start:'mainz',pitch:'France will pay the King of Sweden to fight the Emperor, and somebody has to carry the money. Take the gold across Germany in winter, then stand with the Lion of the North at Breitenfeld.',foes:'Imperial soldiers, musketeers and pikes, Croat light horse, cuirassiers, the Emperor\'s agent and Count Pappenheim.'}
 });
 KEEPSAKES.north={id:'cloak',name:'A Swedish Riding Cloak',text:'Your own musketeer begins every mission with a heavy cloak.'};
 const DUELS=false; // the first-person duel: off in the live game until it is better
@@ -931,7 +932,7 @@ Object.assign(ENEMY,{
  '?':{type:'cavalry',look:'montmorency',duel:true,name:'The Duc de Montmorency',role:'Marshal of France, in rebellion',maxhp:10,mv:2,dmg:3,info:'He picks out one of you and next turn charges straight at him, and nothing touches him in the press. Unhorse him first: break his charge en garde, or get two of yours beside him. Then choose Challenge.',plain:'He picks out one of you and next turn charges straight at him and rides over everyone in it. Step aside, or stand en garde in the line to break the charge and hurt him. Beaten, he yields.'}
 });
 Object.assign(ADVENTURES,{
- languedoc:{title:'The Duke of Languedoc',part:'IX',year:'1632',scale:1.45,extra:0,grunt:'4',start:'beaucaire',pitch:'The most admired man in France has risen against the King. You are sent south to stop a rebellion without killing the rebel: bring the Duc de Montmorency back alive.',foes:'The levies of Languedoc and their officers, the Duke\'s gentlemen, a Spanish paymaster, Maître Rascas and the Duc de Montmorency.'}
+ languedoc:{title:'The Duke of Languedoc',part:'IX',year:'1632',scale:1.45,cap:0.7,extra:0,grunt:'4',start:'beaucaire',pitch:'The most admired man in France has risen against the King. You are sent south to stop a rebellion without killing the rebel: bring the Duc de Montmorency back alive.',foes:'The levies of Languedoc and their officers, the Duke\'s gentlemen, a Spanish paymaster, Maître Rascas and the Duc de Montmorency.'}
 });
 KEEPSAKES.languedoc={id:'foil',name:"Maître Rascas's Foil",text:DUELS?'In a duel you read a feint more often.':'Your own musketeer begins every mission with a pot of pepper.'};
 // ---- The duel: sword to sword, first to three touches ----
@@ -991,7 +992,7 @@ Object.assign(ENEMY,{
  '<':{type:'guard',look:'spengineer',capture:true,name:'Maestro Ortega',role:'The engineer of Corbie',maxhp:9,mv:3,dmg:2,info:'He must be taken alive. Bring him down with a sword or a shove; if a shot, a grenade or a keg would kill him, the mission is lost.'}
 });
 Object.assign(ADVENTURES,{
- corbie:{title:'The Year of Corbie',part:'X',year:'1636',scale:1.2,extra:0,grunt:'d',start:'verberie',pitch:'Spain has invaded. Corbie has fallen, Imperial cavalry is burning villages a day from Paris, and the capital is in a panic. Ride out and hold the line until France can catch its breath.',foes:'Spanish duelists, pikes, arquebusiers and gunners, Croat raiders, cuirassiers, a Spanish engineer, and Jan van Werth, three times.'}
+ corbie:{title:'The Year of Corbie',part:'X',year:'1636',scale:1.2,cap:0.62,extra:0,grunt:'d',start:'verberie',pitch:'Spain has invaded. Corbie has fallen, Imperial cavalry is burning villages a day from Paris, and the capital is in a panic. Ride out and hold the line until France can catch its breath.',foes:'Spanish duelists, pikes, arquebusiers and gunners, Croat raiders, cuirassiers, a Spanish engineer, and Jan van Werth, three times.'}
 });
 KEEPSAKES.corbie={id:'spurs',name:"The Queen's Spurs",text:'Your own musketeer moves one square further.'};
 DUELLISTS.werth={hint:'Werth is a horseman: he cuts high far more than he thrusts. Ahead, he never rests. Behind, he tries a feint.',w:D=>{const w={high:5,low:1,feint:2,guard:1,rest:1};if(D.him>D.you)w.rest=0;if(D.you>D.him)w.feint*=3;return w}};
@@ -1085,7 +1086,7 @@ function chooseRoute(run,id){
 function teamPower(run){let off=0,hp=0;for(const h of Object.values(run.heroes)){off+=Math.max(h.lunge||0,h.strike||0,h.pistol||0);hp+=h.maxhp}return {off,hp}}
 // Enemies grow with the company (toughness with its striking power, bite with its staying power), each difficulty by its own measure.
 function tune(e,run,ch){const D=DIFF[run.diff||'musketeer'],A=ADVENTURES[run.adv]||{},b=run.base||teamPower(run),t=teamPower(run),ro=t.off/b.off,rh=t.hp/b.hp;
-  e.maxhp=Math.max(2,Math.round(e.maxhp*D.hp*(A.scale||1)*(1+KEEPTAX*(run.keeps||[]).length)*Math.pow(ro,D.pace)*(1+D.ramp*ch)));e.dmg=Math.max(1,e.dmg+D.dmg+Math.floor((rh-1)*D.bite+1e-9));e.hp=e.maxhp}
+  e.maxhp=Math.max(2,Math.round(e.maxhp*((run.diff==='captain'&&A.cap)||D.hp)*(A.scale||1)*(1+KEEPTAX*(run.keeps||[]).length)*Math.pow(ro,D.pace)*(1+D.ramp*ch)));e.dmg=Math.max(1,e.dmg+D.dmg+Math.floor((rh-1)*D.bite+1e-9));e.hp=e.maxhp}
 function mk(c,x,y,stun){S.raidN=(S.raidN|0)+1;const e=Object.assign({raider:S.raidN%(S.run.diff==='squire'?4:2)===0},{side:'enemy',id:'e'+(500+S.units.length+Math.floor(Math.random()*1e4)),x,y,alive:true,stunned:stun|0,aim:null,parry:true,buckler:true},ENEMY[c]);tune(e,S.run,S.run.fight);S.units.push(e);return e}
 function startFight(run){
   const f=fightInfo(run);
@@ -1130,7 +1131,7 @@ function startFight(run){
   if(md.removeType==='hound')S.noHounds=true;
   if(md.removeType)for(const m of minor())if(m.type===md.removeType){m.alive=false;m.fled=true}
   S.units=S.units.filter(u=>u.alive||u.side==='hero');
-  for(let k=0;k<(md.add|0)+(ch>=1?((ADVENTURES[run.adv]||{}).extra|0)+((DIFF[run.diff||'musketeer']||{}).extra|0):0);k++){const c=ADVENTURES[run.adv].grunt||'g';let done=false;for(let y=0;y<3&&!done;y++)for(let x=0;x<W&&!done;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(c,x,y,0);done=true}}
+  for(let k=0;k<(md.add|0)+(ch>=1?((ADVENTURES[run.adv]||{}).extra|0):0)+((DIFF[run.diff||'musketeer']||{}).extra|0);k++){const c=ADVENTURES[run.adv].grunt||'g';let done=false;for(let y=0;y<3&&!done;y++)for(let x=0;x<W&&!done;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)){mk(c,x,y,0);done=true}}
   if(md.item)for(let y=5,done=false;y<7&&!done;y++)for(let x=0;x<W&&!done;x++)if(tileAt(x,y)==='.'&&!unitAt(x,y)&&!S.items.some(i=>i.x===x&&i.y===y)){S.items.push({x,y,kind:md.item});done=true}
   if(md.ambush)run.ambush=true;
   say(`${f.title}. Your move.`);S.heroic=false;
@@ -1331,7 +1332,7 @@ const ACTIONS={
  lunge:{name:'Lunge',desc:()=>`A rapier thrust, deadlier against an enemy with no comrade beside him.`,
   targets:u=>adjEnemies(u).map(e=>({x:e.x,y:e.y,label:swordLabel(e,lungeDmg(u,e))})),
   exec:(u,t)=>{const e=unitAt(t.x,t.y);heroSword(u,e,lungeDmg(u,e))}},
- guard:{name:'En garde',desc:u=>`Until your next turn, ${u.name} is on guard against every blow at close quarters: the first is always turned aside, and each one after it three times in four. The first sword is answered with a riposte; a halberd or pike is only turned, its wielder out of reach. No help against shots.`,
+ guard:{name:'En garde',desc:u=>`Until your next turn, ${u.name} is on guard against every blow at close quarters: the first is always turned aside, and each one after it ${(DIFF[(S.run&&S.run.diff)||'musketeer']||{}).guard?'half the time':'three times in four'}. The first sword is answered with a riposte; a halberd or pike is only turned, its wielder out of reach. No help against shots.`,
   targets:null,exec:u=>{u.guard=true;say(`${u.name} takes guard.`);fx(u.x,u.y,'En garde','note')}},
  strike:{name:'Strike',desc:()=>`A heavy blow.`,
   targets:u=>adjEnemies(u).map(e=>({x:e.x,y:e.y,label:swordLabel(e,u.strike)})),
@@ -1439,7 +1440,7 @@ const ACTIONS={
    else{S.tiles[o.end[1]][o.end[0]]='T';say(`${u.name} kicks the ${S.fight.prop} across the floor.`)}}}
 };
 const KIT={duelist:['lunge','guard','kick'],bruiser:['strike','shove','kick'],schemer:['pistol','stab','swap','kick']};
-const FREE=new Set(['physick','brandy','salts']); // tending wounds does not cost the turn's action, but each musketeer tends only once a turn
+const TEND=new Set(['physick','brandy','salts']),FREE={has:id=>TEND.has(id)&&!(DIFF[(S.run&&S.run.diff)||'musketeer']||{}).tend}; // tending wounds does not cost the turn's action, but each musketeer tends only once a turn
 function actionsFor(u){
   return [...(u.kit||KIT[u.type]),...[...new Set(u.items||[])],...(S.fight.goal&&S.fight.goal.type==='blast'&&!NPC(u)?['fuse']:[]),...(!NPC(u)&&S.units.some(e=>e.alive&&e.duel&&e.side==='enemy')?['challenge']:[]),...(!NPC(u)&&u.ride?['ridedown']:[]),...(!NPC(u)&&S.gun&&!S.gun.spiked&&dist(u,S.gun)===1?[S.gun.loaded?'fire':'load']:[])].filter(id=>ACTIONS[id]||id==='pistol').map(id=>{
     if(id==='pistol'&&u.shots<=0)id='reload';
@@ -1505,12 +1506,22 @@ function approach(e,targets){
   const path=clear&&(!crowd||clear.length<=crowd.length+2)?clear:crowd;if(!path)return;
   let steps=0;for(const [x,y] of path){if(steps>=e.mv||unitAt(x,y))break;e.x=x;e.y=y;steps++;if(tread(e))break}
 }
+// Enemy wits: a soldier picks his man instead of the nearest one. He goes for the badly hurt, the one standing alone, the courier, and leaves a blade on guard for last. On Squire he thinks of it about one time in three.
+const WITS={squire:.35};
+function sharp(){const w=WITS[(S.run&&S.run.diff)||'musketeer'];return w===undefined||Math.random()<w}
+function prey(e){const hs=heroes();if(hs.length<2||!sharp())return hs;
+  const sc=h=>{let s=-dist(e,h)*1.2+(1-h.hp/h.maxhp)*4;if(h.hp<=e.dmg+1)s+=3;if(!hs.some(o=>o!==h&&dist(o,h)<=2))s+=2.5;if(h.key==='C')s=S.hunted===S.turn?-dist(e,h)*1.2-1:s+3;if(h.guard)s-=2;return s};
+  const best=hs.map(h=>({h,s:sc(h)})).sort((a,b)=>b.s-a.s)[0].h;if(best.key==='C')S.hunted=S.turn;return [best]}
+function closeIn(e){const ox=e.x,oy=e.y,t=prey(e);if(t.length===1&&!adj(t[0],e)&&heroes().some(h=>adj(h,e))&&dist(e,t[0])>e.mv+1)return;
+  approach(e,t);if(t.length===1&&e.x===ox&&e.y===oy&&!adj(t[0],e))approach(e,heroes())}
+// Whom to strike of those in reach: the weakest, but a sharp soldier leaves the one on guard if another stands open.
+function marks(e){const sh=sharp();return heroes().filter(h=>adj(h,e)).sort((a,b)=>(sh?(!!a.guard)-(!!b.guard):0)||a.hp-b.hp)}
 const GUARDHOLD=.75;
 function enemySword(e,h,base){
   anim('melee',e,h);
   if(S.blindHit===e.id&&Math.random()<.5){say(`${e.name} swings blind and misses ${h.name}.`);fx(h.x,h.y,'Miss','note');return}
-  // On guard for the whole of the enemy's turn: the first blow is always turned, each one after it three times in four. Only one riposte.
-  if(h.guard&&(h.guard===true||Math.random()<GUARDHOLD)){const first=h.guard===true;
+  // On guard for the whole of the enemy's turn: the first blow is always turned, each one after it three times in four (on Captain, half the time). Only one riposte.
+  if(h.guard&&(h.guard===true||Math.random()<((DIFF[(S.run&&S.run.diff)||'musketeer']||{}).guard||GUARDHOLD))){const first=h.guard===true;
     // A halberd or pike can be turned aside, but its wielder is out of reach of an answering blade.
     if(e.type==='halberdier'||e.type==='pikeman'||e.type==='dragon'||e.type==='hound'){if(!first)h.guard='held';say(`${h.name} turns aside ${e.name}'s ${e.type==='pikeman'?'pike':e.type==='dragon'?'claws':e.type==='hound'?'jaws':'halberd'}.`);fx(h.x,h.y,'Parried','note');return}
     h.guard='held';
@@ -1539,8 +1550,8 @@ function enemyAct(e){
     if(['marksman','grenadier','spy','widow'].includes(e.type)){say(`${e.name} fights his way out of the cloak and cannot take aim.`);fx(e.x,e.y,'Blinded','note');return}
     S.blindHit=e.id;say(`${e.name} flails half-blind out of the cloak.`)}
   if(e.type==='guard'){
-    approach(e,heroes());
-    const ts=heroes().filter(h=>adj(h,e)).sort((a,b)=>a.hp-b.hp);
+    closeIn(e);
+    const ts=marks(e);
     if(ts.length){const t=ts[0];enemySword(e,t,e.dmg+(enemies().some(o=>o!==e&&adj(o,t))?1:0))}
   }else if(e.type==='rival'){
     const open=heroes().filter(h=>!h.guard);
@@ -1549,7 +1560,7 @@ function enemyAct(e){
     if(near.length&&(!near[0].guard||!open.length))enemySword(e,near[0],e.dmg);
     else if(near.length)say(`${e.name} circles, waiting for an opening.`);
   }else if(e.type==='duelista'){
-    approach(e,heroes());const ts=heroes().filter(h=>adj(h,e)).sort((a,b)=>a.hp-b.hp);if(ts.length)enemySword(e,ts[0],e.dmg);
+    closeIn(e);const ts=marks(e);if(ts.length)enemySword(e,ts[0],e.dmg);
   }else if(e.type==='hound'){
     const prey=heroes().slice().sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp);approach(e,prey.slice(0,1).length?prey.slice(0,1):heroes());
     const ts=heroes().filter(h=>adj(h,e)).sort((a,b)=>a.hp-b.hp);if(ts.length){say(`${e.name} bites ${ts[0].name}.`);enemySword(e,ts[0],e.dmg)}
@@ -1563,7 +1574,7 @@ function enemyAct(e){
     else{if(heroes().some(h=>adj(h,e)))retreat(e);const near=()=>{const o=enemyShot(e,3,false);return o&&o.to};let t=near();if(!t){approach(e,heroes());t=near()}
       if(t){anim('shot',e,t);e.reload=true;bark(e,'fire',.6);say(`${e.name} fires her blunderbuss.`);fx(t.x,t.y,'Boom','boom');for(const [x,y] of blast([t.x,t.y])){const u=unitAt(x,y);if(u&&u!==e)hit(u,u===t?e.dmg:2,'musket',e)}}}
   }else if(e.type==='don'){
-    if(e.phase2)e.mv=4;approach(e,heroes());const ts=heroes().filter(h=>adj(h,e)).sort((a,b)=>a.hp-b.hp);
+    if(e.phase2)e.mv=4;closeIn(e);const ts=marks(e);
     if(ts.length){for(let k=0;k<2&&ts.length;k++){const t=ts.find(h=>h.alive);if(!t||S.result||!e.alive)break;enemySword(e,t,e.dmg-k)}}
     else{const sh=enemyShot(e,6,false),t=sh&&{h:sh.to,n:sh.n};if(t){anim('shot',e,t.h);if(!shotHits(t.n)){say(`${e.name} fires and misses.`);fx(t.h.x,t.h.y,'Miss','note')}else{say(`${e.name} shoots ${t.h.name}.`);hit(t.h,e.dmg,'pistol',e)}}}
   }else if(e.type==='dragon'){
@@ -1587,7 +1598,7 @@ function enemyAct(e){
     for(const t of ts){if(!e.alive||S.result)break;enemySword(e,t,e.dmg)}
   }else if(e.type==='halberdier'){
     const reachT=()=>heroes().map(h=>({h,n:lineTo(e,h,2)})).filter(o=>o.n).sort((a,b)=>a.h.hp-b.h.hp)[0];
-    let t=reachT();if(!t){approach(e,heroes());t=reachT()}
+    let t=reachT();if(!t){closeIn(e);t=reachT()}
     if(t){const close=t.n===1;enemySword(e,t.h,close?e.dmg-1:e.dmg)}
   }else if(e.type==='cutthroat'){
     const lone=heroes().filter(h=>!inFormation(h));approach(e,lone.length?lone:heroes());
@@ -1612,9 +1623,10 @@ function enemyAct(e){
       e.reload=false;if(heroes().some(h=>adj(h,e)))retreat(e);
       say(`${e.name} reloads his musket.`);fx(e.x,e.y,'Reloading','note');
     }else{
-      let t=enemyShot(e,5,Math.random()<.3);
+      let t=heroes().some(h=>adj(h,e))&&sharp()?null:enemyShot(e,5,Math.random()<.3);
       if(!t){const ox=e.x,oy=e.y;let best=null;
         for(const [x,y] of reach(e)){e.x=x;e.y=y;if(enemyShot(e,5,false)){const dd=Math.min(...heroes().map(h=>dist(h,{x,y})));if(!best||dd>best.dd)best={x,y,dd}}}
+        if(!best){e.x=ox;e.y=oy;if(enemyShot(e,5,false))best={x:ox,y:oy,dd:0}}
         e.x=ox;e.y=oy;if(best){e.x=best.x;e.y=best.y;tread(e)}else approach(e,heroes());t=enemyShot(e,5,false)}
       if(t){
         bark(e,'aim',.35);e.face=[t.to.x-e.x,t.to.y-e.y];e.reload=true;
@@ -4073,7 +4085,7 @@ function show(){
     add('div','eyebrow','Paris · the musketeers\' barracks');add('h2','','Choose your mission');
     recruitCard(add);
     add('p','','The first four commissions tell one story, from 1625 to 1630, and read best from I to IV. After them come a tall tale of Gaspard’s, a night’s work in London, the King’s war in Italy, a winter ride to the King of Sweden, the rebellion of the Duke of Languedoc, and the year the Spanish came within sight of Paris. Ride them in any order: the company starts each one fresh, and the enemy is always a match for it.');
-    const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','Hard: every turn matters. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
+    const dd=add('div','diffs','');for(const [id,n,t] of [['squire','Squire','Forgiving: sound tactics nearly always win'],['musketeer','Musketeer','As intended: a mistake or two will cost you'],['captain','Captain','A harder war: blows land heavier, one more soldier in every fight, tending a wound takes your action, a guard holds half as well. More renown']]){const b=el('button','opt'+(pickDiff===id?' on':''),`<b>${n}</b><span>${t}</span>`);b.type='button';b.addEventListener('click',()=>{pickDiff=id;try{localStorage.setItem('afo-diff',id)}catch(e){}show()});dd.appendChild(b)}
     const doneM=(meta().done)||{};
     for(const [id,a] of Object.entries(E.ADVENTURES)){const locked=false;const b=add('button','choice',`<b>${a.part} · ${a.title}<span class="price">${doneM[id]?'Won · ':''}${a.year}</span></b><span>${a.pitch}</span>${locked?`<div class="lock">Unlocks when you finish ${E.ADVENTURES[a.needs].title}.</div>`:`<em>Against: ${a.foes}</em>`}`);b.type='button';b.disabled=locked;
       b.addEventListener('click',()=>{run=E.newRun({name:design.name,vigour:design.vigour,agility:design.agility,prowess:design.prowess,weapon:design.weapon,skills:design.skills,look:Object.assign({},lookOf(design),{honours:doneList()}),title:recruitTitle(),bg:design.bg},id,pickDiff,keptIds());screen='journey';show()})}
